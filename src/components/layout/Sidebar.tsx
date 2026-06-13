@@ -1,0 +1,90 @@
+import { NavLink } from 'react-router-dom';
+
+const navItems = [
+  { to: '/', icon: 'description', label: 'All Snippets' },
+  { to: '/search', icon: 'search', label: 'Search' },
+  { to: '/collections', icon: 'folder', label: 'Folders' },
+  { to: '/tags', icon: 'label', label: 'Tags' },
+];
+
+const bottomItems = [
+  { to: '/settings', icon: 'settings', label: 'Settings' },
+];
+
+function Icon({ name, className = '' }: { name: string; className?: string }) {
+  const icons: Record<string, string> = {
+    description: 'M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM6 20V4h7v5h5v11H6z',
+    search: 'M11 19a8 8 0 100-16 8 8 0 000 16zm0-2a6 6 0 110-12 6 6 0 010 12zm5.5-2.5l4.5 4.5-1.5 1.5-4.5-4.5 1.5-1.5z',
+    folder: 'M2 6a2 2 0 012-2h5l2 2h9a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V6z',
+    label: 'M17.63 5.84C17.27 5.33 16.67 5 16 5H5a2 2 0 00-2 2v10a2 2 0 002 2h11c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16z',
+    settings: 'M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1115.6 12 3.611 3.611 0 0112 15.6z',
+    rocket_launch: 'M9 19c-4.3 1.4-4.3-2.5-6-3 1.5 1.5 2 3.5 2 5 2.3-.3 3.5-1.5 4-2zM3 11c6 2.4 9.3 5.2 11 9.8.8-1.4 1.9-2.5 3.4-3.1-2.7-3.5-5.7-6.2-9.4-8.1-1.7 1.5-3 3.1-5 1.4zm15-7c-3.2 0-5.9 1.5-7.8 3.5 2.6 1.3 5.1 3.1 7.2 5.2C18.6 11.8 21 7 21 3c-1.8 0-3.5.5-5 1z',
+  };
+
+  return (
+    <svg className={`size-[18px] ${className}`} viewBox="0 0 24 24" fill="currentColor">
+      <path d={icons[name] || icons.description} />
+    </svg>
+  );
+}
+
+export function Sidebar() {
+  return (
+    <aside className="w-[240px] h-screen bg-[#15151e] border-r border-[#2a2a3a]/50 flex flex-col shrink-0">
+      <div className="px-5 py-5 border-b border-[#2a2a3a]/50">
+        <div className="flex items-center gap-3">
+          <div className="size-8 rounded-xl bg-[#818cf8] flex items-center justify-center">
+            <svg className="size-[18px] text-[#0c0c12]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
+            </svg>
+          </div>
+          <div>
+            <h1 className="text-base font-bold font-heading text-[#ededf2] leading-tight">SnippetVault</h1>
+            <p className="text-[10px] text-[#666673]">Code snippet manager</p>
+          </div>
+        </div>
+      </div>
+
+      <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+        {navItems.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            end={item.to === '/'}
+            className={({ isActive }) =>
+              `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
+                isActive
+                  ? 'bg-[#818cf8]/10 text-[#818cf8]'
+                  : 'text-[#94949e] hover:text-[#ededf2] hover:bg-[#1c1c28]'
+              }`
+            }
+          >
+            <Icon name={item.icon} className="shrink-0" />
+            <span>{item.label}</span>
+          </NavLink>
+        ))}
+      </nav>
+
+      <div className="px-3 py-3 border-t border-[#2a2a3a]/50 space-y-0.5">
+        {bottomItems.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            className={({ isActive }) =>
+              `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
+                isActive
+                  ? 'bg-[#818cf8]/10 text-[#818cf8]'
+                  : 'text-[#94949e] hover:text-[#ededf2] hover:bg-[#1c1c28]'
+              }`
+            }
+          >
+            <Icon name={item.icon} className="shrink-0" />
+            <span>{item.label}</span>
+          </NavLink>
+        ))}
+      </div>
+    </aside>
+  );
+}
+
+export { Icon };

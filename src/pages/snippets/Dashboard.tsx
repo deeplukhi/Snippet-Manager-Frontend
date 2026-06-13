@@ -1,0 +1,240 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { AppLayout } from '@/components/layout/AppLayout';
+import { Card } from '@/components/ui/Card';
+import { Badge } from '@/components/ui/Badge';
+import { CodeBlock } from '@/components/ui/CodeBlock';
+import { Button } from '@/components/ui/Button';
+import { ExportShareModal } from '@/components/ExportShareModal';
+import { queryKeys } from '@/lib/query-keys';
+import { snippetsService } from '@/services/snippets.service';
+import type { Snippet } from '@/types';
+
+export function Dashboard() {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [selectedSnippet, setSelectedSnippet] = useState<Snippet | null>(null);
+  const [showShareModal, setShowShareModal] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  const { data, isLoading } = useQuery({
+    queryKey: queryKeys.snippets.list({ page: 1, limit: 20 }),
+    queryFn: () => snippetsService.list({ page: 1, limit: 20 }),
+    select: (res) => res.data,
+  });
+
+  const snippets = data ?? [];
+
+  const deleteMutation = useMutation({
+    mutationFn: () => snippetsService.delete(selectedSnippet!.id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.snippets.all });
+      setSelectedSnippet(null);
+      setConfirmDelete(false);
+    },
+  });
+
+  const handleCopy = async () => {
+    if (!selectedSnippet) return;
+    await navigator.clipboard.writeText(selectedSnippet.code);
+  };
+
+  if (isLoading) {
+    return (
+      <AppLayout>
+        <div className="flex items-center justify-center h-full">
+          <svg className="animate-spin size-8 text-[#818cf8]" viewBox="0 0 24 24" fill="none">
+            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+          </svg>
+        </div>
+      </AppLayout>
+    );
+  }
+
+  return (
+    <AppLayout>
+      <div className="flex gap-6 h-full">
+        <div className="w-[400px] shrink-0 space-y-2 overflow-y-auto pr-2">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-semibold font-heading text-[#ededf2]">All Snippets</h2>
+            <button
+              type="button"
+              onClick={() => navigate('/search')}
+              className="size-8 flex items-center justify-center rounded-xl text-[#94949e] hover:text-[#ededf2] hover:bg-[#1c1c28] transition-all duration-200 cursor-pointer"
+            >
+              <svg className="size-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z" />
+              </svg>
+            </button>
+          </div>
+
+          {snippets.map((snippet) => (
+            <Card
+              key={snippet.id}
+              hover
+              onClick={() => setSelectedSnippet(snippet)}
+              className={selectedSnippet?.id === snippet.id ? 'border-[#818cf8]/40' : ''}
+            >
+              <div className="p-4">
+                <div className="flex items-start justify-between mb-2">
+                  <div>
+                    <h3 className="text-sm font-semibold text-[#ededf2]">{snippet.title}</h3>
+                    <p className="text-xs text-[#666673] mt-0.5">{snippet.language}</p>
+                  </div>
+                  <span className="text-[10px] text-[#666673] whitespace-nowrap">
+                    {timeAgo(snippet.updatedAt)}
+                  </span>
+                </div>
+                {snippet.description && (
+                  <p className="text-xs text-[#94949e] line-clamp-2 mb-3">{snippet.description}</p>
+                )}
+                <div className="flex flex-wrap gap-1.5">
+                  {snippet.tags.map((tag) => (
+                    <Badge key={tag.id} variant="tag">
+                      {tag.name}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+
+        <div className="flex-1 flex flex-col min-w-0">
+          {selectedSnippet ? (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-xl font-semibold font-heading text-[#ededf2]">{selectedSnippet.title}</h2>
+                  <div className="flex items-center gap-2 mt-1">
+                    <Badge variant="language">{selectedSnippet.language}</Badge>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[#94949e] bg-transparent border border-[#2a2a3a] hover:bg-[#1c1c28] hover:text-[#ededf2] transition-all duration-200 cursor-pointer"
+                  >
+                    <svg className="size-3.5" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+                    </svg>
+                    Copy
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/snippets/${selectedSnippet.id}`)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[#94949e] bg-transparent border border-[#2a2a3a] hover:bg-[#1c1c28] hover:text-[#ededf2] transition-all duration-200 cursor-pointer"
+                  >
+                    <svg className="size-3.5" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+                    </svg>
+                    Edit
+                  </button>
+                  {confirmDelete ? (
+                    <div className="flex items-center gap-1">
+                      <Button variant="ghost" size="sm" onClick={() => setConfirmDelete(false)}>Cancel</Button>
+                      <Button variant="danger" size="sm" onClick={() => deleteMutation.mutate()} loading={deleteMutation.isPending}>
+                        Confirm
+                      </Button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDelete(true)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[#f87171] bg-transparent border border-[#f87171]/20 hover:bg-[#f87171]/10 transition-all duration-200 cursor-pointer"
+                    >
+                      <svg className="size-3.5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+                      </svg>
+                      Delete
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <CodeBlock code={selectedSnippet.code} language={selectedSnippet.language} />
+
+              {selectedSnippet.description && (
+                <div>
+                  <h4 className="text-xs font-semibold text-[#94949e] uppercase tracking-wider mb-2">Description</h4>
+                  <p className="text-sm text-[#94949e]">{selectedSnippet.description}</p>
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center gap-2">
+                {selectedSnippet.tags.map((tag) => (
+                  <Badge key={tag.id} variant="tag">
+                    {tag.name}
+                  </Badge>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-6 text-xs text-[#666673] border-t border-[#2a2a3a]/30 pt-4">
+                <span>Created {formatDate(selectedSnippet.createdAt)}</span>
+                <span>Last Modified {timeAgo(selectedSnippet.updatedAt)}</span>
+                <span>Size {formatSize(selectedSnippet.code.length)}</span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowShareModal(true)}
+                className="inline-flex items-center gap-2 text-xs text-[#94949e] hover:text-[#ededf2] transition-colors cursor-pointer"
+              >
+                <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
+                </svg>
+                Share
+              </button>
+            </div>
+          ) : (
+            <div className="flex flex-col items-center justify-center flex-1 text-center">
+              <svg className="size-16 text-[#2a2a3a] mb-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
+              </svg>
+              <h3 className="text-lg font-semibold text-[#94949e]">Select a snippet</h3>
+              <p className="text-sm text-[#666673] mt-1">Choose a snippet from the list to view its details</p>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {selectedSnippet && (
+        <ExportShareModal
+          open={showShareModal}
+          onClose={() => setShowShareModal(false)}
+          snippetId={selectedSnippet.id}
+        />
+      )}
+    </AppLayout>
+  );
+}
+
+function timeAgo(dateStr: string): string {
+  const now = Date.now();
+  const date = new Date(dateStr).getTime();
+  const diff = now - date;
+  const mins = Math.floor(diff / 60000);
+  if (mins < 1) return 'Just now';
+  if (mins < 60) return `${mins}m ago`;
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  if (days < 7) return `${days}d ago`;
+  return new Date(dateStr).toLocaleDateString();
+}
+
+function formatDate(dateStr: string): string {
+  return new Date(dateStr).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
+function formatSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  return `${(bytes / 1024).toFixed(1)} KB`;
+}
