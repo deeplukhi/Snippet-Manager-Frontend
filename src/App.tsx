@@ -1,15 +1,31 @@
-import type { ReactElement } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  return null;
+}
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ThemeProvider } from '@/contexts/ThemeContext';
+import { AuthProvider } from '@/contexts/AuthContext';
+import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { Landing } from '@/pages/Landing';
+import { Login } from '@/pages/auth/Login';
+import { Signup } from '@/pages/auth/Signup';
+import { ForgotPassword } from '@/pages/auth/ForgotPassword';
+import { Profile } from '@/pages/profile/Profile';
 import { Dashboard } from '@/pages/snippets/Dashboard';
 import { NewSnippet } from '@/pages/snippets/NewSnippet';
 import { SearchSnippets } from '@/pages/snippets/SearchSnippets';
 import { SnippetDetail } from '@/pages/snippets/SnippetDetail';
-import { Settings } from '@/pages/snippets/Settings';
 import { TagsPage } from '@/pages/tags/TagsPage';
 import { CollectionList } from '@/pages/collections/CollectionList';
 import { CollectionDetail } from '@/pages/collections/CollectionDetail';
+import { About } from '@/pages/info/About';
+import { Legal } from '@/pages/info/Legal';
+import { Privacy } from '@/pages/info/Privacy';
+import { Terms } from '@/pages/info/Terms';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -24,21 +40,92 @@ const queryClient = new QueryClient({
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Landing />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/snippets/new" element={<NewSnippet />} />
-          <Route path="/snippets/:id" element={<SnippetDetail />} />
-          <Route path="/search" element={<SearchSnippets />} />
-          <Route path="/settings" element={<Settings />} />
-          <Route path="/tags" element={<TagsPage />} />
-          <Route path="/collections" element={<CollectionList />} />
-          <Route path="/collections/:id" element={<CollectionDetail />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
-    </QueryClientProvider>
+      <ThemeProvider defaultTheme="system" storageKey="snippetvault-theme">
+        <AuthProvider>
+        <BrowserRouter>
+          <ScrollToTop />
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/legal" element={<Legal />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
+            
+            {/* Protected Routes */}
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <Profile />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/snippets/new"
+              element={
+                <ProtectedRoute>
+                  <NewSnippet />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/snippets/:id"
+              element={
+                <ProtectedRoute>
+                  <SnippetDetail />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/search"
+              element={
+                <ProtectedRoute>
+                  <SearchSnippets />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tags"
+              element={
+                <ProtectedRoute>
+                  <TagsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/collections"
+              element={
+                <ProtectedRoute>
+                  <CollectionList />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/collections/:id"
+              element={
+                <ProtectedRoute>
+                  <CollectionDetail />
+                </ProtectedRoute>
+              }
+            />
+            
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
+    </ThemeProvider>
+  </QueryClientProvider>
   );
 }
 

@@ -40,7 +40,7 @@ export function Sidebar() {
           </div>
           <div>
             <h1 className="text-base font-bold font-heading text-[#ededf2] leading-tight">SnippetVault</h1>
-            <p className="text-[10px] text-[#666673]">Code snippet manager</p>
+            <p className="text-[10px] text-[#666673]">SnippetVault</p>
           </div>
         </div>
       </div>

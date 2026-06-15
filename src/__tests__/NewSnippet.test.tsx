@@ -5,6 +5,20 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
 import { NewSnippet } from '@/pages/snippets/NewSnippet';
 
+vi.mock('@/contexts/AuthContext', () => ({
+  useAuth: () => ({
+    user: { id: '1', firebaseUid: 'fb1', email: 'test@test.com', name: 'Test', avatar: null, createdAt: '', updatedAt: '' },
+    loading: false,
+    loginWithGoogle: vi.fn(),
+    loginWithEmail: vi.fn(),
+    signUpWithEmail: vi.fn(),
+    logout: vi.fn(),
+    updateProfile: vi.fn(),
+    resetPassword: vi.fn(),
+  }),
+  AuthProvider: ({ children }: { children: React.ReactNode }) => children,
+}));
+
 vi.mock('@/services/snippets.service', () => ({
   snippetsService: {
     create: vi.fn(),
@@ -41,7 +55,7 @@ function renderNewSnippet() {
 describe('NewSnippet', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    vi.mocked(tagsService.list).mockResolvedValue({ success: true, data: [{ id: '1', name: 'utils', createdAt: '', updatedAt: '' }] });
+    vi.mocked(tagsService.list).mockResolvedValue({ success: true, data: [{ id: '1', name: 'utils', createdAt: '', updatedAt: '', snippetCount: 0 }] });
     vi.mocked(collectionsService.list).mockResolvedValue({ success: true, data: [] });
   });
 

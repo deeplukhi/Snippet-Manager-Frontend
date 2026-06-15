@@ -2,21 +2,44 @@
 
 @theme {
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-  --color-bg: #0c0c12;
-  --color-surface: #15151e;
-  --color-surface-hover: #1c1c28;
-  --color-border: #2a2a3a;
-  --color-border-light: #2a2a3a80;
-  --color-text-primary: #ededf2;
-  --color-text-secondary: #94949e;
-  --color-text-muted: #666673;
-  --color-accent: #818cf8;
-  --color-accent-hover: #939eff;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+
+  --color-canvas: #ffffff;
+  --color-canvas-soft: #fafafa;
+  --color-canvas-soft-2: #f5f5f5;
+  --color-ink: #171717;
+  --color-body: #4d4d4d;
+  --color-mute: #888888;
+  --color-hairline: #ebebeb;
+  --color-hairline-strong: #a1a1a1;
+  --color-primary: #171717;
+  --color-on-primary: #ffffff;
+  --color-accent: #0070f3;
+  --color-accent-deep: #0761d1;
+  --color-accent-soft: #d3e5ff;
+  --color-error: #ee0000;
   --color-success: #34d399;
-  --color-danger: #f87171;
   --color-warning: #fbbf24;
+
+  --color-gradient-develop-start: #007cf0;
+  --color-gradient-develop-end: #00dfd8;
+  --color-gradient-preview-start: #7928ca;
+  --color-gradient-preview-end: #ff0080;
+  --color-gradient-ship-start: #ff4d4d;
+  --color-gradient-ship-end: #f9cb28;
+}
+
+.dark {
+  --color-canvas: #0a0a0a;
+  --color-canvas-soft: #000000;
+  --color-canvas-soft-2: #111111;
+  --color-ink: #ededf2;
+  --color-body: #a1a1a1;
+  --color-mute: #888888;
+  --color-hairline: rgba(255, 255, 255, 0.1);
+  --color-hairline-strong: rgba(255, 255, 255, 0.2);
+  --color-primary: #ededf2;
+  --color-on-primary: #000000;
 }
 
 *,
@@ -33,8 +56,8 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  background-color: #0c0c12;
-  color: #ededf2;
+  background-color: var(--color-canvas-soft);
+  color: var(--color-ink);
 }
 
 ::-webkit-scrollbar {
@@ -42,20 +65,16 @@ body {
   height: 6px;
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
 ::-webkit-scrollbar-thumb {
-  background: #2a2a3a;
+  background: #333;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a3a4a;
+  background: #555;
 }
 
 ::selection {
-  background-color: #818cf840;
-  color: #ededf2;
+  background-color: #ededf2;
+  color: #171717;
 }

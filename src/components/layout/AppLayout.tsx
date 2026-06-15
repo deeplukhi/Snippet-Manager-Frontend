@@ -1,14 +1,24 @@
 import { type ReactNode, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface AppLayoutProps {
   children: ReactNode;
 }
 
+function getInitials(name: string | null, email: string): string {
+  if (name) {
+    return name.split(' ').map((n) => n[0]).join('').toUpperCase().slice(0, 2);
+  }
+  return email[0].toUpperCase();
+}
+
 export function AppLayout({ children }: AppLayoutProps) {
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [searchVal, setSearchVal] = useState('');
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
 
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && searchVal.trim()) {
@@ -16,7 +26,11 @@ export function AppLayout({ children }: AppLayoutProps) {
     }
   };
 
-  const [showNotifications, setShowNotifications] = useState(false);
+  const handleLogout = async () => {
+    setShowProfileMenu(false);
+    await logout();
+    navigate('/login');
+  };
 
   return (
     <div className="flex h-screen bg-[#0c0c12] text-[#ededf2]">
@@ -56,31 +70,51 @@ export function AppLayout({ children }: AppLayoutProps) {
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setShowNotifications(!showNotifications)}
-                className="size-9 flex items-center justify-center rounded-xl text-[#94949e] hover:text-[#ededf2] hover:bg-[#1c1c28] transition-all duration-200 cursor-pointer"
+                onClick={() => setShowProfileMenu(!showProfileMenu)}
+                className="size-9 flex items-center justify-center rounded-xl text-[#94949e] hover:text-[#ededf2] hover:bg-[#1c1c28] transition-all duration-200 cursor-pointer overflow-hidden"
               >
-                <svg className="size-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 22c1.1 0 2-.9 2-2h-4a2 2 0 002 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
-                </svg>
+                {user?.avatar ? (
+                  <img src={user.avatar} alt="" className="size-full object-cover" />
+                ) : (
+                  <span className="text-xs font-semibold">
+                    {user ? getInitials(user.name, user.email) : '?'}
+                  </span>
+                )}
               </button>
-              {showNotifications && (
+              {showProfileMenu && (
                 <>
-                  <div className="fixed inset-0 z-10" onClick={() => setShowNotifications(false)} />
-                  <div className="absolute right-0 top-full mt-2 z-20 w-72 bg-[#15151e] border border-[#2a2a3a] rounded-xl shadow-xl p-4">
-                    <p className="text-sm text-[#666673] text-center">No notifications</p>
+                  <div className="fixed inset-0 z-10" onClick={() => setShowProfileMenu(false)} />
+                  <div className="absolute right-0 top-full mt-2 z-20 w-48 bg-[#15151e] border border-[#2a2a3a] rounded-xl shadow-xl py-1.5">
+                    <div className="px-3 py-2 border-b border-[#2a2a3a]/30 mb-1">
+                      <p className="text-sm font-medium text-[#ededf2] truncate">{user?.name || 'User'}</p>
+                      <p className="text-[10px] text-[#666673] truncate">{user?.email}</p>
+                    </div>
+                    <Link
+                      to="/profile"
+                      onClick={() => setShowProfileMenu(false)}
+                      className="flex items-center gap-2 px-3 py-2 text-sm text-[#94949e] hover:text-[#ededf2] hover:bg-[#1c1c28] transition-colors"
+                    >
+                      <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                      </svg>
+                      Profile
+                    </Link>
+                    <div className="border-t border-[#2a2a3a]/30 mt-1 pt-1">
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="flex items-center gap-2 w-full px-3 py-2 text-sm text-red-400 hover:text-red-300 hover:bg-[#1c1c28] transition-colors cursor-pointer"
+                      >
+                        <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z" />
+                        </svg>
+                        Sign Out
+                      </button>
+                    </div>
                   </div>
                 </>
               )}
             </div>
-
-            <Link
-              to="/settings"
-              className="size-9 flex items-center justify-center rounded-xl text-[#94949e] hover:text-[#ededf2] hover:bg-[#1c1c28] transition-all duration-200 cursor-pointer"
-            >
-              <svg className="size-5" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.488.488 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1115.6 12 3.611 3.611 0 0112 15.6z" />
-              </svg>
-            </Link>
           </div>
         </header>
 

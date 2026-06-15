@@ -1,5 +1,20 @@
 import { useNavigate } from 'react-router-dom';
+import { CursorCodeReveal } from '@/components/ui/CursorCodeReveal';
 import { useEffect, useState } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
+import { useTheme } from '@/contexts/ThemeContext';
+import { motion, useReducedMotion } from 'motion/react';
+import { 
+  MagnifyingGlass, 
+  ShareNetwork, 
+  Copy, 
+  Folders, 
+  CodeBlock,
+  TerminalWindow,
+  Palette,
+  Moon,
+  Sun
+} from '@phosphor-icons/react';
 
 const codePreview = `function fibonacci(n: number): number {
   if (n <= 1) return n;
@@ -29,8 +44,11 @@ const snippets = [
 
 export function Landing() {
   const navigate = useNavigate();
+  const { user, logout } = useAuth();
+  const { theme, setTheme } = useTheme();
   const [activeSnippet, setActiveSnippet] = useState(0);
   const [mounted, setMounted] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => { setMounted(true); }, []);
 
@@ -40,341 +58,485 @@ export function Landing() {
     return () => clearInterval(timer);
   }, [mounted]);
 
-  return (
-    <div className="min-h-screen bg-[#0c0c12] text-[#ededf2]">
-      {/* Subtle grid background */}
-      <div
-        className="pointer-events-none fixed inset-0 z-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `linear-gradient(#ededf2 1px, transparent 1px), linear-gradient(90deg, #ededf2 1px, transparent 1px)`,
-          backgroundSize: '60px 60px',
-        }}
-      />
+  // Vercel-style entrance animation
+  const staggerVariants = {
+    hidden: { opacity: 0, y: 16 },
+    visible: (i: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        delay: reduceMotion ? 0 : i * 0.08,
+        duration: 0.6,
+        ease: "easeOut" as any,
+      },
+    }),
+  };
 
+  return (
+    <div className="min-h-screen bg-[var(--color-canvas-soft)] text-[var(--color-ink)] selection:bg-[#171717] selection:text-white transition-colors duration-300">
+      <CursorCodeReveal />
+      
       {/* Nav */}
-      <header className="relative z-10 border-b border-[#2a2a3a]/30">
-        <div className="max-w-7xl mx-auto px-8 h-14 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="size-7 rounded-md bg-[#818cf8] flex items-center justify-center">
-              <svg className="size-3.5 text-[#0c0c12]" viewBox="0 0 24 24" fill="currentColor">
+      <header className="sticky top-0 z-50 bg-[var(--color-canvas)]/80 backdrop-blur-md border-b border-[var(--color-hairline)] h-16">
+        <div className="max-w-[1400px] mx-auto px-6 h-full flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="size-6 rounded-md bg-[var(--color-primary)] flex items-center justify-center">
+              <svg className="size-3 text-[var(--color-on-primary)]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
               </svg>
             </div>
-            <span className="text-sm font-semibold">Snippet Manager</span>
+            <span className="text-sm font-semibold tracking-tight text-[var(--color-ink)]">SnippetVault</span>
           </div>
-          <nav className="flex items-center gap-8">
-            <button
-              type="button"
-              onClick={() => navigate('/dashboard')}
-              className="text-sm text-[#94949e] hover:text-[#ededf2] transition-colors cursor-pointer"
-            >
-              Dashboard
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/snippets/new')}
-              className="text-sm font-medium px-5 py-1.5 rounded-lg bg-[#818cf8] text-[#0c0c12] hover:bg-[#939eff] transition-colors cursor-pointer"
-            >
-              New Snippet
-            </button>
+          <nav className="hidden md:flex items-center gap-2">
+            <button type="button" onClick={() => navigate('/features')} className="px-4 py-1.5 text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors rounded-full hover:bg-[var(--color-canvas-soft-2)] cursor-pointer">Features</button>
+            <button type="button" onClick={() => navigate('/templates')} className="px-4 py-1.5 text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors rounded-full hover:bg-[var(--color-canvas-soft-2)] cursor-pointer">Templates</button>
+            <button type="button" onClick={() => navigate('/docs')} className="px-4 py-1.5 text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors rounded-full hover:bg-[var(--color-canvas-soft-2)] cursor-pointer">Docs</button>
           </nav>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              className="p-1.5 text-[var(--color-body)] hover:text-[var(--color-ink)] hover:bg-[var(--color-canvas-soft-2)] rounded-md transition-colors cursor-pointer"
+              aria-label="Toggle theme"
+            >
+              {theme === 'dark' ? <Sun weight="bold" className="size-4" /> : <Moon weight="bold" className="size-4" />}
+            </button>
+            <div className="hidden md:block w-px h-4 bg-[var(--color-hairline)] mx-1" />
+            {user ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => navigate('/dashboard')}
+                  className="text-sm font-medium text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
+                >
+                  Dashboard
+                </button>
+                <div className="w-px h-4 bg-[var(--color-hairline)] mx-1" />
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
+                >
+                  Log Out
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => navigate('/login')}
+                  className="px-3 py-1.5 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas-soft-2)] rounded-md transition-colors cursor-pointer"
+                >
+                  Log In
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/login')}
+                  className="px-3 py-1.5 text-sm font-medium bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:opacity-80 rounded-md transition-all active:scale-95 cursor-pointer"
+                >
+                  Sign Up
+                </button>
+              </>
+            )}
+          </div>
         </div>
       </header>
 
       <main className="relative z-10">
         {/* Hero */}
-        <section className="max-w-7xl mx-auto px-8 pt-32 pb-24">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className={`transition-all duration-700 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-              <h1 className="text-[clamp(2.5rem,5.5vw,4.5rem)] font-bold font-heading leading-[1.05] tracking-tight mb-6">
-                Save, Organize,<br />
-                <span className="text-[#818cf8]">Share Your</span><br />
-                Code Snippets
-              </h1>
-              <p className="text-base text-[#94949e] leading-relaxed max-w-lg mb-10">
-                Collect and organize code fragments, tag by language or purpose,
-                search across everything instantly, and share with your team.
-              </p>
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => navigate('/snippets/new')}
-                  className="px-6 py-2.5 text-sm font-medium rounded-lg bg-[#818cf8] text-[#0c0c12] hover:bg-[#939eff] transition-colors cursor-pointer"
-                >
-                  Start Saving
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigate('/dashboard')}
-                  className="px-6 py-2.5 text-sm font-medium rounded-lg border border-[#2a2a3a] text-[#c4c4d0] hover:bg-[#15151e] hover:text-[#ededf2] transition-colors cursor-pointer"
-                >
-                  Dashboard →
-                </button>
-              </div>
-            </div>
-
-            {/* Code window */}
-            <div className={`hidden lg:block transition-all duration-700 delay-200 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-              <div className="bg-[#15151e] rounded-xl border border-[#2a2a3a]/30 overflow-hidden shadow-lg">
-                <div className="flex items-center gap-1.5 px-4 py-2.5 border-b border-[#2a2a3a]/30">
-                  <div className="size-2.5 rounded-full bg-[#f87171] opacity-50" />
-                  <div className="size-2.5 rounded-full bg-[#fbbf24] opacity-50" />
-                  <div className="size-2.5 rounded-full bg-[#34d399] opacity-50" />
-                  <span className="ml-3 text-[11px] text-[#666673] font-mono">fibonacci.ts</span>
-                </div>
-                <pre className="p-5 font-mono text-[13px] leading-relaxed text-[#c4c4d0] overflow-x-auto">
-                  <code>{codePreview}</code>
-                </pre>
-                <div className="flex items-center justify-between px-5 py-3 border-t border-[#2a2a3a]/30">
-                  <div className="flex items-center gap-3 text-xs text-[#666673]">
-                    <span>4 lines</span>
-                    <span className="size-1 rounded-full bg-[#666673]" />
-                    <span>112 bytes</span>
-                  </div>
-                  <span className="text-xs text-[#818cf8]">TypeScript</span>
-                </div>
-              </div>
-            </div>
+        <section className="relative overflow-hidden pt-24 pb-32">
+          {/* Mesh Gradient Backdrop */}
+          <div className="pointer-events-none absolute inset-0 -top-48 opacity-70" aria-hidden="true">
+            <div
+              className="absolute inset-0"
+              style={{
+                background: `
+                  radial-gradient(ellipse 50% 40% at 15% 10%, rgba(0,124,240,0.15) 0%, transparent 50%),
+                  radial-gradient(ellipse 50% 40% at 50% 0%, rgba(0,223,216,0.12) 0%, transparent 50%),
+                  radial-gradient(ellipse 40% 50% at 85% 15%, rgba(121,40,202,0.12) 0%, transparent 50%),
+                  radial-gradient(ellipse 40% 40% at 50% 30%, rgba(255,0,128,0.08) 0%, transparent 50%)
+                `,
+              }}
+            />
           </div>
-        </section>
 
-        {/* Features */}
-        <section className="border-t border-[#2a2a3a]/30 bg-[#0a0a10]">
-          <div className="max-w-7xl mx-auto px-8 py-24">
-            <div className="text-center mb-16">
-              <p className="text-xs font-semibold text-[#818cf8] tracking-[0.15em] uppercase mb-3">Features</p>
-              <h2 className="text-3xl font-bold font-heading tracking-tight">Everything you need</h2>
-            </div>
-            <div className="grid md:grid-cols-3 gap-6">
-              {[
-                {
-                  icon: (
-                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
-                  ),
-                  title: 'Organize',
-                  desc: 'Tag snippets by language, framework, or purpose. Group them into collections for project-based organization.',
-                },
-                {
-                  icon: (
-                    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
-                  ),
-                  title: 'Search',
-                  desc: 'Full-text search across titles, descriptions, and code. Find what you need in seconds.',
-                },
-                {
-                  icon: (
-                    <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
-                  ),
-                  title: 'Share',
-                  desc: 'Generate shareable links. Export as raw text or formatted markdown.',
-                },
-                {
-                  icon: (
-                    <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
-                  ),
-                  title: 'Copy & Paste',
-                  desc: 'One-click copy. Syntax highlighting for 50+ languages. Auto-detect language from code.',
-                },
-                {
-                  icon: (
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                  ),
-                  title: 'Collections',
-                  desc: 'Group related snippets into collections. Perfect for project-specific knowledge bases.',
-                },
-                {
-                  icon: (
-                    <path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65c-.04-.24-.24-.41-.48-.41h-4c-.24 0-.43.17-.47.41l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.04.24.24.41.48.41h4c.24 0 .44-.17.47-.41l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z" />
-                  ),
-                  title: 'Customize',
-                  desc: 'Personalize your experience. Choose themes, configure shortcuts.',
-                },
-              ].map((feature) => (
-                <div
-                  key={feature.title}
-                  className="bg-[#0c0c12] rounded-xl border border-[#2a2a3a]/30 p-6 hover:border-[#2a2a3a] transition-colors"
-                >
-                  <div className="size-9 rounded-lg bg-[#818cf8]/10 flex items-center justify-center mb-4">
-                    <svg className="size-4.5 text-[#818cf8]" viewBox="0 0 24 24" fill="currentColor">
-                      {feature.icon}
-                    </svg>
-                  </div>
-                  <h3 className="text-sm font-semibold text-[#ededf2] mb-2">{feature.title}</h3>
-                  <p className="text-sm text-[#94949e] leading-relaxed">{feature.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Languages */}
-        <section className="border-t border-[#2a2a3a]/30 bg-[#0a0a10]">
-          <div className="max-w-7xl mx-auto px-8 py-24">
-            <div className="text-center mb-16">
-              <p className="text-xs font-semibold text-[#818cf8] tracking-[0.15em] uppercase mb-3">Languages</p>
-              <h2 className="text-3xl font-bold font-heading tracking-tight mb-2">Every language you use</h2>
-              <p className="text-base text-[#94949e]">Syntax highlighting for 50+ languages with auto-detection.</p>
-            </div>
-            <div className="flex flex-wrap justify-center gap-3 max-w-2xl mx-auto">
-              {[
-                'TypeScript', 'JavaScript', 'Python', 'Go', 'Rust', 'Java', 'Kotlin',
-                'C++', 'C#', 'Ruby', 'PHP', 'Swift', 'SQL', 'HTML', 'CSS', 'SCSS',
-                'Bash', 'PowerShell', 'YAML', 'JSON', 'Markdown', 'Dockerfile',
-                'GraphQL', 'Prisma', 'Solidity', 'Zig', 'Lua', 'R',
-              ].map((lang) => (
-                <span
-                  key={lang}
-                  className="px-3 py-1.5 text-xs font-medium rounded-md bg-[#15151e] border border-[#2a2a3a]/30 text-[#c4c4d0]"
-                >
-                  {lang}
+          <div className="max-w-[1400px] mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            {/* Left: Taglines */}
+            <div className="flex flex-col items-start text-left">
+              <motion.div
+                custom={0}
+                initial="hidden"
+                animate={mounted ? "visible" : "hidden"}
+                variants={staggerVariants}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--color-canvas)] border border-[var(--color-hairline)] shadow-[0_2px_4px_rgba(0,0,0,0.02)] mb-8"
+              >
+                <span className="flex size-2 rounded-full bg-[#0070f3] relative">
+                  <span className="absolute inset-0 rounded-full bg-[#0070f3] animate-ping opacity-50" />
                 </span>
-              ))}
+                <span className="text-[13px] font-medium text-[var(--color-body)]">SnippetVault is now in public beta.</span>
+              </motion.div>
+
+              <motion.h1
+                custom={1}
+                initial="hidden"
+                animate={mounted ? "visible" : "hidden"}
+                variants={staggerVariants}
+                className="text-5xl md:text-6xl lg:text-7xl font-semibold tracking-[-2.4px] text-[var(--color-ink)] max-w-xl leading-[1.05] mb-6"
+              >
+                Write less. Reuse more. Ship faster.
+              </motion.h1>
+
+              <motion.p
+                custom={2}
+                initial="hidden"
+                animate={mounted ? "visible" : "hidden"}
+                variants={staggerVariants}
+                className="text-lg md:text-xl text-[var(--color-body)] max-w-lg mb-10 leading-relaxed"
+              >
+                Save snippets from anywhere, search them instantly, and keep your best code organized across every project.
+              </motion.p>
+
+              <motion.div
+                custom={3}
+                initial="hidden"
+                animate={mounted ? "visible" : "hidden"}
+                variants={staggerVariants}
+                className="flex items-center gap-4"
+              >
+                <button
+                  type="button"
+                  onClick={() => navigate(user ? '/snippets/new' : '/login')}
+                  className="px-6 py-3 h-12 text-base font-medium rounded-full bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:opacity-90 transition-all active:scale-[0.98] cursor-pointer shadow-[0_4px_14px_0_rgba(0,0,0,0.1)]"
+                >
+                  Start Deploying
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate(user ? '/dashboard' : '/login')}
+                  className="px-6 py-3 h-12 text-base font-medium rounded-full bg-[var(--color-canvas)] text-[var(--color-ink)] border border-[var(--color-hairline)] hover:bg-[var(--color-canvas-soft-2)] transition-all active:scale-[0.98] cursor-pointer shadow-[0_2px_4px_rgba(0,0,0,0.02)]"
+                >
+                  View Documentation
+                </button>
+              </motion.div>
             </div>
+
+            {/* Right: Code Snippets */}
+            <motion.div
+              custom={4}
+              initial="hidden"
+              animate={mounted ? "visible" : "hidden"}
+              variants={staggerVariants}
+              className="w-full"
+              style={{ perspective: '2000px' }}
+            >
+              <motion.div
+                animate={{ rotateX: [12, 8, 12], y: [0, -8, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                className="bg-[#0d0d12]/90 backdrop-blur-xl rounded-xl overflow-hidden border border-white/10"
+                style={{
+                  boxShadow: `0px 24px 48px -12px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.1)`,
+                  transformStyle: "preserve-3d",
+                  rotateX: "15deg",
+                  scale: 0.95
+                }}
+              >
+                {/* Editor Header */}
+                <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-white/5">
+                  <div className="flex gap-1.5">
+                    <div className="size-2.5 rounded-full bg-[#ff5f56]" />
+                    <div className="size-2.5 rounded-full bg-[#ffbd2e]" />
+                    <div className="size-2.5 rounded-full bg-[#27c93f]" />
+                  </div>
+                  <div className="mx-auto flex items-center gap-2 px-3 py-1 bg-black/40 rounded-md text-[11px] text-[#888] font-mono border border-white/5">
+                    <TerminalWindow className="size-3" /> fetch-snippets.ts
+                  </div>
+                </div>
+                {/* Editor Body */}
+                <div className="p-6 text-left overflow-hidden relative">
+                  <div className="absolute top-0 right-0 p-4 opacity-30 pointer-events-none">
+                    <div className="w-[300px] h-[300px] bg-gradient-to-br from-[#00dfd8] to-[#7928ca] blur-[100px] rounded-full mix-blend-screen" />
+                  </div>
+                  <div className="flex font-mono text-[13px] leading-[1.6] relative z-10">
+                    <div className="text-[#444] select-none pr-4 text-right flex flex-col">
+                      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+                    </div>
+                    <pre className="text-[#e2e8f0]">
+<span className="text-[#ff7b72]">import</span> &#123; createClient &#125; <span className="text-[#ff7b72]">from</span> <span className="text-[#a5d6ff]">'@supabase/supabase-js'</span>;{'\n\n'}
+<span className="text-[#ff7b72]">export async function</span> <span className="text-[#d2a8ff]">getUserSnippets</span>(userId: <span className="text-[#79c0ff]">string</span>) &#123;{'\n'}
+{'  '}<span className="text-[#ff7b72]">const</span> &#123; data, error &#125; <span className="text-[#ff7b72]">= await</span> supabase{'\n'}
+{'    '}.<span className="text-[#d2a8ff]">from</span>(<span className="text-[#a5d6ff]">'snippets'</span>){'\n'}
+{'    '}.<span className="text-[#d2a8ff]">select</span>(<span className="text-[#a5d6ff]">'id, title, code, language'</span>){'\n'}
+{'    '}.<span className="text-[#d2a8ff]">eq</span>(<span className="text-[#a5d6ff]">'user_id'</span>, userId);{'\n'}
+{'  '}<span className="text-[#ff7b72]">return</span> data;{'\n'}
+&#125;
+                    </pre>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
           </div>
         </section>
 
-        {/* Code Carousel */}
-        <section className="border-t border-[#2a2a3a]/30">
-          <div className="max-w-4xl mx-auto px-8 py-24">
-            <div className="text-center mb-14">
-              <p className="text-xs font-semibold text-[#818cf8] tracking-[0.15em] uppercase mb-3">Examples</p>
-              <h2 className="text-3xl font-bold font-heading tracking-tight mb-2">Snippets in action</h2>
-              <p className="text-base text-[#94949e]">Real code, instantly organized.</p>
+        {/* Polarity Flipped Section (Showcase Band Dark) */}
+        <section className="bg-[var(--color-primary)] text-[var(--color-on-primary)] py-24 border-y border-[var(--color-on-primary)]/10 relative overflow-hidden">
+          {/* Subtle mesh in the dark section */}
+          <div className="pointer-events-none absolute inset-0 opacity-20">
+            <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-bl from-[#7928ca] to-transparent rounded-full blur-[100px] translate-x-1/3 -translate-y-1/3" />
+            <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-[#00dfd8] to-transparent rounded-full blur-[100px] -translate-x-1/3 translate-y-1/3" />
+          </div>
+
+          <div className="max-w-[1400px] mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-semibold tracking-[-1.28px] mb-6">
+                A command center for your codebase.
+              </h2>
+              <p className="text-[var(--color-on-primary)]/60 text-lg leading-relaxed mb-8 max-w-md">
+                Syntax highlighting for over 50 languages. Auto-detection, one-click copy, and seamless integrations with your existing tools.
+              </p>
+              
+              <div className="flex flex-col gap-6">
+                <div className="flex items-start gap-4">
+                  <div className="size-8 rounded-full bg-[var(--color-on-primary)]/10 flex items-center justify-center shrink-0 border border-[var(--color-on-primary)]/10">
+                    <CodeBlock weight="fill" className="size-4 text-[var(--color-on-primary)]" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-medium mb-1">Syntax Highlighting</h3>
+                    <p className="text-sm text-[var(--color-on-primary)]/50">Native support for all major languages and frameworks.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <div className="size-8 rounded-full bg-[var(--color-on-primary)]/10 flex items-center justify-center shrink-0 border border-[var(--color-on-primary)]/10">
+                    <TerminalWindow weight="fill" className="size-4 text-[var(--color-on-primary)]" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-medium mb-1">Code Execution</h3>
+                    <p className="text-sm text-[var(--color-on-primary)]/50">Run and test snippets safely in isolated environments.</p>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div className="bg-[#15151e] rounded-xl border border-[#2a2a3a]/30 overflow-hidden">
-              <div className="flex items-center gap-1 px-4 py-2.5 border-b border-[#2a2a3a]/30">
+
+            {/* Code Editor Mockup */}
+            <div 
+              className="bg-[#000000] rounded-xl overflow-hidden border border-white/10 relative"
+              style={{
+                boxShadow: `0px 24px 32px -8px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.05)`
+              }}
+            >
+              <div className="flex items-center gap-1.5 px-4 py-3 border-b border-white/10 bg-[#111]">
                 {snippets.map((s, i) => (
                   <button
                     key={s.title}
-                    type="button"
                     onClick={() => setActiveSnippet(i)}
-                    className={`text-xs px-3 py-1 rounded-md transition-colors cursor-pointer ${
+                    className={`text-xs px-3 py-1.5 rounded-md transition-colors font-mono cursor-pointer ${
                       i === activeSnippet
-                        ? 'bg-[#818cf8]/20 text-[#818cf8]'
-                        : 'text-[#666673] hover:text-[#94949e] hover:bg-[#2a2a3a]/30'
+                        ? 'bg-white/10 text-white'
+                        : 'text-[#888] hover:bg-white/5 hover:text-[#ccc]'
                     }`}
                   >
                     {s.title}
                   </button>
                 ))}
               </div>
-              <pre className="p-5 font-mono text-[13px] leading-relaxed text-[#c4c4d0] overflow-x-auto min-h-[180px] transition-opacity duration-300">
-                <code>{snippets[activeSnippet].code}</code>
-              </pre>
-              <div className="flex items-center justify-between px-5 py-3 border-t border-[#2a2a3a]/30 text-xs text-[#666673]">
-                <span>{snippets[activeSnippet].lang}</span>
-                <button
-                  type="button"
-                  onClick={() => navigate('/snippets/new')}
-                  className="text-[#818cf8] hover:text-[#939eff] transition-colors cursor-pointer"
+              <pre className="p-6 font-mono text-[13px] leading-relaxed text-[#ededf2] overflow-x-auto min-h-[220px]">
+                <motion.code
+                  key={activeSnippet}
+                  initial={{ opacity: 0, filter: 'blur(4px)' }}
+                  animate={{ opacity: 1, filter: 'blur(0px)' }}
+                  transition={{ duration: 0.3 }}
                 >
-                  Create similar →
+                  {snippets[activeSnippet].code}
+                </motion.code>
+              </pre>
+              <div className="flex items-center justify-between px-6 py-3 border-t border-white/10 bg-[#111] text-[11px] font-mono text-[#666]">
+                <div className="flex items-center gap-4">
+                  <span className="flex items-center gap-1.5">
+                    <span className="size-2 rounded-full bg-[#34d399]" />
+                    {snippets[activeSnippet].lang}
+                  </span>
+                  <span>UTF-8</span>
+                </div>
+                <button type="button" onClick={() => navigator.clipboard.writeText(snippets[activeSnippet].code)} className="flex items-center gap-1.5 text-white hover:text-[#34d399] transition-colors cursor-pointer">
+                  <Copy weight="bold" /> Copy
                 </button>
               </div>
             </div>
           </div>
         </section>
 
-        {/* About */}
-        <section className="border-t border-[#2a2a3a]/30 bg-[#0a0a10]">
-          <div className="max-w-7xl mx-auto px-8 py-24">
-            <div className="text-center mb-16">
-              <p className="text-xs font-semibold text-[#818cf8] tracking-[0.15em] uppercase mb-3">About</p>
-              <h2 className="text-3xl font-bold font-heading tracking-tight mb-2">Built for developers</h2>
-              <p className="text-base text-[#94949e] max-w-xl mx-auto">
-                Snippet Manager is a full-stack application built with modern tooling.
-                Save, organize, and share code snippets with your team.
+        {/* Bento Grid */}
+        <section className="py-32 bg-[var(--color-canvas-soft)]">
+          <div className="max-w-[1400px] mx-auto px-6">
+            <div className="mb-16">
+              <h2 className="text-3xl md:text-4xl font-semibold tracking-[-1.28px] text-[var(--color-ink)] mb-4">
+                Everything you need to move faster.
+              </h2>
+              <p className="text-lg text-[var(--color-body)] max-w-2xl">
+                We've built a suite of tools designed specifically for the way engineers organize knowledge.
               </p>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
-              {[
-                { label: 'Node.js 22', sub: 'Runtime' },
-                { label: 'Express 4', sub: 'API Framework' },
-                { label: 'TypeScript', sub: 'Language' },
-                { label: 'Prisma 7', sub: 'ORM' },
-                { label: 'PostgreSQL', sub: 'Database' },
-                { label: 'React 18', sub: 'Frontend' },
-                { label: 'Vite 6', sub: 'Bundler' },
-                { label: 'Tailwind CSS 4', sub: 'Styling' },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="bg-[#0c0c12] rounded-xl border border-[#2a2a3a]/30 p-5 text-center hover:border-[#2a2a3a] transition-colors"
-                >
-                  <div className="text-sm font-semibold text-[#ededf2] mb-0.5">{item.label}</div>
-                  <div className="text-xs text-[#666673]">{item.sub}</div>
+
+            <div className="grid md:grid-cols-3 gap-6">
+              {/* Card 1: Large Feature */}
+              <div 
+                className="md:col-span-2 bg-[var(--color-canvas)] rounded-2xl p-8 lg:p-10 flex flex-col justify-between"
+                style={{
+                  boxShadow: `0px 2px 2px rgba(0,0,0,0.02), 0px 8px 8px -8px rgba(0,0,0,0.04), inset 0 0 0 1px var(--color-hairline)`
+                }}
+              >
+                <div className="mb-12">
+                  <div className="size-10 rounded-lg bg-[var(--color-canvas-soft)] border border-[var(--color-hairline)] flex items-center justify-center mb-6">
+                    <Folders weight="duotone" className="size-5 text-[var(--color-ink)]" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-[var(--color-ink)] mb-2">Project Collections</h3>
+                  <p className="text-[var(--color-body)]">Group related snippets into collections. Perfect for project-specific knowledge bases, onboarding guides, or team runbooks.</p>
                 </div>
-              ))}
+                
+                <div className="bg-[var(--color-canvas-soft)] rounded-xl border border-[var(--color-hairline)] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,1)]">
+                   <div className="flex items-center gap-3 mb-3">
+                     <div className="size-6 rounded-md bg-[#007cf0]/10 flex items-center justify-center text-[#007cf0]">
+                       <Folders weight="fill" className="size-3" />
+                     </div>
+                     <span className="text-sm font-medium">Authentication UI</span>
+                     <span className="ml-auto text-xs text-[var(--color-mute)] font-mono">4 items</span>
+                   </div>
+                   <div className="flex items-center gap-3">
+                     <div className="size-6 rounded-md bg-[#7928ca]/10 flex items-center justify-center text-[#7928ca]">
+                       <Folders weight="fill" className="size-3" />
+                     </div>
+                     <span className="text-sm font-medium">Postgres Queries</span>
+                     <span className="ml-auto text-xs text-[var(--color-mute)] font-mono">12 items</span>
+                   </div>
+                </div>
+              </div>
+
+              {/* Card 2: Small Feature */}
+              <div 
+                className="bg-[var(--color-canvas)] rounded-2xl p-8 flex flex-col"
+                style={{
+                  boxShadow: `0px 2px 2px rgba(0,0,0,0.02), 0px 8px 8px -8px rgba(0,0,0,0.04), inset 0 0 0 1px var(--color-hairline)`
+                }}
+              >
+                <div className="size-10 rounded-lg bg-[var(--color-canvas-soft)] border border-[var(--color-hairline)] flex items-center justify-center mb-6">
+                  <MagnifyingGlass weight="duotone" className="size-5 text-[var(--color-ink)]" />
+                </div>
+                <h3 className="text-xl font-semibold text-[var(--color-ink)] mb-2">Instant Search</h3>
+                <p className="text-[var(--color-body)]">Full-text search across titles, descriptions, and code. Find what you need in milliseconds, directly from the command palette.</p>
+              </div>
+
+              {/* Card 3: Small Feature */}
+              <div 
+                className="bg-[var(--color-canvas)] rounded-2xl p-8 flex flex-col"
+                style={{
+                  boxShadow: `0px 2px 2px rgba(0,0,0,0.02), 0px 8px 8px -8px rgba(0,0,0,0.04), inset 0 0 0 1px var(--color-hairline)`
+                }}
+              >
+                <div className="size-10 rounded-lg bg-[var(--color-canvas-soft)] border border-[var(--color-hairline)] flex items-center justify-center mb-6">
+                  <ShareNetwork weight="duotone" className="size-5 text-[var(--color-ink)]" />
+                </div>
+                <h3 className="text-xl font-semibold text-[var(--color-ink)] mb-2">Share Securely</h3>
+                <p className="text-[var(--color-body)]">Generate shareable links for any snippet. Export as raw text, formatted markdown, or an embedded gist.</p>
+              </div>
+
+              {/* Card 4: Medium Feature */}
+              <div 
+                className="md:col-span-2 bg-[#0070f3] rounded-2xl p-8 lg:p-10 flex flex-col justify-between text-white overflow-hidden relative"
+                style={{
+                  boxShadow: `0px 8px 16px -4px rgba(0,112,243,0.2), inset 0 0 0 1px rgba(255,255,255,0.1)`
+                }}
+              >
+                {/* Decorative glow inside card */}
+                <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-white/20 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/4 pointer-events-none" />
+
+                <div className="relative z-10 max-w-md">
+                  <div className="size-10 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center mb-6 backdrop-blur-md">
+                    <Palette weight="duotone" className="size-5 text-white" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-white mb-2">Personalize Your Space</h3>
+                  <p className="text-[#d3e5ff] mb-8">Make it yours. Choose your favorite themes, configure keyboard shortcuts, and adjust typography to match your editor.</p>
+                  <button type="button" onClick={() => navigate('/settings')} className="px-5 py-2.5 bg-white text-[#0070f3] text-sm font-medium rounded-full hover:opacity-90 transition-opacity inline-flex items-center gap-2 w-fit shadow-md">
+                    Explore Themes &rarr;
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="border-t border-[#2a2a3a]/30 bg-[#0a0a10]">
-          <div className="max-w-7xl mx-auto px-8 py-20 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div>
-              <h2 className="text-lg font-semibold font-heading text-[#ededf2] mb-1">Get started</h2>
-              <p className="text-sm text-[#94949e]">Free for individuals. No sign-up required.</p>
-            </div>
+        {/* CTA Banner */}
+        <section className="bg-[var(--color-canvas)] border-y border-[var(--color-hairline)]">
+          <div className="max-w-[1400px] mx-auto px-6 py-24 text-center">
+            <h2 className="text-3xl md:text-5xl font-semibold tracking-[-1.28px] text-[var(--color-ink)] mb-6">
+              Ready to organize your code?
+            </h2>
+            <p className="text-lg text-[var(--color-body)] mb-10 max-w-xl mx-auto">
+              Join thousands of developers who save hours every week by keeping their best code at their fingertips.
+            </p>
             <button
               type="button"
-              onClick={() => navigate('/snippets/new')}
-              className="px-6 py-2.5 text-sm font-medium rounded-lg bg-[#818cf8] text-[#0c0c12] hover:bg-[#939eff] transition-colors cursor-pointer whitespace-nowrap"
+              onClick={() => navigate('/login')}
+              className="px-8 py-4 h-14 text-lg font-medium rounded-full bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:opacity-90 transition-all active:scale-[0.98] cursor-pointer shadow-[0_4px_14px_0_rgba(0,0,0,0.1)]"
             >
-              Create your first snippet
+              Start using SnippetVault for free
             </button>
           </div>
         </section>
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-[#2a2a3a]/30">
-        <div className="max-w-7xl mx-auto px-8 py-16">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
-            <div>
-              <div className="flex items-center gap-2 mb-4">
-                <div className="size-6 rounded-md bg-[#818cf8] flex items-center justify-center">
-                  <svg className="size-3 text-[#0c0c12]" viewBox="0 0 24 24" fill="currentColor">
+      <footer className="bg-[var(--color-canvas-soft)] pt-20 pb-10">
+        <div className="max-w-[1400px] mx-auto px-6">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-12 md:gap-8 mb-16">
+            <div className="col-span-2">
+              <div className="flex items-center gap-2 mb-6">
+                <div className="size-6 rounded-md bg-[var(--color-primary)] flex items-center justify-center">
+                  <svg className="size-3 text-[var(--color-on-primary)]" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
                   </svg>
                 </div>
-                <span className="text-sm font-semibold">Snippet Manager</span>
+                <span className="text-sm font-semibold tracking-tight text-[var(--color-ink)]">SnippetVault</span>
               </div>
-              <p className="text-xs text-[#666673] leading-relaxed max-w-xs">
-                Save, organize, and share code snippets. Built for developers who value their workflow.
+              <p className="text-sm text-[var(--color-body)] leading-relaxed max-w-xs mb-6">
+                A modern platform to save, organize, and retrieve the code that matters to your workflow.
               </p>
             </div>
+            
             <div>
-              <p className="text-xs font-semibold text-[#94949e] tracking-[0.1em] uppercase mb-4">Product</p>
-              <div className="flex flex-col gap-2.5">
-                <button type="button" onClick={() => navigate('/dashboard')} className="text-xs text-[#666673] hover:text-[#ededf2] transition-colors text-left cursor-pointer">Dashboard</button>
-                <button type="button" onClick={() => navigate('/snippets')} className="text-xs text-[#666673] hover:text-[#ededf2] transition-colors text-left cursor-pointer">Snippets</button>
-                <button type="button" onClick={() => navigate('/snippets/new')} className="text-xs text-[#666673] hover:text-[#ededf2] transition-colors text-left cursor-pointer">New Snippet</button>
-              </div>
+              <h4 className="text-sm font-medium text-[var(--color-ink)] mb-5">Product</h4>
+              <ul className="flex flex-col gap-3">
+                <li><button onClick={() => navigate('/dashboard')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Dashboard</button></li>
+                <li><button onClick={() => navigate('/snippets')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Snippets</button></li>
+                <li><button onClick={() => navigate('/collections')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Collections</button></li>
+                <li><button type="button" onClick={() => navigate('/integrations')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Integrations</button></li>
+              </ul>
             </div>
+            
             <div>
-              <p className="text-xs font-semibold text-[#94949e] tracking-[0.1em] uppercase mb-4">Resources</p>
-              <div className="flex flex-col gap-2.5">
-                <span className="text-xs text-[#666673]">Documentation</span>
-                <span className="text-xs text-[#666673]">API Reference</span>
-                <span className="text-xs text-[#666673]">GitHub</span>
-              </div>
+              <h4 className="text-sm font-medium text-[var(--color-ink)] mb-5">Resources</h4>
+              <ul className="flex flex-col gap-3">
+                <li><button type="button" onClick={() => navigate('/docs')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Documentation</button></li>
+                <li><button type="button" onClick={() => navigate('/api-docs')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">API Reference</button></li>
+                <li><button type="button" onClick={() => navigate('/blog')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Blog</button></li>
+                <li><button type="button" onClick={() => navigate('/community')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Community</button></li>
+              </ul>
             </div>
+
             <div>
-              <p className="text-xs font-semibold text-[#94949e] tracking-[0.1em] uppercase mb-4">Stack</p>
-              <div className="flex flex-col gap-2.5 text-xs text-[#666673]">
-                <span>Node.js + Express</span>
-                <span>TypeScript + Prisma</span>
-                <span>React + Tailwind CSS</span>
-                <span>PostgreSQL</span>
-              </div>
+              <h4 className="text-sm font-medium text-[var(--color-ink)] mb-5">Company</h4>
+              <ul className="flex flex-col gap-3">
+                <li><button type="button" onClick={() => navigate('/about')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">About</button></li>
+                <li><button type="button" onClick={() => navigate('/careers')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Careers</button></li>
+                <li><button type="button" onClick={() => navigate('/legal')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Legal</button></li>
+              </ul>
             </div>
           </div>
-        </div>
-        <div className="border-t border-[#2a2a3a]/30 py-5">
-          <div className="max-w-7xl mx-auto px-8 flex items-center justify-between text-xs text-[#52525b]">
-            <span>© {new Date().getFullYear()} Snippet Manager</span>
-            <span>Built with React + Express + Prisma</span>
+          
+          <div className="pt-8 border-t border-[var(--color-hairline)] flex flex-col md:flex-row items-center justify-between gap-4">
+            <span className="text-sm text-[var(--color-mute)]">&copy; {new Date().getFullYear()} SnippetVault. All rights reserved.</span>
+            <div className="flex items-center gap-6">
+              <button type="button" onClick={() => navigate('/privacy')} className="text-sm text-[var(--color-mute)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Privacy Policy</button>
+              <button type="button" onClick={() => navigate('/terms')} className="text-sm text-[var(--color-mute)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Terms of Service</button>
+            </div>
           </div>
         </div>
       </footer>

@@ -14,7 +14,7 @@ RUN npm run build
 # Production stage
 FROM nginx:alpine AS runner
 
-LABEL org.opencontainers.image.source=https://github.com/vailora-technolab/snippet-manager-frontend
+LABEL org.opencontainers.image.source=https://github.com/vailora-technolab/snippetvault-frontend
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 

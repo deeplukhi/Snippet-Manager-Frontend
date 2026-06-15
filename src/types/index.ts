@@ -15,7 +15,7 @@ export interface Tag {
   name: string;
   createdAt: string;
   updatedAt: string;
-  _count?: { snippets: number };
+  snippetCount: number;
 }
 
 export interface Collection {
@@ -24,7 +24,7 @@ export interface Collection {
   description: string | null;
   createdAt: string;
   updatedAt: string;
-  _count?: { snippets: number };
+  snippetCount: number;
 }
 
 export interface SnippetShare {
@@ -73,6 +73,14 @@ export interface SnippetListParams {
   language?: string;
   tagId?: string;
   collectionId?: string;
+}
+
+export interface UserProfile {
+  id: string;
+  firebaseUid: string;
+  email: string;
+  name: string | null;
+  avatar: string | null;
 }
 
 export interface SearchSnippetParams {

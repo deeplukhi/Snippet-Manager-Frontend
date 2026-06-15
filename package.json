@@ -1,11 +1,14 @@
 {
-  "name": "snippet-manager-frontend",
+  "name": "snippetvault-frontend",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
     "@tanstack/react-query": "^5.90.21",
     "axios": "^1.13.2",
+    "firebase": "^12.14.0",
+    "motion": "^12.40.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.12.0"

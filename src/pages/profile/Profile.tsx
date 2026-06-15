@@ -1,0 +1,395 @@
+import { useState, useEffect } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
+
+function getInitials(name: string | null, email: string): string {
+  if (name) {
+    return name.split(' ').map((n) => n[0]).join('').toUpperCase().slice(0, 2);
+  }
+  return email[0].toUpperCase();
+}
+
+interface EditorSettings {
+  theme: string;
+  fontSize: string;
+  tabWidth: string;
+  minimap: boolean;
+  lineWrapping: boolean;
+}
+
+const DEFAULT_SETTINGS: EditorSettings = {
+  theme: 'Proton Syntax',
+  fontSize: '14px',
+  tabWidth: '2 Spaces',
+  minimap: true,
+  lineWrapping: false,
+};
+
+const themes = [
+  { name: 'Proton Syntax' },
+  { name: 'One Dark' },
+  { name: 'Dracula' },
+];
+
+const tabSizes = ['2 Spaces', '4 Spaces', 'Tabs'];
+
+const shortcuts = [
+  { action: 'New Snippet', shortcut: '⌘ N' },
+  { action: 'Quick Search', shortcut: '⌘ P' },
+  { action: 'Toggle Sidebar', shortcut: '⌘ \\' },
+  { action: 'Save Changes', shortcut: '⌘ S' },
+];
+
+function loadSettings(): EditorSettings {
+  try {
+    const stored = localStorage.getItem('editor-settings');
+    return stored ? { ...DEFAULT_SETTINGS, ...JSON.parse(stored) } : DEFAULT_SETTINGS;
+  } catch {
+    return DEFAULT_SETTINGS;
+  }
+}
+
+export function Profile() {
+  const { user, updateProfile } = useAuth();
+  const [activeTab, setActiveTab] = useState('account');
+  const [name, setName] = useState('');
+  const [avatar, setAvatar] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [settings, setSettings] = useState<EditorSettings>(loadSettings);
+  const [settingsSaved, setSettingsSaved] = useState(false);
+  const [dirty, setDirty] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+      setName(user.name || '');
+      setAvatar(user.avatar || '');
+    }
+  }, [user]);
+
+  useEffect(() => {
+    setSettings(loadSettings());
+  }, []);
+
+  const updateSetting = <K extends keyof EditorSettings>(key: K, value: EditorSettings[K]) => {
+    setSettings((prev) => ({ ...prev, [key]: value }));
+    setDirty(true);
+  };
+
+  const handleSaveSettings = () => {
+    localStorage.setItem('editor-settings', JSON.stringify(settings));
+    setDirty(false);
+    setSettingsSaved(true);
+    setTimeout(() => setSettingsSaved(false), 3000);
+  };
+
+  const handleDiscardSettings = () => {
+    setSettings(loadSettings());
+    setDirty(false);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setMessage(null);
+    setSaving(true);
+    try {
+      await updateProfile({ name: name.trim() || undefined, avatar: avatar.trim() || undefined });
+      setMessage({ type: 'success', text: 'Profile updated successfully' });
+    } catch (err: any) {
+      setMessage({ type: 'error', text: err.message || 'Failed to update profile' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (!user) return null;
+
+  const tabs = [
+    { id: 'account', label: 'Account', icon: 'person' },
+    { id: 'editor', label: 'Editor', icon: 'code_blocks' },
+    { id: 'shortcuts', label: 'Shortcuts', icon: 'keyboard_command_key' },
+  ];
+
+  const tabIconPaths: Record<string, string> = {
+    person: 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z',
+    code_blocks: 'M11 3h2v18h-2V3zM7 7l-5 5 5 5 1.41-1.41L4.83 12l3.58-3.59L7 7zm10 0l-1.41 1.41L19.17 12l-3.58 3.59L17 17l5-5-5-5z',
+    keyboard_command_key: 'M17.5 2C15.57 2 14 3.57 14 5.5c0 .54.12 1.05.34 1.5H9.66c.22-.45.34-.96.34-1.5C10 3.57 8.43 2 6.5 2S3 3.57 3 5.5 4.57 9 6.5 9h.73l-2.93 8.5A2.496 2.496 0 006.5 22c1.93 0 3.5-1.57 3.5-3.5 0-.54-.12-1.05-.34-1.5h4.68c-.22.45-.34.96-.34 1.5 0 1.93 1.57 3.5 3.5 3.5s3.5-1.57 3.5-3.5S19.43 12 17.5 12h-.73l2.93-8.5A2.496 2.496 0 0017.5 2zm0 4c-.83 0-1.5-.67-1.5-1.5S16.67 3 17.5 3 19 3.67 19 4.5 18.33 6 17.5 6zm-11 0C5.67 6 5 5.33 5 4.5S5.67 3 6.5 3 8 3.67 8 4.5 7.33 6 6.5 6zm0 13c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5S7.33 19 6.5 19zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z',
+  };
+
+  return (
+    <div className="max-w-3xl mx-auto space-y-8">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight text-[#ededf2]">Profile</h1>
+        <p className="text-sm text-[#a1a1a1] mt-1">Manage your account and editor preferences</p>
+      </div>
+
+      <div className="flex border-b border-[#2a2a3a]/50 mb-2">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setActiveTab(tab.id)}
+            className={`flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition-colors cursor-pointer ${
+              activeTab === tab.id
+                ? 'border-[#818cf8] text-[#818cf8]'
+                : 'border-transparent text-[#94949e] hover:text-[#ededf2] hover:border-[#2a2a3a]'
+            }`}
+          >
+            <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d={tabIconPaths[tab.icon]} />
+            </svg>
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {activeTab === 'account' && (
+        <div className="bg-[#15151e] rounded-xl border border-[#2a2a3a]/50 p-8">
+          <div className="flex items-center gap-6 mb-8 pb-6 border-b border-[#2a2a3a]/30">
+            <div className="size-16 rounded-full bg-[#818cf8]/20 flex items-center justify-center text-xl font-semibold text-[#818cf8] shrink-0 overflow-hidden">
+              {user.avatar ? (
+                <img src={user.avatar} alt="" className="size-full object-cover" />
+              ) : (
+                getInitials(user.name, user.email)
+              )}
+            </div>
+            <div>
+              <p className="text-sm font-medium text-[#ededf2]">{user.name || 'Unnamed'}</p>
+              <p className="text-xs text-[#a1a1a1]">{user.email}</p>
+            </div>
+          </div>
+
+          {message && (
+            <div className={`mb-6 rounded-[8px] p-3 text-xs flex items-start gap-2 ${
+              message.type === 'success'
+                ? 'bg-green-500/10 border border-green-500/20 text-green-400'
+                : 'bg-red-500/10 border border-red-500/20 text-red-400'
+            }`}>
+              <svg className="size-4 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                {message.type === 'success' ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                )}
+              </svg>
+              <span>{message.text}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label htmlFor="profile-name" className="block text-xs font-mono text-[#a1a1a1] uppercase tracking-wider mb-2">
+                Display Name
+              </label>
+              <input
+                id="profile-name"
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full h-11 bg-[#0c0c12] text-[#ededf2] border border-[#2a2a3a] rounded-[6px] px-4 text-sm focus:outline-none focus:border-[#818cf8]/50 focus:ring-1 focus:ring-[#818cf8]/50 transition-all font-sans"
+                placeholder="Your display name"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="profile-email" className="block text-xs font-mono text-[#a1a1a1] uppercase tracking-wider mb-2">
+                Email
+              </label>
+              <input
+                id="profile-email"
+                type="email"
+                value={user.email}
+                disabled
+                className="w-full h-11 bg-[#0c0c12] text-[#666673] border border-[#2a2a3a] rounded-[6px] px-4 text-sm font-sans cursor-not-allowed"
+              />
+              <p className="text-[10px] text-[#666673] mt-1.5">Email cannot be changed</p>
+            </div>
+
+            <div>
+              <label htmlFor="profile-avatar" className="block text-xs font-mono text-[#a1a1a1] uppercase tracking-wider mb-2">
+                Avatar URL
+              </label>
+              <input
+                id="profile-avatar"
+                type="url"
+                value={avatar}
+                onChange={(e) => setAvatar(e.target.value)}
+                className="w-full h-11 bg-[#0c0c12] text-[#ededf2] border border-[#2a2a3a] rounded-[6px] px-4 text-sm focus:outline-none focus:border-[#818cf8]/50 focus:ring-1 focus:ring-[#818cf8]/50 transition-all font-sans"
+                placeholder="https://avatar.vercel.sh/username"
+              />
+            </div>
+
+            <div className="pt-2">
+              <button
+                type="submit"
+                disabled={saving}
+                className="px-6 h-11 bg-[#818cf8] text-[#0c0c12] hover:bg-[#939eff] transition-all rounded-[6px] text-sm font-semibold flex items-center justify-center gap-2 active:scale-[0.99] cursor-pointer disabled:opacity-50"
+              >
+                {saving ? (
+                  <>
+                    <svg className="animate-spin size-4" viewBox="0 0 24 24" fill="none">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                    </svg>
+                    Saving...
+                  </>
+                ) : (
+                  'Save Changes'
+                )}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {activeTab === 'editor' && (
+        <div className="bg-[#15151e] rounded-xl border border-[#2a2a3a]/50 p-8 space-y-8">
+          <div>
+            <h3 className="text-sm font-semibold text-[#94949e] mb-3">Interface Theme</h3>
+            <div className="grid grid-cols-3 gap-4">
+              {themes.map((theme) => (
+                <button
+                  key={theme.name}
+                  type="button"
+                  onClick={() => updateSetting('theme', theme.name)}
+                  className={`cursor-pointer text-left p-4 rounded-lg border transition-colors ${
+                    settings.theme === theme.name
+                      ? 'border-[#818cf8] bg-[#818cf8]/5'
+                      : 'border-[#2a2a3a] bg-[#22222a] hover:border-[#2a2a3a]/80'
+                  }`}
+                >
+                  <div className="h-16 rounded-md bg-[#0d0d12] border border-[#2a2a3a]/30 mb-3 flex items-center justify-center">
+                    <svg className="size-6 text-[#34d399]" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
+                    </svg>
+                  </div>
+                  <span className="text-xs font-semibold text-[#ededf2]">{theme.name}</span>
+                  {settings.theme === theme.name && (
+                    <svg className="size-4 text-[#34d399] mt-1" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                    </svg>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-semibold text-[#94949e] mb-3">Font Size (px)</h3>
+            <div className="flex gap-2">
+              {['12px', '14px', '16px', '18px'].map((size) => (
+                <button
+                  key={size}
+                  type="button"
+                  onClick={() => updateSetting('fontSize', size)}
+                  className={`cursor-pointer px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    settings.fontSize === size
+                      ? 'bg-[#818cf8] text-white'
+                      : 'bg-[#22222a] text-[#94949e] border border-[#2a2a3a] hover:bg-[#1c1c28]'
+                  }`}
+                >
+                  {size}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-semibold text-[#94949e] mb-3">Tab Width</h3>
+            <div className="flex gap-2">
+              {tabSizes.map((size) => (
+                <button
+                  key={size}
+                  type="button"
+                  onClick={() => updateSetting('tabWidth', size)}
+                  className={`cursor-pointer px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    settings.tabWidth === size
+                      ? 'bg-[#818cf8] text-white'
+                      : 'bg-[#22222a] text-[#94949e] border border-[#2a2a3a] hover:bg-[#1c1c28]'
+                  }`}
+                >
+                  {size}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            {[
+              { key: 'minimap' as const, label: 'Minimap', desc: 'Display a high-level overview of code' },
+              { key: 'lineWrapping' as const, label: 'Line Wrapping', desc: 'Wrap long lines to viewport width' },
+            ].map((item) => (
+              <label
+                key={item.key}
+                className="flex items-center justify-between py-3 cursor-pointer"
+              >
+                <div>
+                  <span className="text-sm font-medium text-[#ededf2]">{item.label}</span>
+                  <p className="text-xs text-[#a1a1a1]">{item.desc}</p>
+                </div>
+                <div className="relative">
+                  <input
+                    type="checkbox"
+                    className="sr-only peer"
+                    checked={settings[item.key]}
+                    onChange={(e) => updateSetting(item.key, e.target.checked)}
+                  />
+                  <div className="w-10 h-6 bg-[#1c1c28] rounded-full peer peer-checked:bg-[#818cf8] transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-4" />
+                </div>
+              </label>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-4 pt-4 border-t border-[#2a2a3a]/50">
+            <button
+              type="button"
+              onClick={handleDiscardSettings}
+              className="px-4 h-10 bg-transparent border border-[#2a2a3a] text-[#ededf2] hover:bg-[#1c1c28] transition-all rounded-[6px] text-sm font-medium cursor-pointer"
+            >
+              Discard
+            </button>
+            <button
+              type="button"
+              onClick={handleSaveSettings}
+              className="px-6 h-10 bg-[#818cf8] text-[#0c0c12] hover:bg-[#939eff] transition-all rounded-[6px] text-sm font-semibold cursor-pointer"
+            >
+              Save Configuration
+            </button>
+            {settingsSaved && (
+              <span className="flex items-center gap-1.5 text-xs text-[#34d399]">
+                <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                </svg>
+                Settings saved
+              </span>
+            )}
+            {dirty && !settingsSaved && (
+              <span className="text-xs text-[#fbbf24]">Unsaved changes</span>
+            )}
+          </div>
+        </div>
+      )}
+
+      {activeTab === 'shortcuts' && (
+        <div className="bg-[#15151e] rounded-xl border border-[#2a2a3a]/50 p-8">
+          <div className="overflow-hidden border border-[#2a2a3a] rounded-lg">
+            <div className="grid grid-cols-2 gap-0">
+              <div className="px-4 py-2 text-xs font-semibold text-[#a1a1a1] uppercase tracking-wider border-b border-[#2a2a3a]/50 bg-[#22222a]">
+                Action
+              </div>
+              <div className="px-4 py-2 text-xs font-semibold text-[#a1a1a1] uppercase tracking-wider border-b border-[#2a2a3a]/50 bg-[#22222a]">
+                Shortcut
+              </div>
+              {shortcuts.map((item) => (
+                <div key={item.action}>
+                  <div className="px-4 py-3 text-sm text-[#ededf2] border-b border-[#2a2a3a]/30">{item.action}</div>
+                  <div className="px-4 py-3 text-sm text-[#94949e] font-mono border-b border-[#2a2a3a]/30">{item.shortcut}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+export default Profile;
