@@ -81,6 +81,11 @@ body {
 }
 
 ::selection {
+  background-color: var(--color-ink);
+  color: var(--color-canvas);
+}
+
+.dark ::selection {
   background-color: #ededf2;
   color: #171717;
 }

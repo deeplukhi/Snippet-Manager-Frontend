@@ -1,15 +1,5 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-
-function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    if (pathname === '/dashboard') return;
-    const main = document.querySelector('main');
-    if (main) main.scrollTo(0, 0); else window.scrollTo(0, 0);
-  }, [pathname]);
-  return null;
-}
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import { AuthProvider } from '@/contexts/AuthContext';
@@ -36,6 +26,16 @@ import { Documentation } from '@/pages/info/Documentation';
 import { ApiReference } from '@/pages/info/ApiReference';
 import { Blog } from '@/pages/info/Blog';
 import { Community } from '@/pages/info/Community';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (pathname === '/dashboard') return;
+    const main = document.querySelector('main');
+    if (main) main.scrollTo({ top: 0, behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [pathname]);
+  return null;
+}
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -110,14 +110,7 @@ function App() {
                 </ProtectedRoute>
               }
             />
-            <Route
-              path="/snippets"
-              element={
-                <ProtectedRoute>
-                  <SearchSnippets />
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/snippets" element={<Navigate to="/search" replace />} />
             <Route
               path="/search"
               element={

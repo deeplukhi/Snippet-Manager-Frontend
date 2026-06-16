@@ -30,7 +30,7 @@ export function Signup() {
     }
     setLoading(true);
     try {
-      await signUpWithEmail(email, password, name.trim() || undefined);
+      await signUpWithEmail(email.trim(), password, name.trim() || undefined);
     } catch (err: any) {
       console.error(err);
       setError(err.message || 'An error occurred during sign up');

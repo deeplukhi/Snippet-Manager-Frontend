@@ -25,7 +25,7 @@ export function Login() {
     setError('');
     setLoading(true);
     try {
-      await loginWithEmail(email, password);
+      await loginWithEmail(email.trim(), password);
     } catch (err: any) {
       console.error(err);
       setError(err.message || 'An error occurred during sign in');

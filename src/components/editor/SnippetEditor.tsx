@@ -33,9 +33,10 @@ interface SnippetEditorProps {
   language: string;
   error?: string;
   label?: string;
+  height?: string;
 }
 
-export function SnippetEditor({ value, onChange, language, error, label = 'Code *' }: SnippetEditorProps) {
+export function SnippetEditor({ value, onChange, language, error, label = 'Code *', height = '400px' }: SnippetEditorProps) {
   const { theme } = useTheme();
   const editorRef = useRef<Parameters<OnMount>[0] | null>(null);
   const isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
@@ -73,7 +74,7 @@ export function SnippetEditor({ value, onChange, language, error, label = 'Code 
       </div>
       <div className={`border ${error ? 'border-error' : 'border-hairline'} rounded-sm overflow-hidden transition-colors duration-200`}>
         <Editor
-          height="400px"
+          height={height}
           language={monacoLanguage}
           value={value}
           onChange={(val) => onChange(val ?? '')}

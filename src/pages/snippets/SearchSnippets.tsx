@@ -38,7 +38,7 @@ export function SearchSnippets() {
   const [showShareId, setShowShareId] = useState<string | null>(null);
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
 
-  const { data: tagsData } = useQuery({
+  const { data: tagsData, isLoading: isTagsLoading } = useQuery({
     queryKey: queryKeys.tags.list(),
     queryFn: () => tagsService.list(),
     select: (res) => res.data,
@@ -121,14 +121,18 @@ export function SearchSnippets() {
             options={languageOptions.map(opt => ({ value: opt, label: opt }))}
           />
 
-          <Select
-            value={selectedTagId}
-            onChange={(val) => { setSelectedTagId(val); setPage(1); }}
-            variant="pill"
-            placeholder="All Tags"
-            className="min-w-[130px]"
-            options={[{ value: '', label: 'All Tags' }, ...tagOptions.map(tag => ({ value: tag.id, label: tag.name }))]}
-          />
+          {isTagsLoading ? (
+            <div className="h-8 w-[130px] rounded-full bg-canvas-soft-2 animate-pulse" />
+          ) : (
+            <Select
+              value={selectedTagId}
+              onChange={(val) => { setSelectedTagId(val); setPage(1); }}
+              variant="pill"
+              placeholder="All Tags"
+              className="min-w-[130px]"
+              options={[{ value: '', label: 'All Tags' }, ...tagOptions.map(tag => ({ value: tag.id, label: tag.name }))]}
+            />
+          )}
 
           <button
             type="button"

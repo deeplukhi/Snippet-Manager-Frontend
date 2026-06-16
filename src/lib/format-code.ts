@@ -15,9 +15,7 @@ const langToParser: Record<string, { parser: string; plugins: any[] }> = {
   scss: { parser: 'scss', plugins: [postcssParser] },
   less: { parser: 'less', plugins: [postcssParser] },
   json: { parser: 'json', plugins: [typescriptParser] },
-  json5: { parser: 'json5', plugins: [typescriptParser] },
   markdown: { parser: 'markdown', plugins: [markdownParser] },
-  mdx: { parser: 'mdx', plugins: [markdownParser] },
   yaml: { parser: 'yaml', plugins: [typescriptParser] },
 };
 
