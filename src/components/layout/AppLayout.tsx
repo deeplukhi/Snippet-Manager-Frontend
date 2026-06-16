@@ -1,6 +1,8 @@
 import { type ReactNode, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
+import { Breadcrumbs } from './Breadcrumbs';
+import { BreadcrumbProvider } from '@/contexts/BreadcrumbContext';
 import { useAuth } from '@/contexts/AuthContext';
 
 interface AppLayoutProps {
@@ -30,6 +32,7 @@ export function AppLayout({ children }: AppLayoutProps) {
     <div className="flex h-[100dvh] bg-canvas-soft text-ink font-sans">
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <BreadcrumbProvider>
         <header className="sticky top-0 z-30 bg-canvas/90 backdrop-blur-sm border-b border-hairline px-4 md:px-6 py-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 md:gap-4 flex-1 min-w-0">
             <button
@@ -42,6 +45,7 @@ export function AppLayout({ children }: AppLayoutProps) {
               </svg>
             </button>
 
+            <Breadcrumbs />
           </div>
 
           <div className="flex items-center gap-2 md:gap-4 mr-6">
@@ -106,7 +110,10 @@ export function AppLayout({ children }: AppLayoutProps) {
           </div>
         </header>
 
-        <div className="flex-1 p-4 md:p-6 overflow-y-auto">{children}</div>
+        <div className="flex-1 p-4 md:p-6 overflow-y-auto">
+          {children}
+        </div>
+        </BreadcrumbProvider>
       </main>
     </div>
   );

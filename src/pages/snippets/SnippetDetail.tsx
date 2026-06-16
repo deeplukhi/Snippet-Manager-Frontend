@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { AppLayout } from '@/components/layout/AppLayout';
@@ -11,6 +11,7 @@ import { Select } from '@/components/ui/Select';
 import { SnippetEditor, supportedLanguages } from '@/components/editor/SnippetEditor';
 import { MarkdownPreview } from '@/components/ui/MarkdownPreview';
 import { ExportShareModal } from '@/components/ExportShareModal';
+import { useBreadcrumbLabel } from '@/contexts/BreadcrumbContext';
 import { queryKeys } from '@/lib/query-keys';
 import { getTagColor } from '@/lib/tag-colors';
 import { snippetsService } from '@/services/snippets.service';
@@ -41,6 +42,12 @@ export function SnippetDetail() {
     select: (res) => res.data,
     enabled: !!id,
   });
+
+  const { setLabel } = useBreadcrumbLabel();
+  useEffect(() => {
+    setLabel(snippet?.title ?? null);
+    return () => setLabel(null);
+  }, [snippet?.title, setLabel]);
 
   const { data: tagsData } = useQuery({
     queryKey: queryKeys.tags.list(),

@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { useBreadcrumbLabel } from '@/contexts/BreadcrumbContext';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
@@ -14,6 +16,8 @@ export function CollectionDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
+  const { setLabel } = useBreadcrumbLabel();
+
   const { data: colData, isLoading: colLoading } = useQuery({
     queryKey: ['collections', 'detail', id!],
     queryFn: async () => {
@@ -24,6 +28,11 @@ export function CollectionDetail() {
     },
     enabled: !!id,
   });
+
+  useEffect(() => {
+    setLabel(colData?.name ?? null);
+    return () => setLabel(null);
+  }, [colData?.name, setLabel]);
 
   const { data: snippetsData, isLoading: snippetsLoading } = useQuery({
     queryKey: queryKeys.snippets.list({ collectionId: id }),
