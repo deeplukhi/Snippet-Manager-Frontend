@@ -54,7 +54,7 @@ export function SnippetDetail() {
     mutationFn: () => snippetsService.delete(id!),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.snippets.all });
-      navigate('/');
+      navigate('/dashboard');
     },
   });
 
@@ -112,7 +112,7 @@ export function SnippetDetail() {
       <AppLayout>
         <div className="text-center py-20">
           <h2 className="text-lg font-semibold text-[#94949e]">Snippet not found</h2>
-          <Button variant="secondary" className="mt-4" onClick={() => navigate('/')}>
+          <Button variant="secondary" className="mt-4" onClick={() => navigate('/dashboard')}>
             Back to Dashboard
           </Button>
         </div>

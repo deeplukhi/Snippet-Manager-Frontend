@@ -53,7 +53,7 @@ export function NewSnippet() {
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.snippets.all });
-      navigate('/');
+      navigate('/dashboard');
     },
     onError: (err: Error) => setError(err.message),
   });
@@ -81,7 +81,7 @@ export function NewSnippet() {
             <p className="text-sm text-[#666673] mt-1">Store a new piece of logic or configuration.</p>
           </div>
           <div className="flex items-center gap-3">
-            <Button type="button" variant="secondary" onClick={() => navigate('/')}>
+            <Button type="button" variant="secondary" onClick={() => navigate('/dashboard')}>
               Cancel
             </Button>
             <Button type="submit" loading={createMutation.isPending} icon={

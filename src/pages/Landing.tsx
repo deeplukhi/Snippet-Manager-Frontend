@@ -52,6 +52,11 @@ export function Landing() {
 
   useEffect(() => { setMounted(true); }, []);
 
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   useEffect(() => {
     if (!mounted) return;
     const timer = setInterval(() => setActiveSnippet((p) => (p + 1) % snippets.length), 4000);
@@ -88,9 +93,9 @@ export function Landing() {
             <span className="text-sm font-semibold tracking-tight text-[var(--color-ink)]">SnippetVault</span>
           </div>
           <nav className="hidden md:flex items-center gap-2">
-            <button type="button" onClick={() => navigate('/features')} className="px-4 py-1.5 text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors rounded-full hover:bg-[var(--color-canvas-soft-2)] cursor-pointer">Features</button>
-            <button type="button" onClick={() => navigate('/templates')} className="px-4 py-1.5 text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors rounded-full hover:bg-[var(--color-canvas-soft-2)] cursor-pointer">Templates</button>
-            <button type="button" onClick={() => navigate('/docs')} className="px-4 py-1.5 text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors rounded-full hover:bg-[var(--color-canvas-soft-2)] cursor-pointer">Docs</button>
+            <button type="button" onClick={() => scrollTo('features')} className="px-4 py-1.5 text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors rounded-full hover:bg-[var(--color-canvas-soft-2)] cursor-pointer">Features</button>
+            <button type="button" onClick={() => scrollTo('templates')} className="px-4 py-1.5 text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors rounded-full hover:bg-[var(--color-canvas-soft-2)] cursor-pointer">Templates</button>
+            <button type="button" onClick={() => scrollTo('docs')} className="px-4 py-1.5 text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors rounded-full hover:bg-[var(--color-canvas-soft-2)] cursor-pointer">Docs</button>
           </nav>
           <div className="flex items-center gap-3">
             <button
@@ -278,7 +283,7 @@ export function Landing() {
         </section>
 
         {/* Polarity Flipped Section (Showcase Band Dark) */}
-        <section className="bg-[var(--color-primary)] text-[var(--color-on-primary)] py-24 border-y border-[var(--color-on-primary)]/10 relative overflow-hidden">
+        <section id="templates" className="bg-[var(--color-primary)] text-[var(--color-on-primary)] py-24 border-y border-[var(--color-on-primary)]/10 relative overflow-hidden">
           {/* Subtle mesh in the dark section */}
           <div className="pointer-events-none absolute inset-0 opacity-20">
             <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-bl from-[#7928ca] to-transparent rounded-full blur-[100px] translate-x-1/3 -translate-y-1/3" />
@@ -365,7 +370,7 @@ export function Landing() {
         </section>
 
         {/* Bento Grid */}
-        <section className="py-32 bg-[var(--color-canvas-soft)]">
+        <section id="features" className="py-32 bg-[var(--color-canvas-soft)]">
           <div className="max-w-[1400px] mx-auto px-6">
             <div className="mb-16">
               <h2 className="text-3xl md:text-4xl font-semibold tracking-[-1.28px] text-[var(--color-ink)] mb-4">
@@ -464,7 +469,7 @@ export function Landing() {
         </section>
 
         {/* CTA Banner */}
-        <section className="bg-[var(--color-canvas)] border-y border-[var(--color-hairline)]">
+        <section id="docs" className="bg-[var(--color-canvas)] border-y border-[var(--color-hairline)]">
           <div className="max-w-[1400px] mx-auto px-6 py-24 text-center">
             <h2 className="text-3xl md:text-5xl font-semibold tracking-[-1.28px] text-[var(--color-ink)] mb-6">
               Ready to organize your code?
