@@ -116,7 +116,7 @@ export function Profile() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-8">
+    <div className="max-w-3xl mx-auto space-y-8 pt-14 pb-18">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-ink">Profile</h1>
         <p className="text-sm text-mute mt-1">Manage your account and editor preferences</p>

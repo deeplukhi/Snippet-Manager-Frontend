@@ -179,18 +179,29 @@ export function NewSnippet() {
         <div>
           <span className="text-[12px] font-mono text-body uppercase tracking-wider">Tags</span>
           <div className="flex flex-wrap gap-2 mt-2">
-            {tags.map((tag) => (
-              <button
-                key={tag.id}
-                type="button"
-                onClick={() => toggleTag(tag.id)}
-                className={`cursor-pointer ${
-                  selectedTagIds.includes(tag.id) ? 'ring-2 ring-primary rounded-full' : ''
-                }`}
-              >
-                <Badge variant="tag" color={getTagColor(tag.name)}>{tag.name}</Badge>
-              </button>
-            ))}
+            {tags.map((tag) => {
+              const colors = getTagColor(tag.name);
+              const selected = selectedTagIds.includes(tag.id);
+              return (
+                <button
+                  key={tag.id}
+                  type="button"
+                  onClick={() => toggleTag(tag.id)}
+                  className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer ${
+                    selected
+                      ? `${colors.selected} text-white shadow-sm scale-105 border border-transparent`
+                      : `${colors.bg} ${colors.text} ${colors.border} hover:scale-105`
+                  }`}
+                >
+                  {selected && (
+                    <svg className="size-3" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                    </svg>
+                  )}
+                  {tag.name}
+                </button>
+              );
+            })}
           </div>
         </div>
 

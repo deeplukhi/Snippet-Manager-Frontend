@@ -56,7 +56,7 @@ export function AppLayout({ children }: AppLayoutProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 mr-12">
             <Link
               to="/snippets/new"
               className="inline-flex items-center gap-1.5 px-5 h-9 bg-primary text-on-primary rounded-full text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all duration-200 cursor-pointer"
