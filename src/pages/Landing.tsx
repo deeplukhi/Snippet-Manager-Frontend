@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { motion, useReducedMotion } from 'motion/react';
+import { useHighlight } from '@/lib/useHighlight';
+import type { ThemedToken } from 'shiki';
 import { 
   MagnifyingGlass, 
   ShareNetwork, 
@@ -53,6 +55,8 @@ export function Landing() {
   const reduceMotion = useReducedMotion();
 
   useEffect(() => { setMounted(true); }, []);
+
+  const { tokens, isReady } = useHighlight(snippets[activeSnippet].code, snippets[activeSnippet].lang);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -348,8 +352,27 @@ className="flex flex-wrap items-center gap-3 md:gap-4"
                 initial={{ opacity: 0, filter: 'blur(4px)' }}
                 animate={{ opacity: 1, filter: 'blur(0px)' }}
                 transition={{ duration: 0.3 }}
-                className="p-6 font-mono text-[13px] leading-relaxed overflow-x-auto min-h-[220px] text-[#e2e8f0]"
-              >{snippets[activeSnippet].code}</motion.pre>
+                className="p-6 font-mono text-[13px] leading-relaxed overflow-x-auto min-h-[220px]"
+              >{isReady
+                ? tokens.map((line, i) => (
+                    <span key={i} className="flex">
+                      {line.length === 0 ? (
+                        <span className="whitespace-pre"> </span>
+                      ) : (
+                        line.map((t, j) => {
+                          const style: React.CSSProperties = {};
+                          if (t.color) style.color = t.color;
+                          if (t.fontStyle) {
+                            if (t.fontStyle & 1) style.fontStyle = 'italic';
+                            if (t.fontStyle & 2) style.fontWeight = 'bold';
+                            if (t.fontStyle & 4) style.textDecoration = 'underline';
+                          }
+                          return <span key={j} style={style} className="whitespace-pre">{t.content}</span>;
+                        })
+                      )}
+                    </span>
+                  ))
+                : snippets[activeSnippet].code}</motion.pre>
               <div className="flex items-center justify-between px-6 py-3 border-t border-white/10 bg-[#111] text-[11px] font-mono text-[#666]">
                 <div className="flex items-center gap-4">
                   <span className="flex items-center gap-1.5">
