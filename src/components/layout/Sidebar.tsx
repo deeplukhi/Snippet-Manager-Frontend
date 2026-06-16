@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
 const navItems = [
   { to: '/dashboard', icon: 'description', label: 'All Snippets' },
@@ -40,7 +40,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
           (open ? 'translate-x-0' : '-translate-x-full md:translate-x-0')
         }
       >
-        <div className="px-5 py-5 border-b border-hairline">
+        <Link to="/" onClick={onClose} className="block px-5 py-5 border-b border-hairline">
           <div className="flex items-center gap-3">
           <div className="size-8 rounded-md bg-primary flex items-center justify-center">
             <svg className="size-[18px] text-on-primary" viewBox="0 0 24 24" fill="currentColor">
@@ -51,7 +51,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
             <h1 className="text-sm font-semibold text-ink leading-tight">SnippetVault</h1>
           </div>
         </div>
-      </div>
+      </Link>
 
       <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
         {navItems.map((item) => (
