@@ -8,6 +8,7 @@ import { CodeBlock } from '@/components/ui/CodeBlock';
 import { Input, Textarea } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
+import { SnippetEditor, supportedLanguages } from '@/components/editor/SnippetEditor';
 import { ExportShareModal } from '@/components/ExportShareModal';
 import { queryKeys } from '@/lib/query-keys';
 import { getTagColor } from '@/lib/tag-colors';
@@ -156,16 +157,11 @@ export function SnippetDetail() {
             </div>
           )}
 
-          <CodeBlock code={editCode} language={editLanguage} />
-
-          <Textarea
-            label="Code *"
-            placeholder="Paste your code here..."
+          <SnippetEditor
             value={editCode}
+            onChange={(val) => { setEditCode(val); setCodeError(''); }}
+            language={editLanguage}
             error={codeError}
-            onChange={(e) => { setEditCode(e.target.value); setCodeError(''); }}
-            className="min-h-[200px] font-mono text-sm"
-            rows={12}
           />
 
           <Input
@@ -182,7 +178,7 @@ export function SnippetDetail() {
               <Select
                 value={editLanguage}
                 onChange={(val) => setEditLanguage(val)}
-                options={['TypeScript', 'Python', 'Go', 'Rust', 'JavaScript', 'HTML/CSS', 'SQL'].map((lang) => ({ value: lang, label: lang }))}
+                options={supportedLanguages.map((lang) => ({ value: lang, label: lang }))}
               />
             </div>
           </div>

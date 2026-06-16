@@ -6,14 +6,14 @@ import { Input, Textarea } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
 import { Badge } from '@/components/ui/Badge';
-import { CodeBlock } from '@/components/ui/CodeBlock';
+import { SnippetEditor, supportedLanguages } from '@/components/editor/SnippetEditor';
 import { queryKeys } from '@/lib/query-keys';
 import { getTagColor } from '@/lib/tag-colors';
 import { snippetsService } from '@/services/snippets.service';
 import { tagsService } from '@/services/tags.service';
 import { collectionsService } from '@/services/collections.service';
 
-const languages = ['TypeScript', 'Python', 'Go', 'Rust', 'JavaScript', 'HTML/CSS', 'SQL'];
+
 
 export function NewSnippet() {
   const navigate = useNavigate();
@@ -119,20 +119,15 @@ export function NewSnippet() {
           <Select
             value={language}
             onChange={(val) => { setLanguage(val); setError(''); }}
-            options={languages.map(lang => ({ value: lang, label: lang }))}
+            options={supportedLanguages.map(lang => ({ value: lang, label: lang }))}
           />
         </div>
 
-        <CodeBlock code={code} language={language} />
-
-        <Textarea
-          label="Code *"
-          placeholder="Paste your code here..."
+        <SnippetEditor
           value={code}
+          onChange={(val) => { setCode(val); setCodeError(''); }}
+          language={language}
           error={codeError}
-          onChange={(e) => { setCode(e.target.value); setCodeError(''); }}
-          className="min-h-[200px] font-mono text-sm"
-          rows={12}
         />
 
         <Input
