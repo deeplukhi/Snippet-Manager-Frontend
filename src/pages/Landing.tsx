@@ -530,7 +530,6 @@ export function Landing() {
               <h4 className="text-sm font-medium text-[var(--color-ink)] mb-5">Company</h4>
               <ul className="flex flex-col gap-3">
                 <li><button type="button" onClick={() => navigate('/about')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">About</button></li>
-                <li><button type="button" onClick={() => navigate('/careers')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Careers</button></li>
                 <li><button type="button" onClick={() => navigate('/legal')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Legal</button></li>
               </ul>
             </div>

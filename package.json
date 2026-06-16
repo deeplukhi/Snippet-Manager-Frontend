@@ -23,6 +23,7 @@
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react-swc": "^3.10.2",
     "jsdom": "^29.1.1",
+    "sharp": "^0.35.1",
     "tailwindcss": "^4.1.18",
     "typescript": "^5.9.3",
     "vite": "6.3.5",
@@ -34,6 +35,7 @@
     "lint": "tsc --noEmit",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "generate-favicons": "node scripts/generate-favicons.mjs"
   }
 }
