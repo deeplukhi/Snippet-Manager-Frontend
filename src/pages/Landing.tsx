@@ -96,29 +96,29 @@ export function Landing() {
       <CursorCodeReveal />
       
       {/* Nav */}
-      <header className="sticky top-0 z-50 bg-[var(--color-canvas)]/80 backdrop-blur-md border-b border-[var(--color-hairline)] h-16">
-        <div className="max-w-[1400px] mx-auto px-6 h-full flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="size-6 rounded-md bg-[var(--color-primary)] flex items-center justify-center">
-              <svg className="size-3 text-[var(--color-on-primary)]" viewBox="0 0 24 24" fill="currentColor">
+      <header className="sticky top-0 z-50 bg-[var(--color-canvas)]/80 backdrop-blur-md border-b border-[var(--color-hairline)] h-14 md:h-16">
+        <div className="max-w-[1400px] mx-auto px-4 md:px-6 h-full flex items-center justify-between">
+          <div className="flex items-center gap-2 md:gap-3">
+            <div className="size-5 md:size-6 rounded-md bg-[var(--color-primary)] flex items-center justify-center">
+              <svg className="size-2.5 md:size-3 text-[var(--color-on-primary)]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
               </svg>
             </div>
-            <span className="text-sm font-semibold tracking-tight text-[var(--color-ink)]">SnippetVault</span>
+            <span className="text-xs md:text-sm font-semibold tracking-tight text-[var(--color-ink)]">SnippetVault</span>
           </div>
           <nav className="hidden md:flex items-center gap-2">
             <button type="button" onClick={() => scrollTo('features')} className="px-4 py-1.5 text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors rounded-full hover:bg-[var(--color-canvas-soft-2)] cursor-pointer">Features</button>
             <button type="button" onClick={() => scrollTo('templates')} className="px-4 py-1.5 text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors rounded-full hover:bg-[var(--color-canvas-soft-2)] cursor-pointer">Templates</button>
             <button type="button" onClick={() => scrollTo('docs')} className="px-4 py-1.5 text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors rounded-full hover:bg-[var(--color-canvas-soft-2)] cursor-pointer">Docs</button>
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 md:gap-3">
             <button
               type="button"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
               className="p-1.5 text-[var(--color-body)] hover:text-[var(--color-ink)] hover:bg-[var(--color-canvas-soft-2)] rounded-md transition-colors cursor-pointer"
               aria-label="Toggle theme"
             >
-              {theme === 'dark' ? <Sun weight="bold" className="size-4" /> : <Moon weight="bold" className="size-4" />}
+              {theme === 'dark' ? <Sun weight="bold" className="size-3.5 md:size-4" /> : <Moon weight="bold" className="size-3.5 md:size-4" />}
             </button>
             <div className="hidden md:block w-px h-4 bg-[var(--color-hairline)] mx-1" />
             {user ? (
@@ -126,7 +126,7 @@ export function Landing() {
                 <button
                   type="button"
                   onClick={() => navigate('/dashboard')}
-                  className="text-sm font-medium text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
+                  className="text-xs md:text-sm font-medium text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
                 >
                   Dashboard
                 </button>
@@ -134,7 +134,7 @@ export function Landing() {
                 <button
                   type="button"
                   onClick={logout}
-                  className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
+                  className="text-xs md:text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer"
                 >
                   Log Out
                 </button>
@@ -144,14 +144,14 @@ export function Landing() {
                 <button
                   type="button"
                   onClick={() => navigate('/login')}
-                  className="px-3 py-1.5 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas-soft-2)] rounded-md transition-colors cursor-pointer"
+                  className="px-2 md:px-3 py-1 md:py-1.5 text-xs md:text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-canvas-soft-2)] rounded-md transition-colors cursor-pointer"
                 >
                   Log In
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('/login')}
-                  className="px-3 py-1.5 text-sm font-medium bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:opacity-80 rounded-md transition-all active:scale-95 cursor-pointer"
+                  className="px-2 md:px-3 py-1 md:py-1.5 text-xs md:text-sm font-medium bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:opacity-80 rounded-md transition-all active:scale-95 cursor-pointer"
                 >
                   Sign Up
                 </button>
@@ -163,9 +163,9 @@ export function Landing() {
 
       <main className="relative z-10">
         {/* Hero */}
-        <section className="relative overflow-hidden pt-24 pb-32">
+        <section className="relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-32">
           {/* Mesh Gradient Backdrop */}
-          <div className="pointer-events-none absolute inset-0 -top-48 opacity-70" aria-hidden="true">
+          <div className="pointer-events-none absolute inset-0 -top-48 opacity-40 md:opacity-70" aria-hidden="true">
             <div
               className="absolute inset-0"
               style={{
@@ -179,20 +179,20 @@ export function Landing() {
             />
           </div>
 
-          <div className="max-w-[1400px] mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div className="max-w-[1400px] mx-auto px-4 md:px-6 relative z-10 grid lg:grid-cols-2 gap-8 md:gap-12 lg:gap-20 items-center">
             {/* Left: Taglines */}
-            <div className="flex flex-col items-start text-left">
+            <div className="flex flex-col items-start text-left order-2 lg:order-1">
               <motion.div
                 custom={0}
                 initial="hidden"
                 animate={mounted ? "visible" : "hidden"}
                 variants={staggerVariants}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--color-canvas)] border border-[var(--color-hairline)] shadow-[0_2px_4px_rgba(0,0,0,0.02)] mb-8"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--color-canvas)] border border-[var(--color-hairline)] shadow-[0_2px_4px_rgba(0,0,0,0.02)] mb-6 md:mb-8"
               >
                 <span className="flex size-2 rounded-full bg-[#0070f3] relative">
                   <span className="absolute inset-0 rounded-full bg-[#0070f3] animate-ping opacity-50" />
                 </span>
-                <span className="text-[13px] font-medium text-[var(--color-body)]">SnippetVault is now in public beta.</span>
+                <span className="text-[11px] md:text-[13px] font-medium text-[var(--color-body)]">SnippetVault is now in public beta.</span>
               </motion.div>
 
               <motion.h1
@@ -200,7 +200,7 @@ export function Landing() {
                 initial="hidden"
                 animate={mounted ? "visible" : "hidden"}
                 variants={staggerVariants}
-                className="text-5xl md:text-6xl lg:text-7xl font-semibold tracking-[-2.4px] text-[var(--color-ink)] max-w-xl leading-[1.05] mb-6"
+                className="text-4xl md:text-5xl lg:text-7xl font-semibold tracking-[-1.6px] md:tracking-[-2.4px] text-[var(--color-ink)] max-w-xl leading-[1.08] md:leading-[1.05] mb-4 md:mb-6"
               >
                 Write less. Reuse more. Ship faster.
               </motion.h1>
@@ -210,7 +210,7 @@ export function Landing() {
                 initial="hidden"
                 animate={mounted ? "visible" : "hidden"}
                 variants={staggerVariants}
-                className="text-lg md:text-xl text-[var(--color-body)] max-w-lg mb-10 leading-relaxed"
+                className="text-base md:text-lg lg:text-xl text-[var(--color-body)] max-w-lg mb-8 md:mb-10 leading-relaxed"
               >
                 Save snippets from anywhere, search them instantly, and keep your best code organized across every project.
               </motion.p>
@@ -220,19 +220,19 @@ export function Landing() {
                 initial="hidden"
                 animate={mounted ? "visible" : "hidden"}
                 variants={staggerVariants}
-className="flex flex-wrap items-center gap-4"
+className="flex flex-wrap items-center gap-3 md:gap-4"
               >
                 <button
                   type="button"
                   onClick={() => navigate(user ? '/snippets/new' : '/login')}
-                  className="px-6 py-3 h-12 text-base font-medium rounded-full bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:opacity-90 transition-all active:scale-[0.98] cursor-pointer shadow-[0_4px_14px_0_rgba(0,0,0,0.1)]"
+                  className="px-5 md:px-6 py-2.5 md:py-3 h-10 md:h-12 text-sm md:text-base font-medium rounded-full bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:opacity-90 transition-all active:scale-[0.98] cursor-pointer shadow-[0_4px_14px_0_rgba(0,0,0,0.1)]"
                 >
                   Start Deploying
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate(user ? '/dashboard' : '/login')}
-                  className="px-6 py-3 h-12 text-base font-medium rounded-full bg-[var(--color-canvas)] text-[var(--color-ink)] border border-[var(--color-hairline)] hover:bg-[var(--color-canvas-soft-2)] transition-all active:scale-[0.98] cursor-pointer shadow-[0_2px_4px_rgba(0,0,0,0.02)]"
+                  className="px-5 md:px-6 py-2.5 md:py-3 h-10 md:h-12 text-sm md:text-base font-medium rounded-full bg-[var(--color-canvas)] text-[var(--color-ink)] border border-[var(--color-hairline)] hover:bg-[var(--color-canvas-soft-2)] transition-all active:scale-[0.98] cursor-pointer shadow-[0_2px_4px_rgba(0,0,0,0.02)]"
                 >
                   View Documentation
                 </button>
@@ -245,7 +245,7 @@ className="flex flex-wrap items-center gap-4"
               initial="hidden"
               animate={mounted ? "visible" : "hidden"}
               variants={staggerVariants}
-              className="w-full"
+              className="w-full order-1 lg:order-2"
               style={{ perspective: '2000px' }}
             >
               <motion.div
@@ -255,31 +255,29 @@ className="flex flex-wrap items-center gap-4"
                 style={{
                   boxShadow: `0px 24px 48px -12px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.1)`,
                   transformStyle: "preserve-3d",
-                  rotateX: "15deg",
-                  scale: 0.95
                 }}
               >
                 {/* Editor Header */}
-                <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-white/5">
+                <div className="flex items-center gap-2 px-3 md:px-4 py-2.5 md:py-3 border-b border-white/10 bg-white/5">
                   <div className="flex gap-1.5">
-                    <div className="size-2.5 rounded-full bg-[#ff5f56]" />
-                    <div className="size-2.5 rounded-full bg-[#ffbd2e]" />
-                    <div className="size-2.5 rounded-full bg-[#27c93f]" />
+                    <div className="size-2 md:size-2.5 rounded-full bg-[#ff5f56]" />
+                    <div className="size-2 md:size-2.5 rounded-full bg-[#ffbd2e]" />
+                    <div className="size-2 md:size-2.5 rounded-full bg-[#27c93f]" />
                   </div>
-                  <div className="mx-auto flex items-center gap-2 px-3 py-1 bg-black/40 rounded-md text-[11px] text-[#888] font-mono border border-white/5">
-                    <TerminalWindow className="size-3" /> fetch-snippets.ts
+                  <div className="mx-auto flex items-center gap-2 px-2 md:px-3 py-1 bg-black/40 rounded-md text-[10px] md:text-[11px] text-[#888] font-mono border border-white/5">
+                    <TerminalWindow className="size-2.5 md:size-3" /> fetch-snippets.ts
                   </div>
                 </div>
                 {/* Editor Body */}
-                <div className="p-6 text-left overflow-hidden relative">
+                <div className="p-4 md:p-6 text-left overflow-hidden relative">
                   <div className="absolute top-0 right-0 p-4 opacity-30 pointer-events-none">
                     <div className="w-[300px] h-[300px] bg-gradient-to-br from-[#00dfd8] to-[#7928ca] blur-[100px] rounded-full mix-blend-screen" />
                   </div>
-                  <div className="flex font-mono text-[13px] leading-[1.6] relative z-10">
-                    <div className="text-[#444] select-none pr-4 text-right flex flex-col">
+                  <div className="flex font-mono text-[11px] md:text-[13px] leading-[1.6] relative z-10 overflow-x-auto">
+                    <div className="text-[#444] select-none pr-3 md:pr-4 text-right flex flex-col">
                       <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
                     </div>
-                    <pre className="text-[#e2e8f0]">
+                    <pre className="text-[#e2e8f0] whitespace-pre">
 <span className="text-[#ff7b72]">import</span> &#123; createClient &#125; <span className="text-[#ff7b72]">from</span> <span className="text-[#a5d6ff]">'@supabase/supabase-js'</span>;{'\n\n'}
 <span className="text-[#ff7b72]">export async function</span> <span className="text-[#d2a8ff]">getUserSnippets</span>(userId: <span className="text-[#79c0ff]">string</span>) &#123;{'\n'}
 {'  '}<span className="text-[#ff7b72]">const</span> &#123; data, error &#125; <span className="text-[#ff7b72]">= await</span> supabase{'\n'}
@@ -304,12 +302,12 @@ className="flex flex-wrap items-center gap-4"
             <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-[#00dfd8] to-transparent rounded-full blur-[100px] -translate-x-1/3 translate-y-1/3" />
           </div>
 
-          <div className="max-w-[1400px] mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+          <div className="max-w-[1400px] mx-auto px-4 md:px-6 relative z-10 grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-semibold tracking-[-1.28px] mb-6">
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold tracking-[-1.28px] mb-4 md:mb-6">
                 A command center for your codebase.
               </h2>
-              <p className="text-[var(--color-on-primary)]/60 text-lg leading-relaxed mb-8 max-w-md">
+              <p className="text-[var(--color-on-primary)]/60 text-base md:text-lg leading-relaxed mb-6 md:mb-8 max-w-md">
                 Syntax highlighting for over 50 languages. Auto-detection, one-click copy, and seamless integrations with your existing tools.
               </p>
               
@@ -383,20 +381,20 @@ className="flex flex-wrap items-center gap-4"
 
         {/* Bento Grid */}
         <section id="features" className="py-16 md:py-32 bg-[var(--color-canvas-soft)]">
-          <div className="max-w-[1400px] mx-auto px-6">
-            <div className="mb-16">
-              <h2 className="text-3xl md:text-4xl font-semibold tracking-[-1.28px] text-[var(--color-ink)] mb-4">
+          <div className="max-w-[1400px] mx-auto px-4 md:px-6">
+            <div className="mb-10 md:mb-16">
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-semibold tracking-[-1.28px] text-[var(--color-ink)] mb-3 md:mb-4">
                 Everything you need to move faster.
               </h2>
-              <p className="text-lg text-[var(--color-body)] max-w-2xl">
+              <p className="text-base md:text-lg text-[var(--color-body)] max-w-2xl">
                 We've built a suite of tools designed specifically for the way engineers organize knowledge.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-3 gap-4 md:gap-6">
               {/* Card 1: Large Feature */}
               <div 
-                className="md:col-span-2 bg-[var(--color-canvas)] rounded-2xl p-8 lg:p-10 flex flex-col justify-between"
+                className="md:col-span-2 bg-[var(--color-canvas)] rounded-xl md:rounded-2xl p-6 md:p-8 lg:p-10 flex flex-col justify-between"
                 style={{
                   boxShadow: `0px 2px 2px rgba(0,0,0,0.02), 0px 8px 8px -8px rgba(0,0,0,0.04), inset 0 0 0 1px var(--color-hairline)`
                 }}
@@ -429,35 +427,35 @@ className="flex flex-wrap items-center gap-4"
 
               {/* Card 2: Small Feature */}
               <div 
-                className="bg-[var(--color-canvas)] rounded-2xl p-8 flex flex-col"
+                className="bg-[var(--color-canvas)] rounded-xl md:rounded-2xl p-6 md:p-8 flex flex-col"
                 style={{
                   boxShadow: `0px 2px 2px rgba(0,0,0,0.02), 0px 8px 8px -8px rgba(0,0,0,0.04), inset 0 0 0 1px var(--color-hairline)`
                 }}
               >
-                <div className="size-10 rounded-lg bg-[var(--color-canvas-soft)] border border-[var(--color-hairline)] flex items-center justify-center mb-6">
-                  <MagnifyingGlass weight="duotone" className="size-5 text-[var(--color-ink)]" />
+                <div className="size-8 md:size-10 rounded-lg bg-[var(--color-canvas-soft)] border border-[var(--color-hairline)] flex items-center justify-center mb-4 md:mb-6">
+                  <MagnifyingGlass weight="duotone" className="size-4 md:size-5 text-[var(--color-ink)]" />
                 </div>
-                <h3 className="text-xl font-semibold text-[var(--color-ink)] mb-2">Instant Search</h3>
-                <p className="text-[var(--color-body)]">Full-text search across titles, descriptions, and code. Find what you need in milliseconds, directly from the command palette.</p>
+                <h3 className="text-lg md:text-xl font-semibold text-[var(--color-ink)] mb-2">Instant Search</h3>
+                <p className="text-sm md:text-base text-[var(--color-body)]">Full-text search across titles, descriptions, and code. Find what you need in milliseconds, directly from the command palette.</p>
               </div>
 
               {/* Card 3: Small Feature */}
               <div 
-                className="bg-[var(--color-canvas)] rounded-2xl p-8 flex flex-col"
+                className="bg-[var(--color-canvas)] rounded-xl md:rounded-2xl p-6 md:p-8 flex flex-col"
                 style={{
                   boxShadow: `0px 2px 2px rgba(0,0,0,0.02), 0px 8px 8px -8px rgba(0,0,0,0.04), inset 0 0 0 1px var(--color-hairline)`
                 }}
               >
-                <div className="size-10 rounded-lg bg-[var(--color-canvas-soft)] border border-[var(--color-hairline)] flex items-center justify-center mb-6">
-                  <ShareNetwork weight="duotone" className="size-5 text-[var(--color-ink)]" />
+                <div className="size-8 md:size-10 rounded-lg bg-[var(--color-canvas-soft)] border border-[var(--color-hairline)] flex items-center justify-center mb-4 md:mb-6">
+                  <ShareNetwork weight="duotone" className="size-4 md:size-5 text-[var(--color-ink)]" />
                 </div>
-                <h3 className="text-xl font-semibold text-[var(--color-ink)] mb-2">Share Securely</h3>
-                <p className="text-[var(--color-body)]">Generate shareable links for any snippet. Export as raw text, formatted markdown, or an embedded gist.</p>
+                <h3 className="text-lg md:text-xl font-semibold text-[var(--color-ink)] mb-2">Share Securely</h3>
+                <p className="text-sm md:text-base text-[var(--color-body)]">Generate shareable links for any snippet. Export as raw text, formatted markdown, or an embedded gist.</p>
               </div>
 
               {/* Card 4: Medium Feature */}
               <div 
-                className="md:col-span-2 bg-[#0070f3] rounded-2xl p-8 lg:p-10 flex flex-col justify-between text-white overflow-hidden relative"
+                className="md:col-span-2 bg-[#0070f3] rounded-xl md:rounded-2xl p-6 md:p-8 lg:p-10 flex flex-col justify-between text-white overflow-hidden relative"
                 style={{
                   boxShadow: `0px 8px 16px -4px rgba(0,112,243,0.2), inset 0 0 0 1px rgba(255,255,255,0.1)`
                 }}
@@ -482,17 +480,17 @@ className="flex flex-wrap items-center gap-4"
 
         {/* CTA Banner */}
         <section id="docs" className="bg-[var(--color-canvas)] border-y border-[var(--color-hairline)]">
-          <div className="max-w-[1400px] mx-auto px-6 py-16 md:py-24 text-center">
-            <h2 className="text-3xl md:text-5xl font-semibold tracking-[-1.28px] text-[var(--color-ink)] mb-6">
+          <div className="max-w-[1400px] mx-auto px-4 md:px-6 py-16 md:py-24 text-center">
+            <h2 className="text-2xl md:text-3xl lg:text-5xl font-semibold tracking-[-1.28px] text-[var(--color-ink)] mb-4 md:mb-6">
               Ready to organize your code?
             </h2>
-            <p className="text-lg text-[var(--color-body)] mb-10 max-w-xl mx-auto">
+            <p className="text-base md:text-lg text-[var(--color-body)] mb-8 md:mb-10 max-w-xl mx-auto">
               Join thousands of developers who save hours every week by keeping their best code at their fingertips.
             </p>
             <button
               type="button"
               onClick={() => navigate('/login')}
-              className="px-8 py-4 h-14 text-lg font-medium rounded-full bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:opacity-90 transition-all active:scale-[0.98] cursor-pointer shadow-[0_4px_14px_0_rgba(0,0,0,0.1)]"
+              className="px-6 md:px-8 py-3 md:py-4 h-12 md:h-14 text-sm md:text-lg font-medium rounded-full bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:opacity-90 transition-all active:scale-[0.98] cursor-pointer shadow-[0_4px_14px_0_rgba(0,0,0,0.1)]"
             >
               Start using SnippetVault for free
             </button>
@@ -501,9 +499,9 @@ className="flex flex-wrap items-center gap-4"
       </main>
 
       {/* Footer */}
-      <footer className="bg-[var(--color-canvas-soft)] pt-20 pb-10">
-        <div className="max-w-[1400px] mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-12 md:gap-8 mb-16">
+      <footer className="bg-[var(--color-canvas-soft)] pt-12 md:pt-20 pb-10">
+        <div className="max-w-[1400px] mx-auto px-4 md:px-6">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-8 mb-12 md:mb-16">
             <div className="col-span-2">
               <div className="flex items-center gap-2 mb-6">
                 <div className="size-6 rounded-md bg-[var(--color-primary)] flex items-center justify-center">
