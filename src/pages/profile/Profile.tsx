@@ -118,11 +118,11 @@ export function Profile() {
   return (
     <div className="max-w-3xl mx-auto space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#ededf2]">Profile</h1>
-        <p className="text-sm text-[#a1a1a1] mt-1">Manage your account and editor preferences</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">Profile</h1>
+        <p className="text-sm text-mute mt-1">Manage your account and editor preferences</p>
       </div>
 
-      <div className="flex border-b border-[#2a2a3a]/50 mb-2">
+      <div className="flex border-b border-hairline mb-2">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -130,8 +130,8 @@ export function Profile() {
             onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition-colors cursor-pointer ${
               activeTab === tab.id
-                ? 'border-[#818cf8] text-[#818cf8]'
-                : 'border-transparent text-[#94949e] hover:text-[#ededf2] hover:border-[#2a2a3a]'
+                ? 'border-primary text-primary'
+                : 'border-transparent text-body hover:text-ink hover:border-hairline-strong'
             }`}
           >
             <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
@@ -143,9 +143,9 @@ export function Profile() {
       </div>
 
       {activeTab === 'account' && (
-        <div className="bg-[#15151e] rounded-xl border border-[#2a2a3a]/50 p-8">
-          <div className="flex items-center gap-6 mb-8 pb-6 border-b border-[#2a2a3a]/30">
-            <div className="size-16 rounded-full bg-[#818cf8]/20 flex items-center justify-center text-xl font-semibold text-[#818cf8] shrink-0 overflow-hidden">
+        <div className="bg-canvas rounded-lg border border-hairline shadow-level-1 p-8">
+          <div className="flex items-center gap-6 mb-8 pb-6 border-b border-hairline">
+            <div className="size-16 rounded-full bg-primary/20 flex items-center justify-center text-xl font-semibold text-primary shrink-0 overflow-hidden">
               {user.avatar ? (
                 <img src={user.avatar} alt="" className="size-full object-cover" />
               ) : (
@@ -153,8 +153,8 @@ export function Profile() {
               )}
             </div>
             <div>
-              <p className="text-sm font-medium text-[#ededf2]">{user.name || 'Unnamed'}</p>
-              <p className="text-xs text-[#a1a1a1]">{user.email}</p>
+              <p className="text-sm font-medium text-ink">{user.name || 'Unnamed'}</p>
+              <p className="text-xs text-mute">{user.email}</p>
             </div>
           </div>
 
@@ -177,7 +177,7 @@ export function Profile() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label htmlFor="profile-name" className="block text-xs font-mono text-[#a1a1a1] uppercase tracking-wider mb-2">
+              <label htmlFor="profile-name" className="block text-[12px] font-mono text-body uppercase tracking-wider mb-2">
                 Display Name
               </label>
               <input
@@ -185,13 +185,13 @@ export function Profile() {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full h-11 bg-[#0c0c12] text-[#ededf2] border border-[#2a2a3a] rounded-[6px] px-4 text-sm focus:outline-none focus:border-[#818cf8]/50 focus:ring-1 focus:ring-[#818cf8]/50 transition-all font-sans"
+                className="w-full h-[40px] bg-canvas text-ink border border-hairline rounded-sm px-3 text-sm focus:outline-none focus:border-hairline-strong focus:ring-1 focus:ring-hairline-strong/50 transition-all font-sans"
                 placeholder="Your display name"
               />
             </div>
 
             <div>
-              <label htmlFor="profile-email" className="block text-xs font-mono text-[#a1a1a1] uppercase tracking-wider mb-2">
+              <label htmlFor="profile-email" className="block text-[12px] font-mono text-body uppercase tracking-wider mb-2">
                 Email
               </label>
               <input
@@ -199,13 +199,13 @@ export function Profile() {
                 type="email"
                 value={user.email}
                 disabled
-                className="w-full h-11 bg-[#0c0c12] text-[#666673] border border-[#2a2a3a] rounded-[6px] px-4 text-sm font-sans cursor-not-allowed"
+                className="w-full h-[40px] bg-canvas-soft text-mute border border-hairline rounded-sm px-3 text-sm font-sans cursor-not-allowed opacity-50"
               />
-              <p className="text-[10px] text-[#666673] mt-1.5">Email cannot be changed</p>
+              <p className="text-[10px] text-mute mt-1.5">Email cannot be changed</p>
             </div>
 
             <div>
-              <label htmlFor="profile-avatar" className="block text-xs font-mono text-[#a1a1a1] uppercase tracking-wider mb-2">
+              <label htmlFor="profile-avatar" className="block text-[12px] font-mono text-body uppercase tracking-wider mb-2">
                 Avatar URL
               </label>
               <input
@@ -213,7 +213,7 @@ export function Profile() {
                 type="url"
                 value={avatar}
                 onChange={(e) => setAvatar(e.target.value)}
-                className="w-full h-11 bg-[#0c0c12] text-[#ededf2] border border-[#2a2a3a] rounded-[6px] px-4 text-sm focus:outline-none focus:border-[#818cf8]/50 focus:ring-1 focus:ring-[#818cf8]/50 transition-all font-sans"
+                className="w-full h-[40px] bg-canvas text-ink border border-hairline rounded-sm px-3 text-sm focus:outline-none focus:border-hairline-strong focus:ring-1 focus:ring-hairline-strong/50 transition-all font-sans placeholder-mute"
                 placeholder="https://avatar.vercel.sh/username"
               />
             </div>
@@ -222,7 +222,7 @@ export function Profile() {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 h-11 bg-[#818cf8] text-[#0c0c12] hover:bg-[#939eff] transition-all rounded-[6px] text-sm font-semibold flex items-center justify-center gap-2 active:scale-[0.99] cursor-pointer disabled:opacity-50"
+                className="px-6 h-[40px] bg-primary text-on-primary hover:opacity-90 transition-all rounded-full text-sm font-medium flex items-center justify-center gap-2 active:scale-[0.98] cursor-pointer disabled:opacity-50"
               >
                 {saving ? (
                   <>
@@ -242,9 +242,9 @@ export function Profile() {
       )}
 
       {activeTab === 'editor' && (
-        <div className="bg-[#15151e] rounded-xl border border-[#2a2a3a]/50 p-8 space-y-8">
+        <div className="bg-canvas rounded-lg border border-hairline shadow-level-1 p-8 space-y-8">
           <div>
-            <h3 className="text-sm font-semibold text-[#94949e] mb-3">Interface Theme</h3>
+            <h3 className="text-[12px] font-mono font-medium text-body uppercase tracking-wider mb-3">Interface Theme</h3>
             <div className="grid grid-cols-3 gap-4">
               {themes.map((theme) => (
                 <button
@@ -253,18 +253,18 @@ export function Profile() {
                   onClick={() => updateSetting('theme', theme.name)}
                   className={`cursor-pointer text-left p-4 rounded-lg border transition-colors ${
                     settings.theme === theme.name
-                      ? 'border-[#818cf8] bg-[#818cf8]/5'
-                      : 'border-[#2a2a3a] bg-[#22222a] hover:border-[#2a2a3a]/80'
+                      ? 'border-primary bg-primary/5'
+                      : 'border-hairline bg-canvas-soft hover:border-hairline-strong'
                   }`}
                 >
-                  <div className="h-16 rounded-md bg-[#0d0d12] border border-[#2a2a3a]/30 mb-3 flex items-center justify-center">
-                    <svg className="size-6 text-[#34d399]" viewBox="0 0 24 24" fill="currentColor">
+                  <div className="h-16 rounded-md bg-canvas-soft-2 border border-hairline mb-3 flex items-center justify-center">
+                    <svg className="size-6 text-success" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
                     </svg>
                   </div>
-                  <span className="text-xs font-semibold text-[#ededf2]">{theme.name}</span>
+                  <span className="text-xs font-semibold text-ink">{theme.name}</span>
                   {settings.theme === theme.name && (
-                    <svg className="size-4 text-[#34d399] mt-1" viewBox="0 0 24 24" fill="currentColor">
+                    <svg className="size-4 text-success mt-1" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
                     </svg>
                   )}
@@ -274,17 +274,17 @@ export function Profile() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-[#94949e] mb-3">Font Size (px)</h3>
+            <h3 className="text-[12px] font-mono font-medium text-body uppercase tracking-wider mb-3">Font Size (px)</h3>
             <div className="flex gap-2">
               {['12px', '14px', '16px', '18px'].map((size) => (
                 <button
                   key={size}
                   type="button"
                   onClick={() => updateSetting('fontSize', size)}
-                  className={`cursor-pointer px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  className={`cursor-pointer px-4 py-2 rounded-sm text-sm font-medium transition-colors ${
                     settings.fontSize === size
-                      ? 'bg-[#818cf8] text-white'
-                      : 'bg-[#22222a] text-[#94949e] border border-[#2a2a3a] hover:bg-[#1c1c28]'
+                      ? 'bg-primary text-on-primary'
+                      : 'bg-canvas-soft-2 text-body border border-hairline hover:bg-canvas-soft'
                   }`}
                 >
                   {size}
@@ -294,17 +294,17 @@ export function Profile() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold text-[#94949e] mb-3">Tab Width</h3>
+            <h3 className="text-[12px] font-mono font-medium text-body uppercase tracking-wider mb-3">Tab Width</h3>
             <div className="flex gap-2">
               {tabSizes.map((size) => (
                 <button
                   key={size}
                   type="button"
                   onClick={() => updateSetting('tabWidth', size)}
-                  className={`cursor-pointer px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  className={`cursor-pointer px-4 py-2 rounded-sm text-sm font-medium transition-colors ${
                     settings.tabWidth === size
-                      ? 'bg-[#818cf8] text-white'
-                      : 'bg-[#22222a] text-[#94949e] border border-[#2a2a3a] hover:bg-[#1c1c28]'
+                      ? 'bg-primary text-on-primary'
+                      : 'bg-canvas-soft-2 text-body border border-hairline hover:bg-canvas-soft'
                   }`}
                 >
                   {size}
@@ -323,8 +323,8 @@ export function Profile() {
                 className="flex items-center justify-between py-3 cursor-pointer"
               >
                 <div>
-                  <span className="text-sm font-medium text-[#ededf2]">{item.label}</span>
-                  <p className="text-xs text-[#a1a1a1]">{item.desc}</p>
+                  <span className="text-sm font-medium text-ink">{item.label}</span>
+                  <p className="text-[12px] text-mute">{item.desc}</p>
                 </div>
                 <div className="relative">
                   <input
@@ -333,29 +333,29 @@ export function Profile() {
                     checked={settings[item.key]}
                     onChange={(e) => updateSetting(item.key, e.target.checked)}
                   />
-                  <div className="w-10 h-6 bg-[#1c1c28] rounded-full peer peer-checked:bg-[#818cf8] transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-4" />
+                  <div className="w-10 h-6 bg-canvas-soft-2 rounded-full peer peer-checked:bg-primary transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-on-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-4" />
                 </div>
               </label>
             ))}
           </div>
 
-          <div className="flex items-center gap-4 pt-4 border-t border-[#2a2a3a]/50">
+          <div className="flex items-center gap-4 pt-4 border-t border-hairline">
             <button
               type="button"
               onClick={handleDiscardSettings}
-              className="px-4 h-10 bg-transparent border border-[#2a2a3a] text-[#ededf2] hover:bg-[#1c1c28] transition-all rounded-[6px] text-sm font-medium cursor-pointer"
+              className="px-4 h-[40px] bg-transparent border border-hairline text-ink hover:bg-canvas-soft-2 transition-all rounded-full text-sm font-medium cursor-pointer"
             >
               Discard
             </button>
             <button
               type="button"
               onClick={handleSaveSettings}
-              className="px-6 h-10 bg-[#818cf8] text-[#0c0c12] hover:bg-[#939eff] transition-all rounded-[6px] text-sm font-semibold cursor-pointer"
+              className="px-6 h-[40px] bg-primary text-on-primary hover:opacity-90 transition-all rounded-full text-sm font-semibold cursor-pointer"
             >
               Save Configuration
             </button>
             {settingsSaved && (
-              <span className="flex items-center gap-1.5 text-xs text-[#34d399]">
+              <span className="flex items-center gap-1.5 text-xs text-success">
                 <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
                 </svg>
@@ -363,26 +363,26 @@ export function Profile() {
               </span>
             )}
             {dirty && !settingsSaved && (
-              <span className="text-xs text-[#fbbf24]">Unsaved changes</span>
+              <span className="text-xs text-warning">Unsaved changes</span>
             )}
           </div>
         </div>
       )}
 
       {activeTab === 'shortcuts' && (
-        <div className="bg-[#15151e] rounded-xl border border-[#2a2a3a]/50 p-8">
-          <div className="overflow-hidden border border-[#2a2a3a] rounded-lg">
+        <div className="bg-canvas rounded-lg border border-hairline p-8 shadow-level-1">
+          <div className="overflow-hidden border border-hairline rounded-sm">
             <div className="grid grid-cols-2 gap-0">
-              <div className="px-4 py-2 text-xs font-semibold text-[#a1a1a1] uppercase tracking-wider border-b border-[#2a2a3a]/50 bg-[#22222a]">
+              <div className="px-4 py-2 text-[12px] font-semibold text-mute uppercase tracking-wider border-b border-hairline bg-canvas-soft-2">
                 Action
               </div>
-              <div className="px-4 py-2 text-xs font-semibold text-[#a1a1a1] uppercase tracking-wider border-b border-[#2a2a3a]/50 bg-[#22222a]">
+              <div className="px-4 py-2 text-[12px] font-semibold text-mute uppercase tracking-wider border-b border-hairline bg-canvas-soft-2">
                 Shortcut
               </div>
               {shortcuts.map((item) => (
-                <div key={item.action}>
-                  <div className="px-4 py-3 text-sm text-[#ededf2] border-b border-[#2a2a3a]/30">{item.action}</div>
-                  <div className="px-4 py-3 text-sm text-[#94949e] font-mono border-b border-[#2a2a3a]/30">{item.shortcut}</div>
+                <div key={item.action} className="contents">
+                  <div className="px-4 py-3 text-sm text-ink border-b border-hairline bg-canvas">{item.action}</div>
+                  <div className="px-4 py-3 text-sm text-body font-mono border-b border-hairline bg-canvas">{item.shortcut}</div>
                 </div>
               ))}
             </div>

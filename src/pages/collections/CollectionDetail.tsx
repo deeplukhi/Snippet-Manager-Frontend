@@ -39,7 +39,7 @@ export function CollectionDetail() {
     return (
       <AppLayout>
         <div className="flex justify-center py-20">
-          <svg className="animate-spin size-8 text-[#818cf8]" viewBox="0 0 24 24" fill="none">
+          <svg className="animate-spin size-8 text-primary" viewBox="0 0 24 24" fill="none">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
           </svg>
@@ -52,7 +52,7 @@ export function CollectionDetail() {
     return (
       <AppLayout>
         <div className="text-center py-20">
-          <h2 className="text-lg font-semibold text-[#94949e]">Collection not found</h2>
+          <h2 className="text-lg font-semibold text-ink">Collection not found</h2>
           <Button variant="secondary" className="mt-4" onClick={() => navigate('/collections')}>
             Back to Collections
           </Button>
@@ -67,7 +67,7 @@ export function CollectionDetail() {
         <button
           type="button"
           onClick={() => navigate('/collections')}
-          className="flex items-center gap-1.5 text-sm text-[#a1a1a1] hover:text-[#ededf2] transition-colors mb-4 cursor-pointer"
+          className="flex items-center gap-1.5 text-sm text-body hover:text-ink transition-colors mb-4 cursor-pointer"
         >
           <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
             <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
@@ -76,17 +76,17 @@ export function CollectionDetail() {
         </button>
 
         <div className="flex items-center gap-4 mb-8">
-          <div className="size-14 rounded-xl bg-[#818cf8]/10 flex items-center justify-center">
-            <svg className="size-7 text-[#818cf8]" viewBox="0 0 24 24" fill="currentColor">
+          <div className="size-14 rounded-lg bg-primary/10 flex items-center justify-center">
+            <svg className="size-7 text-primary" viewBox="0 0 24 24" fill="currentColor">
               <path d="M2 6a2 2 0 012-2h5l2 2h9a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
             </svg>
           </div>
           <div>
-            <h1 className="text-2xl font-bold font-heading text-[#ededf2]">{collection.name}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-ink">{collection.name}</h1>
             {collection.description && (
-              <p className="text-sm text-[#a1a1a1] mt-1">{collection.description}</p>
+              <p className="text-sm text-mute mt-1">{collection.description}</p>
             )}
-            <span className="inline-flex items-center gap-1 text-xs text-[#818cf8] mt-2">
+            <span className="inline-flex items-center gap-1 text-[12px] font-mono text-primary mt-2">
               <svg className="size-3.5" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM6 20V4h7v5h5v11H6z" />
               </svg>
@@ -97,11 +97,11 @@ export function CollectionDetail() {
 
         {snippets.length === 0 ? (
           <div className="text-center py-16">
-            <svg className="size-16 text-[#2a2a3a] mx-auto mb-4" viewBox="0 0 24 24" fill="currentColor">
+            <svg className="size-16 text-hairline-strong mx-auto mb-4" viewBox="0 0 24 24" fill="currentColor">
               <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM6 20V4h7v5h5v11H6z" />
             </svg>
-            <h3 className="text-lg font-semibold text-[#94949e]">No snippets in this collection</h3>
-            <p className="text-sm text-[#a1a1a1] mt-1">Add snippets to this collection to organize your code</p>
+            <h3 className="text-lg font-semibold text-ink">No snippets in this collection</h3>
+            <p className="text-sm text-body mt-1">Add snippets to this collection to organize your code</p>
           </div>
         ) : (
           <div className="space-y-3">
@@ -110,11 +110,11 @@ export function CollectionDetail() {
                 <div className="flex items-start justify-between">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-sm font-semibold text-[#ededf2] truncate">{snippet.title}</h3>
+                      <h3 className="text-sm font-semibold text-ink truncate">{snippet.title}</h3>
                       <Badge variant="language">{snippet.language}</Badge>
                     </div>
                     {snippet.description && (
-                      <p className="text-xs text-[#a1a1a1] mt-1 line-clamp-1">{snippet.description}</p>
+                      <p className="text-xs text-mute mt-1 line-clamp-1">{snippet.description}</p>
                     )}
                     <div className="flex flex-wrap gap-1.5 mt-2">
                       {snippet.tags.map((tag) => (
@@ -122,7 +122,7 @@ export function CollectionDetail() {
                       ))}
                     </div>
                   </div>
-                  <span className="text-[10px] text-[#a1a1a1] whitespace-nowrap ml-4">
+                  <span className="text-[10px] text-mute whitespace-nowrap ml-4">
                     {timeAgo(snippet.updatedAt)}
                   </span>
                 </div>

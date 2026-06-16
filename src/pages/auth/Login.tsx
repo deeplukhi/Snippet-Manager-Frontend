@@ -10,6 +10,7 @@ export function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
 
   const from = (location.state as any)?.from?.pathname || '/';
 
@@ -35,14 +36,14 @@ export function Login() {
 
   const handleGoogleSignIn = async () => {
     setError('');
-    setLoading(true);
+    setGoogleLoading(true);
     try {
       await loginWithGoogle();
     } catch (err: any) {
       console.error(err);
       setError(err.message || 'Failed to sign in with Google');
     } finally {
-      setLoading(false);
+      setGoogleLoading(false);
     }
   };
 
@@ -158,16 +159,25 @@ export function Login() {
           <button
             type="button"
             onClick={handleGoogleSignIn}
-            disabled={loading}
-            className="w-full h-[40px] bg-canvas hover:bg-canvas-soft-2 border border-hairline text-ink transition-all rounded-full text-sm font-medium flex items-center justify-center gap-3 active:scale-[0.98] cursor-pointer"
+            disabled={googleLoading}
+            className="w-full h-[40px] bg-canvas hover:bg-canvas-soft-2 border border-hairline text-ink transition-all rounded-full text-sm font-medium flex items-center justify-center gap-3 active:scale-[0.98] cursor-pointer disabled:opacity-50"
           >
-            <svg className="size-4 shrink-0" viewBox="0 0 24 24">
-              <path fill="#EA4335" d="M5.266 9.765A7.077 7.077 0 0 1 12 4.909c1.69 0 3.218.6 4.418 1.582l3.51-3.51C17.642 1.09 14.99 0 12 0 7.354 0 3.307 2.67 1.296 6.547l3.97 3.218z" />
-              <path fill="#4285F4" d="M23.49 12.275c0-.825-.074-1.62-.21-2.385H12v4.51h6.44c-.278 1.463-1.103 2.703-2.346 3.535l3.66 2.835c2.14-1.975 3.376-4.887 3.376-8.495z" />
-              <path fill="#FBBC05" d="M5.266 14.235A7.02 7.02 0 0 1 4.909 12c0-.785.13-1.54.357-2.235L1.296 6.547A11.905 11.905 0 0 0 0 12c0 1.94.464 3.774 1.296 5.453l3.97-3.218z" />
-              <path fill="#34A853" d="M12 24c3.24 0 5.956-1.08 7.94-2.915l-3.66-2.835c-1.015.68-2.313 1.085-3.94 1.085-3.047 0-5.628-2.056-6.547-4.825L1.82 17.73A11.972 11.972 0 0 0 12 24z" />
-            </svg>
-            Google
+            {googleLoading ? (
+              <svg className="animate-spin size-4 text-ink" viewBox="0 0 24 24" fill="none">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+              </svg>
+            ) : (
+              <>
+                <svg className="size-4 shrink-0" viewBox="0 0 24 24">
+                  <path fill="#EA4335" d="M5.266 9.765A7.077 7.077 0 0 1 12 4.909c1.69 0 3.218.6 4.418 1.582l3.51-3.51C17.642 1.09 14.99 0 12 0 7.354 0 3.307 2.67 1.296 6.547l3.97 3.218z" />
+                  <path fill="#4285F4" d="M23.49 12.275c0-.825-.074-1.62-.21-2.385H12v4.51h6.44c-.278 1.463-1.103 2.703-2.346 3.535l3.66 2.835c2.14-1.975 3.376-4.887 3.376-8.495z" />
+                  <path fill="#FBBC05" d="M5.266 14.235A7.02 7.02 0 0 1 4.909 12c0-.785.13-1.54.357-2.235L1.296 6.547A11.905 11.905 0 0 0 0 12c0 1.94.464 3.774 1.296 5.453l3.97-3.218z" />
+                  <path fill="#34A853" d="M12 24c3.24 0 5.956-1.08 7.94-2.915l-3.66-2.835c-1.015.68-2.313 1.085-3.94 1.085-3.047 0-5.628-2.056-6.547-4.825L1.82 17.73A11.972 11.972 0 0 0 12 24z" />
+                </svg>
+                Google
+              </>
+            )}
           </button>
         </div>
 
