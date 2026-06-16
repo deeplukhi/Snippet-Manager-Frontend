@@ -26,6 +26,11 @@ import { About } from '@/pages/info/About';
 import { Legal } from '@/pages/info/Legal';
 import { Privacy } from '@/pages/info/Privacy';
 import { Terms } from '@/pages/info/Terms';
+import { Integrations } from '@/pages/info/Integrations';
+import { Documentation } from '@/pages/info/Documentation';
+import { ApiReference } from '@/pages/info/ApiReference';
+import { Blog } from '@/pages/info/Blog';
+import { Community } from '@/pages/info/Community';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -53,6 +58,11 @@ function App() {
             <Route path="/legal" element={<Legal />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
+            <Route path="/integrations" element={<Integrations />} />
+            <Route path="/docs" element={<Documentation />} />
+            <Route path="/api-reference" element={<ApiReference />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/community" element={<Community />} />
             
             {/* Protected Routes */}
             <Route
@@ -92,6 +102,14 @@ function App() {
               element={
                 <ProtectedRoute>
                   <SnippetDetail />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/snippets"
+              element={
+                <ProtectedRoute>
+                  <SearchSnippets />
                 </ProtectedRoute>
               }
             />

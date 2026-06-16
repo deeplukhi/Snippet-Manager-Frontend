@@ -506,9 +506,9 @@ className="flex flex-wrap items-center gap-3 md:gap-4"
             <div>
               <h4 className="text-sm font-medium text-[var(--color-ink)] mb-5">Product</h4>
               <ul className="flex flex-col gap-3">
-                <li><button onClick={() => navigate('/dashboard')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Dashboard</button></li>
-                <li><button onClick={() => navigate('/snippets')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Snippets</button></li>
-                <li><button onClick={() => navigate('/collections')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Collections</button></li>
+                <li><button type="button" onClick={() => navigate('/dashboard')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Dashboard</button></li>
+                <li><button type="button" onClick={() => navigate('/snippets')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Snippets</button></li>
+                <li><button type="button" onClick={() => navigate('/collections')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Collections</button></li>
                 <li><button type="button" onClick={() => navigate('/integrations')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Integrations</button></li>
               </ul>
             </div>
@@ -517,7 +517,7 @@ className="flex flex-wrap items-center gap-3 md:gap-4"
               <h4 className="text-sm font-medium text-[var(--color-ink)] mb-5">Resources</h4>
               <ul className="flex flex-col gap-3">
                 <li><button type="button" onClick={() => navigate('/docs')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Documentation</button></li>
-                <li><button type="button" onClick={() => navigate('/api-docs')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">API Reference</button></li>
+                <li><button type="button" onClick={() => navigate('/api-reference')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">API Reference</button></li>
                 <li><button type="button" onClick={() => navigate('/blog')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Blog</button></li>
                 <li><button type="button" onClick={() => navigate('/community')} className="text-sm text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors cursor-pointer">Community</button></li>
               </ul>
