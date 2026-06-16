@@ -56,10 +56,10 @@ export function AppLayout({ children }: AppLayoutProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-4">
             <Link
               to="/snippets/new"
-              className="inline-flex items-center gap-1.5 px-4 h-8 bg-primary text-on-primary rounded-full text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 h-9 bg-primary text-on-primary rounded-full text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all duration-200 cursor-pointer"
             >
               <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
