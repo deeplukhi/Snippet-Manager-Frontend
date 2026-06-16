@@ -84,7 +84,7 @@ export interface UserProfile {
 }
 
 export interface SearchSnippetParams {
-  q: string;
+  q?: string;
   tagId?: string;
   collectionId?: string;
   dateFrom?: string;

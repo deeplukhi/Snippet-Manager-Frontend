@@ -55,15 +55,25 @@ export function SearchSnippets() {
       exactMatch: exactMatch || undefined,
       page,
     }),
-    queryFn: () =>
-      snippetsService.search({
-        q: query || 'snippet',
+    queryFn: () => {
+      if (query.trim()) {
+        return snippetsService.search({
+          q: query,
+          tagId: selectedTagId || undefined,
+          dateFrom: selectedDate || undefined,
+          exactMatch: exactMatch || undefined,
+          page,
+          limit: 10,
+        });
+      }
+      return snippetsService.list({
+        search: query || undefined,
+        language: selectedLang !== 'All' ? selectedLang : undefined,
         tagId: selectedTagId || undefined,
-        dateFrom: selectedDate || undefined,
-        exactMatch: exactMatch || undefined,
         page,
         limit: 10,
-      }),
+      });
+    },
     select: (res) => ({ items: res.data, total: res.meta?.total ?? 0 }),
   });
 
