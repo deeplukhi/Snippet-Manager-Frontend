@@ -33,7 +33,7 @@ export function AppLayout({ children }: AppLayoutProps) {
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
         <BreadcrumbProvider>
-        <header className="sticky top-0 z-30 bg-canvas/90 backdrop-blur-sm border-b border-hairline px-4 md:px-6 py-3 flex items-center justify-between gap-2">
+        <header className="sticky top-0 z-30 bg-canvas/90 backdrop-blur-sm border-b border-hairline px-4 md:px-8 py-4.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 md:gap-4 flex-1 min-w-0">
             <button
               type="button"
@@ -48,7 +48,7 @@ export function AppLayout({ children }: AppLayoutProps) {
             <Breadcrumbs />
           </div>
 
-          <div className="flex items-center gap-2 md:gap-4 mr-6">
+          <div className="flex items-center gap-2 md:gap-5 mr-6">
             <Link
               to="/snippets/new"
               className="inline-flex items-center gap-1.5 px-3 md:px-5 h-8 md:h-9 bg-primary text-on-primary rounded-full text-xs md:text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all duration-200 cursor-pointer"
