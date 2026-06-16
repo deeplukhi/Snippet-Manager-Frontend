@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { Input, Textarea } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
+import { Select } from '@/components/ui/Select';
 import { Badge } from '@/components/ui/Badge';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { queryKeys } from '@/lib/query-keys';
@@ -114,38 +115,12 @@ export function NewSnippet() {
           </div>
         )}
 
-        <div className="flex gap-2">
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setShowLangPicker(!showLangPicker)}
-              className="flex items-center gap-2 px-3 py-2 bg-canvas border border-hairline rounded-sm text-sm text-ink hover:bg-canvas-soft-2 transition-colors cursor-pointer h-[40px]"
-            >
-              {language}
-              <svg className="size-4 text-mute" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z" />
-              </svg>
-            </button>
-            {showLangPicker && (
-              <>
-                <div className="fixed inset-0 z-10" onClick={() => setShowLangPicker(false)} />
-                <div className="absolute top-full mt-1 left-0 z-20 bg-canvas border border-hairline rounded-lg shadow-level-5 py-1 min-w-[160px]">
-                  {languages.map((lang) => (
-                    <button
-                      key={lang}
-                      type="button"
-                      onClick={() => { setLanguage(lang); setShowLangPicker(false); }}
-                      className={`w-full text-left px-3 py-2 text-sm transition-colors cursor-pointer ${
-                        lang === language ? 'bg-primary/5 text-primary' : 'text-body hover:bg-canvas-soft-2 hover:text-ink'
-                      }`}
-                    >
-                      {lang}
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
+        <div className="w-48">
+          <Select
+            value={language}
+            onChange={(val) => { setLanguage(val); setError(''); }}
+            options={languages.map(lang => ({ value: lang, label: lang }))}
+          />
         </div>
 
         <CodeBlock code={code} language={language} />
@@ -207,22 +182,14 @@ export function NewSnippet() {
 
         <div>
           <span className="text-[12px] font-mono text-body uppercase tracking-wider">Folder *</span>
-          <div className="relative mt-2">
-            <select
+          <div className="mt-2">
+            <Select
               value={selectedCollectionId}
-              onChange={(e) => { setSelectedCollectionId(e.target.value); setFolderError(''); }}
-              className={`w-full bg-canvas border rounded-sm h-[40px] px-3 text-sm text-ink focus:outline-none focus:ring-1 appearance-none cursor-pointer transition-all duration-200 ${
-                folderError ? 'border-error focus:border-error focus:ring-error/30' : 'border-hairline focus:border-hairline-strong focus:ring-hairline-strong/30'
-              }`}
-            >
-              <option value="">Select folder</option>
-              {collections.map((col) => (
-                <option key={col.id} value={col.id}>{col.name}</option>
-              ))}
-            </select>
-            <svg className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-mute pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z" />
-            </svg>
+              onChange={(val) => { setSelectedCollectionId(val); setFolderError(''); }}
+              placeholder="Select folder"
+              error={!!folderError}
+              options={collections.map(col => ({ value: col.id, label: col.name }))}
+            />
           </div>
           {folderError && (
             <p className="flex items-center gap-1.5 mt-1.5 text-xs text-error">

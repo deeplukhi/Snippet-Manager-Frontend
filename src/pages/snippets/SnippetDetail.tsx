@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/Badge';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { Input, Textarea } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
+import { Select } from '@/components/ui/Select';
 import { ExportShareModal } from '@/components/ExportShareModal';
 import { queryKeys } from '@/lib/query-keys';
 import { getTagColor } from '@/lib/tag-colors';
@@ -177,15 +178,13 @@ export function SnippetDetail() {
 
           <div>
             <span className="text-[12px] font-mono text-body uppercase tracking-wider">Language</span>
-            <select
-              value={editLanguage}
-              onChange={(e) => setEditLanguage(e.target.value)}
-              className="mt-2 w-full bg-canvas border border-hairline rounded-sm h-[40px] px-3 text-sm text-ink focus:outline-none focus:border-hairline-strong appearance-none cursor-pointer transition-all duration-200"
-            >
-              {['TypeScript', 'Python', 'Go', 'Rust', 'JavaScript', 'HTML/CSS', 'SQL'].map((lang) => (
-                <option key={lang} value={lang}>{lang}</option>
-              ))}
-            </select>
+            <div className="mt-2">
+              <Select
+                value={editLanguage}
+                onChange={(val) => setEditLanguage(val)}
+                options={['TypeScript', 'Python', 'Go', 'Rust', 'JavaScript', 'HTML/CSS', 'SQL'].map((lang) => ({ value: lang, label: lang }))}
+              />
+            </div>
           </div>
 
           <Textarea
@@ -231,22 +230,14 @@ export function SnippetDetail() {
 
           <div>
             <span className="text-[12px] font-mono text-body uppercase tracking-wider">Folder *</span>
-            <div className="relative mt-2">
-              <select
+            <div className="mt-2">
+              <Select
                 value={editCollectionId}
-                onChange={(e) => { setEditCollectionId(e.target.value); setFolderError(''); }}
-                className={`w-full bg-canvas border rounded-sm h-[40px] px-3 text-sm text-ink focus:outline-none focus:ring-1 appearance-none cursor-pointer transition-all duration-200 ${
-                  folderError ? 'border-error focus:border-error focus:ring-error/30' : 'border-hairline focus:border-hairline-strong focus:ring-hairline-strong/30'
-                }`}
-              >
-                <option value="">Select folder</option>
-                {collections.map((col) => (
-                  <option key={col.id} value={col.id}>{col.name}</option>
-                ))}
-              </select>
-              <svg className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-mute pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z" />
-              </svg>
+                onChange={(val) => { setEditCollectionId(val); setFolderError(''); }}
+                placeholder="Select folder"
+                error={!!folderError}
+                options={collections.map(col => ({ value: col.id, label: col.name }))}
+              />
             </div>
             {folderError && (
               <p className="flex items-center gap-1.5 mt-1.5 text-xs text-error">

@@ -103,7 +103,7 @@ export function Dashboard() {
           ))}
         </div>
 
-        <div className="flex-1 flex flex-col min-w-0">
+        <div className="flex-1 flex flex-col min-w-0 h-full relative">
           {selectedSnippet ? (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -191,7 +191,7 @@ export function Dashboard() {
               </button>
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center flex-1 text-center">
+            <div className="sticky top-1/2 -translate-y-1/2 flex flex-col items-center text-center">
               <div className="size-12 rounded-full border border-hairline bg-canvas shadow-level-1 flex items-center justify-center mb-4">
                 <svg className="size-6 text-mute" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />

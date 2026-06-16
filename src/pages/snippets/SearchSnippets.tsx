@@ -5,6 +5,7 @@ import { AppLayout } from '@/components/layout/AppLayout';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
+import { Select } from '@/components/ui/Select';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { ExportShareModal } from '@/components/ExportShareModal';
 import { queryKeys } from '@/lib/query-keys';
@@ -102,36 +103,22 @@ export function SearchSnippets() {
         </div>
 
         <div className="mb-6 flex flex-wrap items-center gap-3">
-          <div className="relative">
-            <select
-              value={selectedLang}
-              onChange={(e) => { setSelectedLang(e.target.value); setPage(1); }}
-              className="appearance-none bg-canvas text-body text-xs font-medium px-3 py-1.5 pr-8 rounded-full border border-hairline cursor-pointer focus:outline-none focus:border-hairline-strong hover:bg-canvas-soft-2 transition-colors"
-            >
-              {languageOptions.map((opt) => (
-                <option key={opt} value={opt}>Language: {opt}</option>
-              ))}
-            </select>
-            <svg className="absolute right-2.5 top-1/2 -translate-y-1/2 size-3.5 text-mute pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z" />
-            </svg>
-          </div>
+          <Select
+            value={selectedLang}
+            onChange={(val) => { setSelectedLang(val); setPage(1); }}
+            variant="pill"
+            className="min-w-[130px]"
+            options={languageOptions.map(opt => ({ value: opt, label: opt }))}
+          />
 
-          <div className="relative">
-            <select
-              value={selectedTagId}
-              onChange={(e) => { setSelectedTagId(e.target.value); setPage(1); }}
-              className="appearance-none bg-canvas text-body text-xs font-medium px-3 py-1.5 pr-8 rounded-full border border-hairline cursor-pointer focus:outline-none focus:border-hairline-strong hover:bg-canvas-soft-2 transition-colors"
-            >
-              <option value="">Tags: All</option>
-              {tagOptions.map((tag) => (
-                <option key={tag.id} value={tag.id}>Tags: {tag.name}</option>
-              ))}
-            </select>
-            <svg className="absolute right-2.5 top-1/2 -translate-y-1/2 size-3.5 text-mute pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z" />
-            </svg>
-          </div>
+          <Select
+            value={selectedTagId}
+            onChange={(val) => { setSelectedTagId(val); setPage(1); }}
+            variant="pill"
+            placeholder="All Tags"
+            className="min-w-[130px]"
+            options={[{ value: '', label: 'All Tags' }, ...tagOptions.map(tag => ({ value: tag.id, label: tag.name }))]}
+          />
 
           <button
             type="button"
