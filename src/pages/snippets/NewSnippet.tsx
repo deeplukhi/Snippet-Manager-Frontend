@@ -189,7 +189,7 @@ export function NewSnippet() {
               onChange={(e) => setSelectedCollectionId(e.target.value)}
               className="w-full bg-canvas border border-hairline rounded-sm h-[40px] px-3 text-sm text-ink focus:outline-none focus:border-hairline-strong focus:ring-1 focus:ring-hairline-strong/30 appearance-none cursor-pointer transition-all duration-200"
             >
-              <option value="">My Snippets</option>
+              <option value="">No folder</option>
               {collections.map((col) => (
                 <option key={col.id} value={col.id}>{col.name}</option>
               ))}

@@ -209,7 +209,7 @@ export function SnippetDetail() {
               onChange={(e) => setEditCollectionId(e.target.value)}
               className="mt-2 w-full bg-canvas border border-hairline rounded-sm h-[40px] px-3 text-sm text-ink focus:outline-none focus:border-hairline-strong appearance-none cursor-pointer transition-all duration-200"
             >
-              <option value="">My Snippets</option>
+              <option value="">No folder</option>
               {collections.map((col) => (
                 <option key={col.id} value={col.id}>{col.name}</option>
               ))}
