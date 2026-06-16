@@ -23,6 +23,7 @@ export function NewSnippet() {
   const [description, setDescription] = useState('');
   const [showLangPicker, setShowLangPicker] = useState(false);
   const [error, setError] = useState('');
+  const [folderError, setFolderError] = useState('');
 
   const { data: tagsData } = useQuery({
     queryKey: queryKeys.tags.list(),
@@ -62,7 +63,12 @@ export function NewSnippet() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setFolderError('');
     if (!title.trim() || !code.trim()) return;
+    if (!selectedCollectionId) {
+      setFolderError('Please select a folder to save this snippet.');
+      return;
+    }
     createMutation.mutate();
   };
 
@@ -186,10 +192,12 @@ export function NewSnippet() {
           <div className="relative mt-2">
             <select
               value={selectedCollectionId}
-              onChange={(e) => setSelectedCollectionId(e.target.value)}
-              className="w-full bg-canvas border border-hairline rounded-sm h-[40px] px-3 text-sm text-ink focus:outline-none focus:border-hairline-strong focus:ring-1 focus:ring-hairline-strong/30 appearance-none cursor-pointer transition-all duration-200"
+              onChange={(e) => { setSelectedCollectionId(e.target.value); setFolderError(''); }}
+              className={`w-full bg-canvas border rounded-sm h-[40px] px-3 text-sm text-ink focus:outline-none focus:ring-1 appearance-none cursor-pointer transition-all duration-200 ${
+                folderError ? 'border-error focus:border-error focus:ring-error/30' : 'border-hairline focus:border-hairline-strong focus:ring-hairline-strong/30'
+              }`}
             >
-              <option value="">No folder</option>
+              <option value="">Select folder</option>
               {collections.map((col) => (
                 <option key={col.id} value={col.id}>{col.name}</option>
               ))}
@@ -198,6 +206,14 @@ export function NewSnippet() {
               <path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z" />
             </svg>
           </div>
+          {folderError && (
+            <p className="flex items-center gap-1.5 mt-1.5 text-xs text-error">
+              <svg className="size-3.5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+              </svg>
+              {folderError}
+            </p>
+          )}
         </div>
 
         <div className="flex items-center gap-2 text-[12px] font-mono text-success bg-success/10 border border-success/20 rounded-lg px-4 py-3">
