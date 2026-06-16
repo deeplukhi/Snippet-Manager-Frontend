@@ -87,12 +87,12 @@ export function NewSnippet() {
   return (
     <AppLayout>
       <form onSubmit={handleSubmit} className="max-w-3xl mx-auto space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight text-ink">New Snippet</h1>
             <p className="text-sm text-body mt-1">Store a new piece of logic or configuration.</p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <Button type="button" variant="secondary" onClick={() => navigate('/dashboard')}>
               Cancel
             </Button>

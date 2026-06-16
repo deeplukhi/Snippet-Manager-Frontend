@@ -274,7 +274,7 @@ export function SearchSnippets() {
         </div>
 
         {snippets.length > 0 && (
-          <div className="flex items-center justify-between pb-8 border-t border-hairline pt-4">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pb-8 border-t border-hairline pt-4">
             <span className="text-xs text-mute">
               Showing 1 to {Math.min(snippets.length, 10)} of {totalResults.toLocaleString()} snippets
             </span>

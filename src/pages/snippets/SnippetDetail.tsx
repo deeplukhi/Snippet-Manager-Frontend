@@ -129,9 +129,9 @@ export function SnippetDetail() {
     return (
       <AppLayout>
         <div className="max-w-3xl mx-auto space-y-6 pb-18 pt-6">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <h1 className="text-2xl font-semibold tracking-tight text-ink">Edit Snippet</h1>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               <Button variant="secondary" onClick={() => setEditing(false)}>Cancel</Button>
               <Button onClick={() => {
                 setError(''); setTitleError(''); setCodeError(''); setFolderError('');
@@ -267,7 +267,7 @@ export function SnippetDetail() {
           Back
         </button>
 
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 mb-6">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight text-ink">{snippet.title}</h1>
             <div className="flex items-center gap-2 mt-1">
@@ -345,7 +345,7 @@ export function SnippetDetail() {
           ))}
         </div>
 
-        <div className="flex items-center gap-6 text-xs text-mute border-t border-hairline pt-4 mt-6">
+        <div className="flex flex-wrap items-center gap-3 md:gap-6 text-xs text-mute border-t border-hairline pt-4 mt-6">
           <span>Created {formatDate(snippet.createdAt)}</span>
           <span>Last Modified {timeAgo(snippet.updatedAt)}</span>
           <span>Size {formatSize(snippet.code.length)}</span>

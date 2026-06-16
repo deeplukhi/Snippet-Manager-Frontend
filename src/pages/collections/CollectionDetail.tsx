@@ -76,9 +76,9 @@ export function CollectionDetail() {
           Back to Collections
         </button>
 
-        <div className="flex items-center gap-4 mb-8">
-          <div className="size-14 rounded-lg bg-primary/10 flex items-center justify-center">
-            <svg className="size-7 text-primary" viewBox="0 0 24 24" fill="currentColor">
+        <div className="flex items-center gap-3 md:gap-4 mb-6 md:mb-8">
+          <div className="size-10 md:size-14 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+            <svg className="size-5 md:size-7 text-primary" viewBox="0 0 24 24" fill="currentColor">
               <path d="M2 6a2 2 0 012-2h5l2 2h9a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
             </svg>
           </div>

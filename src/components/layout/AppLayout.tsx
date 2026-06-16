@@ -19,6 +19,7 @@ export function AppLayout({ children }: AppLayoutProps) {
   const navigate = useNavigate();
   const [searchVal, setSearchVal] = useState('');
   const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && searchVal.trim()) {
@@ -34,11 +35,20 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   return (
     <div className="flex h-[100dvh] bg-canvas-soft text-ink font-sans">
-      <Sidebar />
+      <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto">
-        <header className="sticky top-0 z-30 bg-canvas/90 backdrop-blur-sm border-b border-hairline px-6 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-4 flex-1">
-            <div className="relative flex-1 max-w-md">
+        <header className="sticky top-0 z-30 bg-canvas/90 backdrop-blur-sm border-b border-hairline px-4 md:px-6 py-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 md:gap-4 flex-1 min-w-0">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              className="md:hidden size-8 flex items-center justify-center rounded-md text-body hover:text-ink hover:bg-canvas-soft-2 transition-colors cursor-pointer shrink-0"
+            >
+              <svg className="size-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+              </svg>
+            </button>
+            <div className="relative flex-1 max-w-md min-w-0">
               <svg className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-mute" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
               </svg>
@@ -56,22 +66,22 @@ export function AppLayout({ children }: AppLayoutProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-4 mr-12">
+          <div className="flex items-center gap-2 md:gap-4">
             <Link
               to="/snippets/new"
-              className="inline-flex items-center gap-1.5 px-5 h-9 bg-primary text-on-primary rounded-full text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 md:px-5 h-8 md:h-9 bg-primary text-on-primary rounded-full text-xs md:text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all duration-200 cursor-pointer"
             >
-              <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
+              <svg className="size-3.5 md:size-4" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
               </svg>
-              New Snippet
+              <span className="hidden sm:inline">New Snippet</span>
             </Link>
 
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setShowProfileMenu(!showProfileMenu)}
-                className="size-8 flex items-center justify-center rounded-full text-body hover:text-ink hover:bg-canvas-soft-2 border border-hairline transition-all duration-200 cursor-pointer overflow-hidden"
+                className="size-7 md:size-8 flex items-center justify-center rounded-full text-body hover:text-ink hover:bg-canvas-soft-2 border border-hairline transition-all duration-200 cursor-pointer overflow-hidden"
               >
                 {user?.avatar ? (
                   <img src={user.avatar} alt="" className="size-full object-cover" />
@@ -118,7 +128,7 @@ export function AppLayout({ children }: AppLayoutProps) {
           </div>
         </header>
 
-        <div className="flex-1 p-6">{children}</div>
+        <div className="flex-1 p-4 md:p-6">{children}</div>
       </main>
     </div>
   );

@@ -122,13 +122,13 @@ export function Profile() {
         <p className="text-sm text-mute mt-1">Manage your account and editor preferences</p>
       </div>
 
-      <div className="flex border-b border-hairline mb-2">
+      <div className="flex overflow-x-auto border-b border-hairline mb-2 gap-1">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             type="button"
             onClick={() => setActiveTab(tab.id)}
-            className={`flex items-center gap-2 px-5 py-3 text-sm font-medium border-b-2 transition-colors cursor-pointer ${
+            className={`flex items-center gap-2 px-3 md:px-5 py-3 text-xs md:text-sm font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
               activeTab === tab.id
                 ? 'border-primary text-primary'
                 : 'border-transparent text-body hover:text-ink hover:border-hairline-strong'
@@ -143,7 +143,7 @@ export function Profile() {
       </div>
 
       {activeTab === 'account' && (
-        <div className="bg-canvas rounded-lg border border-hairline shadow-level-1 p-8">
+        <div className="bg-canvas rounded-lg border border-hairline shadow-level-1 p-6 md:p-8">
           <div className="flex items-center gap-6 mb-8 pb-6 border-b border-hairline">
             <div className="size-16 rounded-full bg-primary/20 flex items-center justify-center text-xl font-semibold text-primary shrink-0 overflow-hidden">
               {user.avatar ? (
@@ -242,10 +242,10 @@ export function Profile() {
       )}
 
       {activeTab === 'editor' && (
-        <div className="bg-canvas rounded-lg border border-hairline shadow-level-1 p-8 space-y-8">
+        <div className="bg-canvas rounded-lg border border-hairline shadow-level-1 p-6 md:p-8 space-y-8">
           <div>
             <h3 className="text-[12px] font-mono font-medium text-body uppercase tracking-wider mb-3">Interface Theme</h3>
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {themes.map((theme) => (
                 <button
                   key={theme.name}
@@ -370,7 +370,7 @@ export function Profile() {
       )}
 
       {activeTab === 'shortcuts' && (
-        <div className="bg-canvas rounded-lg border border-hairline p-8 shadow-level-1">
+        <div className="bg-canvas rounded-lg border border-hairline p-6 md:p-8 shadow-level-1">
           <div className="overflow-hidden border border-hairline rounded-sm">
             <div className="grid grid-cols-2 gap-0">
               <div className="px-4 py-2 text-[12px] font-semibold text-mute uppercase tracking-wider border-b border-hairline bg-canvas-soft-2">

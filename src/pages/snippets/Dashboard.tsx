@@ -56,8 +56,8 @@ export function Dashboard() {
 
   return (
     <AppLayout>
-      <div className="flex gap-6 h-full">
-        <div className="w-[400px] shrink-0 space-y-2 overflow-y-auto pr-2">
+      <div className="flex flex-col md:flex-row gap-4 md:gap-6 h-full">
+        <div className="w-full md:w-[360px] lg:w-[400px] shrink-0 space-y-2 overflow-y-auto pr-0 md:pr-2">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold tracking-tight text-ink">All Snippets</h2>
             <button
@@ -103,7 +103,7 @@ export function Dashboard() {
           ))}
         </div>
 
-        <div className="flex-1 flex flex-col min-w-0 h-full relative">
+        <div className="flex-1 flex flex-col min-w-0 md:h-full relative">
           {selectedSnippet ? (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
@@ -191,7 +191,7 @@ export function Dashboard() {
               </button>
             </div>
           ) : (
-            <div className="sticky top-1/2 -translate-y-1/2 flex flex-col items-center text-center">
+            <div className="md:sticky md:top-1/2 md:-translate-y-1/2 flex flex-col items-center text-center py-16 md:py-0">
               <div className="size-12 rounded-full border border-hairline bg-canvas shadow-level-1 flex items-center justify-center mb-4">
                 <svg className="size-6 text-mute" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />

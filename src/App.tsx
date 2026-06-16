@@ -72,6 +72,14 @@ function App() {
               }
             />
             <Route
+              path="/settings"
+              element={
+                <ProtectedRoute>
+                  <Profile />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/snippets/new"
               element={
                 <ProtectedRoute>

@@ -28,11 +28,20 @@ function Icon({ name, className = '' }: { name: string; className?: string }) {
   );
 }
 
-export function Sidebar() {
+export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
-    <aside className="w-[240px] h-[100dvh] bg-canvas border-r border-hairline flex flex-col shrink-0">
-      <div className="px-5 py-5 border-b border-hairline">
-        <div className="flex items-center gap-3">
+    <>
+      {open && (
+        <div className="fixed inset-0 z-40 bg-black/40 md:hidden" onClick={onClose} />
+      )}
+      <aside
+        className={
+          'fixed md:static inset-y-0 left-0 z-50 w-[240px] h-[100dvh] bg-canvas border-r border-hairline flex flex-col shrink-0 transition-transform duration-300 ' +
+          (open ? 'translate-x-0' : '-translate-x-full md:translate-x-0')
+        }
+      >
+        <div className="px-5 py-5 border-b border-hairline">
+          <div className="flex items-center gap-3">
           <div className="size-8 rounded-md bg-primary flex items-center justify-center">
             <svg className="size-[18px] text-on-primary" viewBox="0 0 24 24" fill="currentColor">
               <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
@@ -50,6 +59,7 @@ export function Sidebar() {
             key={item.to}
             to={item.to}
             end={item.to === '/dashboard'}
+            onClick={onClose}
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-2 rounded-sm text-sm font-medium transition-all duration-200 relative ${
                 isActive
@@ -69,6 +79,7 @@ export function Sidebar() {
           <NavLink
             key={item.to}
             to={item.to}
+            onClick={onClose}
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-2 rounded-sm text-sm font-medium transition-all duration-200 relative ${
                 isActive
@@ -83,6 +94,7 @@ export function Sidebar() {
         ))}
       </div>
     </aside>
+    </>
   );
 }
 

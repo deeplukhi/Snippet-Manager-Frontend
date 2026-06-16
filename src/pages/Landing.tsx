@@ -220,7 +220,7 @@ export function Landing() {
                 initial="hidden"
                 animate={mounted ? "visible" : "hidden"}
                 variants={staggerVariants}
-                className="flex items-center gap-4"
+className="flex flex-wrap items-center gap-4"
               >
                 <button
                   type="button"
@@ -297,7 +297,7 @@ export function Landing() {
         </section>
 
         {/* Polarity Flipped Section (Showcase Band Dark) */}
-        <section id="templates" className="bg-[var(--color-primary)] text-[var(--color-on-primary)] py-24 border-y border-[var(--color-on-primary)]/10 relative overflow-hidden">
+        <section id="templates" className="bg-[var(--color-primary)] text-[var(--color-on-primary)] py-16 md:py-24 border-y border-[var(--color-on-primary)]/10 relative overflow-hidden">
           {/* Subtle mesh in the dark section */}
           <div className="pointer-events-none absolute inset-0 opacity-20">
             <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-bl from-[#7928ca] to-transparent rounded-full blur-[100px] translate-x-1/3 -translate-y-1/3" />
@@ -382,7 +382,7 @@ export function Landing() {
         </section>
 
         {/* Bento Grid */}
-        <section id="features" className="py-32 bg-[var(--color-canvas-soft)]">
+        <section id="features" className="py-16 md:py-32 bg-[var(--color-canvas-soft)]">
           <div className="max-w-[1400px] mx-auto px-6">
             <div className="mb-16">
               <h2 className="text-3xl md:text-4xl font-semibold tracking-[-1.28px] text-[var(--color-ink)] mb-4">
@@ -482,7 +482,7 @@ export function Landing() {
 
         {/* CTA Banner */}
         <section id="docs" className="bg-[var(--color-canvas)] border-y border-[var(--color-hairline)]">
-          <div className="max-w-[1400px] mx-auto px-6 py-24 text-center">
+          <div className="max-w-[1400px] mx-auto px-6 py-16 md:py-24 text-center">
             <h2 className="text-3xl md:text-5xl font-semibold tracking-[-1.28px] text-[var(--color-ink)] mb-6">
               Ready to organize your code?
             </h2>
