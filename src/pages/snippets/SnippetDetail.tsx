@@ -9,6 +9,7 @@ import { Input, Textarea } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { Select } from '@/components/ui/Select';
 import { SnippetEditor, supportedLanguages } from '@/components/editor/SnippetEditor';
+import { MarkdownPreview } from '@/components/ui/MarkdownPreview';
 import { ExportShareModal } from '@/components/ExportShareModal';
 import { queryKeys } from '@/lib/query-keys';
 import { getTagColor } from '@/lib/tag-colors';
@@ -98,6 +99,7 @@ export function SnippetDetail() {
     await navigator.clipboard.writeText(snippet.code);
   };
 
+  const [showPreview, setShowPreview] = useState(true);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   if (isLoading) {
@@ -326,7 +328,35 @@ export function SnippetDetail() {
           </div>
         </div>
 
-        <CodeBlock code={snippet.code} language={snippet.language} />
+        {snippet.language.toLowerCase() === 'markdown' && (
+          <div className="flex items-center gap-2 mb-3">
+            <button
+              type="button"
+              onClick={() => setShowPreview(false)}
+              className={`text-xs font-medium px-3 py-1.5 rounded-sm transition-colors cursor-pointer ${
+                !showPreview ? 'bg-primary text-on-primary' : 'text-body hover:text-ink bg-canvas border border-hairline'
+              }`}
+            >
+              Raw
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowPreview(true)}
+              className={`text-xs font-medium px-3 py-1.5 rounded-sm transition-colors cursor-pointer ${
+                showPreview ? 'bg-primary text-on-primary' : 'text-body hover:text-ink bg-canvas border border-hairline'
+              }`}
+            >
+              Preview
+            </button>
+          </div>
+        )}
+        {showPreview && snippet.language.toLowerCase() === 'markdown' ? (
+          <div className="bg-canvas border border-hairline rounded-lg p-6">
+            <MarkdownPreview content={snippet.code} />
+          </div>
+        ) : (
+          <CodeBlock code={snippet.code} language={snippet.language} />
+        )}
 
         {snippet.description && (
           <div className="mt-6">

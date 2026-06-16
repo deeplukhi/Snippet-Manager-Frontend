@@ -5,6 +5,7 @@ import { AppLayout } from '@/components/layout/AppLayout';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { CodeBlock } from '@/components/ui/CodeBlock';
+import { MarkdownPreview } from '@/components/ui/MarkdownPreview';
 import { Button } from '@/components/ui/Button';
 import { ExportShareModal } from '@/components/ExportShareModal';
 import { queryKeys } from '@/lib/query-keys';
@@ -18,6 +19,7 @@ export function Dashboard() {
   const queryClient = useQueryClient();
   const [selectedSnippet, setSelectedSnippet] = useState<Snippet | null>(null);
   const [showShareModal, setShowShareModal] = useState(false);
+  const [showPreview, setShowPreview] = useState(true);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const hasRestoredScroll = useRef(false);
 
@@ -50,7 +52,12 @@ export function Dashboard() {
       if (mainEl) sessionStorage.setItem('dashboard-scroll-restore', String(mainEl.scrollTop));
       navigate(`/snippets/${snippet.id}`);
     } else {
-      setSelectedSnippet(snippet);
+      if (selectedSnippet?.id === snippet.id) {
+        setSelectedSnippet(null);
+      } else {
+        setSelectedSnippet(snippet);
+        setShowPreview(true);
+      }
     }
   };
 
@@ -183,7 +190,35 @@ export function Dashboard() {
                 </div>
               </div>
 
-              <CodeBlock code={selectedSnippet.code} language={selectedSnippet.language} />
+              {selectedSnippet.language.toLowerCase() === 'markdown' && (
+                <div className="flex items-center gap-2 mb-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowPreview(false)}
+                    className={`text-xs font-medium px-3 py-1.5 rounded-sm transition-colors cursor-pointer ${
+                      !showPreview ? 'bg-primary text-on-primary' : 'text-body hover:text-ink bg-canvas border border-hairline'
+                    }`}
+                  >
+                    Raw
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowPreview(true)}
+                    className={`text-xs font-medium px-3 py-1.5 rounded-sm transition-colors cursor-pointer ${
+                      showPreview ? 'bg-primary text-on-primary' : 'text-body hover:text-ink bg-canvas border border-hairline'
+                    }`}
+                  >
+                    Preview
+                  </button>
+                </div>
+              )}
+              {showPreview && selectedSnippet.language.toLowerCase() === 'markdown' ? (
+                <div className="bg-canvas border border-hairline rounded-lg p-6">
+                  <MarkdownPreview content={selectedSnippet.code} />
+                </div>
+              ) : (
+                <CodeBlock code={selectedSnippet.code} language={selectedSnippet.language} />
+              )}
 
               {selectedSnippet.description && (
                 <div>
@@ -219,13 +254,23 @@ export function Dashboard() {
             </div>
           ) : (
             <div className="md:sticky md:top-1/2 md:-translate-y-1/2 flex flex-col items-center text-center py-16 md:py-0">
-              <div className="size-12 rounded-full border border-hairline bg-canvas shadow-level-1 flex items-center justify-center mb-4">
-                <svg className="size-6 text-mute" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
+              <div className="size-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-5 ring-1 ring-primary/20">
+                <svg className="size-8 text-primary" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
                 </svg>
               </div>
-              <h3 className="text-sm font-semibold text-ink">Select a snippet</h3>
-              <p className="text-xs text-body mt-1">Choose a snippet from the list to view its details</p>
+              <h3 className="text-base font-semibold text-ink tracking-tight">No snippet selected</h3>
+              <p className="text-sm text-body mt-1.5 max-w-xs">Pick a snippet from the list or create a new one to get started</p>
+              <button
+                type="button"
+                onClick={() => navigate('/snippets/new')}
+                className="inline-flex items-center gap-1.5 px-3 md:px-5 h-8 md:h-9 bg-primary text-on-primary rounded-full text-xs md:text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all duration-200 cursor-pointer"
+              >
+                <svg className="size-3.5 md:size-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                </svg>
+                <span>New Snippet</span>
+              </button>
             </div>
           )}
         </div>
