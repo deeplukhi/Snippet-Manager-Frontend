@@ -28,6 +28,8 @@ export function SnippetDetail() {
   const [editCollectionId, setEditCollectionId] = useState('');
   const [showShareModal, setShowShareModal] = useState(false);
   const [error, setError] = useState('');
+  const [titleError, setTitleError] = useState('');
+  const [codeError, setCodeError] = useState('');
   const [folderError, setFolderError] = useState('');
 
   const { data: snippet, isLoading } = useQuery({
@@ -131,9 +133,12 @@ export function SnippetDetail() {
             <div className="flex items-center gap-3">
               <Button variant="secondary" onClick={() => setEditing(false)}>Cancel</Button>
               <Button onClick={() => {
-                setFolderError('');
-                setError('');
-                if (!editCollectionId) { setFolderError('Please select a folder.'); return; }
+                setError(''); setTitleError(''); setCodeError(''); setFolderError('');
+                let valid = true;
+                if (!editTitle.trim()) { setTitleError('Title is required.'); valid = false; }
+                if (!editCode.trim()) { setCodeError('Code is required.'); valid = false; }
+                if (!editCollectionId) { setFolderError('Please select a folder.'); valid = false; }
+                if (!valid) return;
                 updateMutation.mutate();
               }} loading={updateMutation.isPending}>
                 Save Changes
@@ -153,18 +158,21 @@ export function SnippetDetail() {
           <CodeBlock code={editCode} language={editLanguage} />
 
           <Textarea
+            label="Code *"
             placeholder="Paste your code here..."
             value={editCode}
-            onChange={(e) => setEditCode(e.target.value)}
+            error={codeError}
+            onChange={(e) => { setEditCode(e.target.value); setCodeError(''); }}
             className="min-h-[200px] font-mono text-sm"
             rows={12}
           />
 
           <Input
-            label="Snippet Title"
+            label="Snippet Title *"
             placeholder="Enter a descriptive title"
             value={editTitle}
-            onChange={(e) => setEditTitle(e.target.value)}
+            error={titleError}
+            onChange={(e) => { setEditTitle(e.target.value); setTitleError(''); }}
           />
 
           <div>
@@ -209,7 +217,7 @@ export function SnippetDetail() {
           </div>
 
           <div>
-            <span className="text-[12px] font-mono text-body uppercase tracking-wider">Folder</span>
+            <span className="text-[12px] font-mono text-body uppercase tracking-wider">Folder *</span>
             <div className="relative mt-2">
               <select
                 value={editCollectionId}

@@ -23,6 +23,8 @@ export function NewSnippet() {
   const [description, setDescription] = useState('');
   const [showLangPicker, setShowLangPicker] = useState(false);
   const [error, setError] = useState('');
+  const [titleError, setTitleError] = useState('');
+  const [codeError, setCodeError] = useState('');
   const [folderError, setFolderError] = useState('');
 
   const { data: tagsData } = useQuery({
@@ -63,12 +65,14 @@ export function NewSnippet() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setTitleError('');
+    setCodeError('');
     setFolderError('');
-    if (!title.trim() || !code.trim()) return;
-    if (!selectedCollectionId) {
-      setFolderError('Please select a folder to save this snippet.');
-      return;
-    }
+    let valid = true;
+    if (!title.trim()) { setTitleError('Title is required.'); valid = false; }
+    if (!code.trim()) { setCodeError('Code is required.'); valid = false; }
+    if (!selectedCollectionId) { setFolderError('Please select a folder to save this snippet.'); valid = false; }
+    if (!valid) return;
     createMutation.mutate();
   };
 
@@ -147,18 +151,21 @@ export function NewSnippet() {
         <CodeBlock code={code} language={language} />
 
         <Textarea
+          label="Code *"
           placeholder="Paste your code here..."
           value={code}
-          onChange={(e) => { setCode(e.target.value); setError(''); }}
+          error={codeError}
+          onChange={(e) => { setCode(e.target.value); setCodeError(''); }}
           className="min-h-[200px] font-mono text-sm"
           rows={12}
         />
 
         <Input
-          label="Snippet Title"
+          label="Snippet Title *"
           placeholder="Enter a descriptive title"
           value={title}
-          onChange={(e) => { setTitle(e.target.value); setError(''); }}
+          error={titleError}
+          onChange={(e) => { setTitle(e.target.value); setTitleError(''); }}
         />
 
         <Textarea
@@ -188,7 +195,7 @@ export function NewSnippet() {
         </div>
 
         <div>
-          <span className="text-[12px] font-mono text-body uppercase tracking-wider">Folder</span>
+          <span className="text-[12px] font-mono text-body uppercase tracking-wider">Folder *</span>
           <div className="relative mt-2">
             <select
               value={selectedCollectionId}
