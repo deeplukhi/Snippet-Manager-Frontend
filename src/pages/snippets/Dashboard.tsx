@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { Card } from '@/components/ui/Card';
@@ -14,10 +14,12 @@ import type { Snippet } from '@/types';
 
 export function Dashboard() {
   const navigate = useNavigate();
+  const location = useLocation();
   const queryClient = useQueryClient();
   const [selectedSnippet, setSelectedSnippet] = useState<Snippet | null>(null);
   const [showShareModal, setShowShareModal] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const hasRestoredScroll = useRef(false);
 
   const { data, isLoading } = useQuery({
     queryKey: queryKeys.snippets.list({ page: 1, limit: 20 }),
@@ -26,6 +28,31 @@ export function Dashboard() {
   });
 
   const snippets = data ?? [];
+
+  useEffect(() => {
+    if (snippets.length > 0 && !hasRestoredScroll.current) {
+      const saved = sessionStorage.getItem('dashboard-scroll-restore');
+      if (saved !== null) {
+        sessionStorage.removeItem('dashboard-scroll-restore');
+        hasRestoredScroll.current = true;
+        requestAnimationFrame(() => {
+          const mainEl = document.querySelector('main');
+          if (mainEl) mainEl.scrollTop = parseInt(saved, 10);
+        });
+      }
+    }
+  }, [snippets]);
+
+  const handleSnippetClick = (snippet: Snippet) => {
+    const isMobile = !window.matchMedia('(min-width: 768px)').matches;
+    if (isMobile) {
+      const mainEl = document.querySelector('main');
+      if (mainEl) sessionStorage.setItem('dashboard-scroll-restore', String(mainEl.scrollTop));
+      navigate(`/snippets/${snippet.id}`);
+    } else {
+      setSelectedSnippet(snippet);
+    }
+  };
 
   const deleteMutation = useMutation({
     mutationFn: () => snippetsService.delete(selectedSnippet!.id),
@@ -75,7 +102,7 @@ export function Dashboard() {
             <Card
               key={snippet.id}
               hover
-              onClick={() => setSelectedSnippet(snippet)}
+              onClick={() => handleSnippetClick(snippet)}
               className={selectedSnippet?.id === snippet.id ? 'border-hairline-strong ring-1 ring-hairline-strong shadow-level-2' : ''}
             >
               <div className="p-4">

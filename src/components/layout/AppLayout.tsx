@@ -17,15 +17,8 @@ function getInitials(name: string | null, email: string): string {
 export function AppLayout({ children }: AppLayoutProps) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const [searchVal, setSearchVal] = useState('');
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
-
-  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter' && searchVal.trim()) {
-      navigate(`/search?q=${encodeURIComponent(searchVal.trim())}`);
-    }
-  };
 
   const handleLogout = async () => {
     setShowProfileMenu(false);
@@ -38,7 +31,7 @@ export function AppLayout({ children }: AppLayoutProps) {
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <main className="flex-1 flex flex-col min-w-0 overflow-y-auto">
         <header className="sticky top-0 z-30 bg-canvas/90 backdrop-blur-sm border-b border-hairline px-4 md:px-6 py-3 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 md:gap-4 flex-1 min-w-0">
+          <div className="flex items-center gap-100 md:gap-4 flex-1 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
@@ -48,25 +41,10 @@ export function AppLayout({ children }: AppLayoutProps) {
                 <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
               </svg>
             </button>
-            <div className="relative flex-1 max-w-md min-w-0">
-              <svg className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-mute" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
-              </svg>
-              <input
-                type="text"
-                placeholder="Search snippets..."
-                value={searchVal}
-                onChange={(e) => setSearchVal(e.target.value)}
-                onKeyDown={handleSearchKeyDown}
-                className="w-full bg-canvas border border-hairline rounded-sm pl-10 pr-10 h-[40px] text-sm text-ink placeholder-mute focus:outline-none focus:border-hairline-strong transition-all duration-200"
-              />
-              <kbd className="absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono text-mute bg-canvas-soft rounded border border-hairline">
-                Ctrl+K
-              </kbd>
-            </div>
+
           </div>
 
-          <div className="flex items-center gap-2 md:gap-4">
+          <div className="flex items-center gap-2 md:gap-4 mr-6">
             <Link
               to="/snippets/new"
               className="inline-flex items-center gap-1.5 px-3 md:px-5 h-8 md:h-9 bg-primary text-on-primary rounded-full text-xs md:text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all duration-200 cursor-pointer"

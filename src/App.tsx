@@ -3,7 +3,11 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => {
+    if (pathname === '/dashboard') return;
+    const main = document.querySelector('main');
+    if (main) main.scrollTo(0, 0); else window.scrollTo(0, 0);
+  }, [pathname]);
   return null;
 }
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
