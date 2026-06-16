@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { queryKeys } from '@/lib/query-keys';
+import { getTagColor } from '@/lib/tag-colors';
 import { tagsService } from '@/services/tags.service';
 
 export function TagsPage() {
@@ -80,7 +81,7 @@ export function TagsPage() {
             {tags.map((tag) => (
               <Card key={tag.id} className="px-4 py-3">
                 <div className="flex items-center gap-2">
-                  <Badge variant="tag">{tag.name}</Badge>
+                  <Badge variant="tag" color={getTagColor(tag.name)}>{tag.name}</Badge>
                   <span className="text-xs text-mute">
                     {tag.snippetCount ?? 0} snippets
                   </span>

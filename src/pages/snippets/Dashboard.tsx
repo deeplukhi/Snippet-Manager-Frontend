@@ -8,6 +8,7 @@ import { CodeBlock } from '@/components/ui/CodeBlock';
 import { Button } from '@/components/ui/Button';
 import { ExportShareModal } from '@/components/ExportShareModal';
 import { queryKeys } from '@/lib/query-keys';
+import { getTagColor } from '@/lib/tag-colors';
 import { snippetsService } from '@/services/snippets.service';
 import type { Snippet } from '@/types';
 
@@ -92,7 +93,7 @@ export function Dashboard() {
                 )}
                 <div className="flex flex-wrap gap-1.5">
                   {snippet.tags.map((tag) => (
-                    <Badge key={tag.id} variant="tag">
+                    <Badge key={tag.id} variant="tag" color={getTagColor(tag.name)}>
                       {tag.name}
                     </Badge>
                   ))}
@@ -166,7 +167,7 @@ export function Dashboard() {
 
               <div className="flex flex-wrap items-center gap-2">
                 {selectedSnippet.tags.map((tag) => (
-                  <Badge key={tag.id} variant="tag">
+                  <Badge key={tag.id} variant="tag" color={getTagColor(tag.name)}>
                     {tag.name}
                   </Badge>
                 ))}

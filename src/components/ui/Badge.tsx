@@ -1,6 +1,7 @@
 interface BadgeProps {
   children: string;
   variant?: 'default' | 'language' | 'tag';
+  color?: { bg: string; text: string; border: string };
   onRemove?: () => void;
 }
 
@@ -10,12 +11,16 @@ const variantStyles = {
   tag: 'bg-canvas-soft text-body border border-hairline',
 };
 
-export function Badge({ children, variant = 'default', onRemove }: BadgeProps) {
+export function Badge({ children, variant = 'default', color, onRemove }: BadgeProps) {
+  const tagColor = color
+    ? `${color.bg} ${color.text} ${color.border}`
+    : variantStyles[variant];
+
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium ${variantStyles[variant]}`}
+      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium ${tagColor}`}
     >
-      {variant === 'tag' && <span className="text-mute">#</span>}
+      {variant === 'tag' && <span className={color ? `${color.text} opacity-60` : 'text-mute'}>#</span>}
       {children}
       {onRemove && (
         <button

@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { queryKeys } from '@/lib/query-keys';
+import { getTagColor } from '@/lib/tag-colors';
 import { collectionsService } from '@/services/collections.service';
 import { snippetsService } from '@/services/snippets.service';
 import type { Snippet } from '@/types';
@@ -118,7 +119,7 @@ export function CollectionDetail() {
                     )}
                     <div className="flex flex-wrap gap-1.5 mt-2">
                       {snippet.tags.map((tag) => (
-                        <Badge key={tag.id} variant="tag">{tag.name}</Badge>
+                        <Badge key={tag.id} variant="tag" color={getTagColor(tag.name)}>{tag.name}</Badge>
                       ))}
                     </div>
                   </div>

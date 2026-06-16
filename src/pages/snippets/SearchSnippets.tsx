@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { ExportShareModal } from '@/components/ExportShareModal';
 import { queryKeys } from '@/lib/query-keys';
+import { getTagColor } from '@/lib/tag-colors';
 import { snippetsService } from '@/services/snippets.service';
 import { tagsService } from '@/services/tags.service';
 
@@ -254,7 +255,7 @@ export function SearchSnippets() {
                     <div className="flex items-center justify-between mt-3">
                       <div className="flex flex-wrap gap-1.5">
                         {snippet.tags.map((tag) => (
-                          <Badge key={tag.id} variant="tag">{tag.name}</Badge>
+                          <Badge key={tag.id} variant="tag" color={getTagColor(tag.name)}>{tag.name}</Badge>
                         ))}
                       </div>
                       <button

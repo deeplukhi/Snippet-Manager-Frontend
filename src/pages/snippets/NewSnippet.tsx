@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { CodeBlock } from '@/components/ui/CodeBlock';
 import { queryKeys } from '@/lib/query-keys';
+import { getTagColor } from '@/lib/tag-colors';
 import { snippetsService } from '@/services/snippets.service';
 import { tagsService } from '@/services/tags.service';
 import { collectionsService } from '@/services/collections.service';
@@ -174,7 +175,7 @@ export function NewSnippet() {
                   selectedTagIds.includes(tag.id) ? 'ring-2 ring-primary rounded-full' : ''
                 }`}
               >
-                <Badge variant="tag">{tag.name}</Badge>
+                <Badge variant="tag" color={getTagColor(tag.name)}>{tag.name}</Badge>
               </button>
             ))}
           </div>
