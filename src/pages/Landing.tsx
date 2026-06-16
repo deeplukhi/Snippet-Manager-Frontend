@@ -24,6 +24,20 @@ const codePreview = `function fibonacci(n: number): number {
 const result = fibonacci(10);
 console.log(result); // 55`;
 
+function highlightSyntax(code: string): string {
+  const escape = (s: string) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  let html = escape(code);
+  html = html.replace(/(\/\/.*)/g, '<span class="text-[#8b949e]">$1</span>');
+  html = html.replace(/\b(async|await|function|const|let|var|return|if|else|for|of|in|import|export|from|try|catch|throw|new|class|extends|interface|type|enum|as)\b/g, '<span class="text-[#ff7b72]">$1</span>');
+  html = html.replace(/\b(def|raise|except|with|yield|lambda|pass|elif|while|not|and|or|is|None|True|False)\b/g, '<span class="text-[#ff7b72]">$1</span>');
+  html = html.replace(/\b(func|http\.Handler|http\.HandlerFunc|http\.ResponseWriter|http\.Request|time\.Now|time\.Since|log\.Printf)\b/g, '<span class="text-[#d2a8ff]">$1</span>');
+  html = html.replace(/\b(string|int|number|void|boolean|Promise|Array|Record|Partial|Pick|Omit|HttpHandler)\b/g, '<span class="text-[#79c0ff]">$1</span>');
+  html = html.replace(/'([^']+)'/g, '<span class="text-[#a5d6ff]">\'$1\'</span>');
+  html = html.replace(/"([^"]+)"/g, '<span class="text-[#a5d6ff]">"$1"</span>');
+  html = html.replace(/(`[^`]+`)/g, '<span class="text-[#a5d6ff]">$1</span>');
+  return html;
+}
+
 const snippets = [
   {
     title: 'Quick Sort',
@@ -343,16 +357,14 @@ export function Landing() {
                   </button>
                 ))}
               </div>
-              <pre className="p-6 font-mono text-[13px] leading-relaxed text-[#ededf2] overflow-x-auto min-h-[220px]">
-                <motion.code
-                  key={activeSnippet}
-                  initial={{ opacity: 0, filter: 'blur(4px)' }}
-                  animate={{ opacity: 1, filter: 'blur(0px)' }}
-                  transition={{ duration: 0.3 }}
-                >
-                  {snippets[activeSnippet].code}
-                </motion.code>
-              </pre>
+              <motion.pre
+                key={activeSnippet}
+                initial={{ opacity: 0, filter: 'blur(4px)' }}
+                animate={{ opacity: 1, filter: 'blur(0px)' }}
+                transition={{ duration: 0.3 }}
+                className="p-6 font-mono text-[13px] leading-relaxed overflow-x-auto min-h-[220px] text-[#e2e8f0]"
+                dangerouslySetInnerHTML={{ __html: highlightSyntax(snippets[activeSnippet].code) }}
+              />
               <div className="flex items-center justify-between px-6 py-3 border-t border-white/10 bg-[#111] text-[11px] font-mono text-[#666]">
                 <div className="flex items-center gap-4">
                   <span className="flex items-center gap-1.5">

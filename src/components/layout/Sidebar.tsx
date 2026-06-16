@@ -30,17 +30,16 @@ function Icon({ name, className = '' }: { name: string; className?: string }) {
 
 export function Sidebar() {
   return (
-    <aside className="w-[240px] h-screen bg-[#15151e] border-r border-[#2a2a3a]/50 flex flex-col shrink-0">
-      <div className="px-5 py-5 border-b border-[#2a2a3a]/50">
+    <aside className="w-[240px] h-[100dvh] bg-canvas border-r border-hairline flex flex-col shrink-0">
+      <div className="px-5 py-5 border-b border-hairline">
         <div className="flex items-center gap-3">
-          <div className="size-8 rounded-xl bg-[#818cf8] flex items-center justify-center">
-            <svg className="size-[18px] text-[#0c0c12]" viewBox="0 0 24 24" fill="currentColor">
+          <div className="size-8 rounded-md bg-primary flex items-center justify-center">
+            <svg className="size-[18px] text-on-primary" viewBox="0 0 24 24" fill="currentColor">
               <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
             </svg>
           </div>
           <div>
-            <h1 className="text-base font-bold font-heading text-[#ededf2] leading-tight">SnippetVault</h1>
-            <p className="text-[10px] text-[#666673]">SnippetVault</p>
+            <h1 className="text-sm font-semibold text-ink leading-tight">SnippetVault</h1>
           </div>
         </div>
       </div>
@@ -52,10 +51,10 @@ export function Sidebar() {
             to={item.to}
             end={item.to === '/dashboard'}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
+              `flex items-center gap-3 px-3 py-2 rounded-sm text-sm font-medium transition-all duration-200 relative ${
                 isActive
-                  ? 'bg-[#818cf8]/10 text-[#818cf8]'
-                  : 'text-[#94949e] hover:text-[#ededf2] hover:bg-[#1c1c28]'
+                  ? 'bg-canvas-soft-2 text-ink before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:h-4 before:w-[2px] before:bg-primary before:rounded-r-full'
+                  : 'text-body hover:text-ink hover:bg-canvas-soft-2'
               }`
             }
           >
@@ -65,16 +64,16 @@ export function Sidebar() {
         ))}
       </nav>
 
-      <div className="px-3 py-3 border-t border-[#2a2a3a]/50 space-y-0.5">
+      <div className="px-3 py-3 border-t border-hairline space-y-0.5">
         {bottomItems.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
+              `flex items-center gap-3 px-3 py-2 rounded-sm text-sm font-medium transition-all duration-200 relative ${
                 isActive
-                  ? 'bg-[#818cf8]/10 text-[#818cf8]'
-                  : 'text-[#94949e] hover:text-[#ededf2] hover:bg-[#1c1c28]'
+                  ? 'bg-canvas-soft-2 text-ink before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:h-4 before:w-[2px] before:bg-primary before:rounded-r-full'
+                  : 'text-body hover:text-ink hover:bg-canvas-soft-2'
               }`
             }
           >
