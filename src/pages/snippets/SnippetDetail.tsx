@@ -28,6 +28,7 @@ export function SnippetDetail() {
   const [editCollectionId, setEditCollectionId] = useState('');
   const [showShareModal, setShowShareModal] = useState(false);
   const [error, setError] = useState('');
+  const [folderError, setFolderError] = useState('');
 
   const { data: snippet, isLoading } = useQuery({
     queryKey: queryKeys.snippets.detail(id!),
@@ -129,7 +130,12 @@ export function SnippetDetail() {
             <h1 className="text-2xl font-semibold tracking-tight text-ink">Edit Snippet</h1>
             <div className="flex items-center gap-3">
               <Button variant="secondary" onClick={() => setEditing(false)}>Cancel</Button>
-              <Button onClick={() => updateMutation.mutate()} loading={updateMutation.isPending}>
+              <Button onClick={() => {
+                setFolderError('');
+                setError('');
+                if (!editCollectionId) { setFolderError('Please select a folder.'); return; }
+                updateMutation.mutate();
+              }} loading={updateMutation.isPending}>
                 Save Changes
               </Button>
             </div>
@@ -204,16 +210,31 @@ export function SnippetDetail() {
 
           <div>
             <span className="text-[12px] font-mono text-body uppercase tracking-wider">Folder</span>
-            <select
-              value={editCollectionId}
-              onChange={(e) => setEditCollectionId(e.target.value)}
-              className="mt-2 w-full bg-canvas border border-hairline rounded-sm h-[40px] px-3 text-sm text-ink focus:outline-none focus:border-hairline-strong appearance-none cursor-pointer transition-all duration-200"
-            >
-              <option value="">No folder</option>
-              {collections.map((col) => (
-                <option key={col.id} value={col.id}>{col.name}</option>
-              ))}
-            </select>
+            <div className="relative mt-2">
+              <select
+                value={editCollectionId}
+                onChange={(e) => { setEditCollectionId(e.target.value); setFolderError(''); }}
+                className={`w-full bg-canvas border rounded-sm h-[40px] px-3 text-sm text-ink focus:outline-none focus:ring-1 appearance-none cursor-pointer transition-all duration-200 ${
+                  folderError ? 'border-error focus:border-error focus:ring-error/30' : 'border-hairline focus:border-hairline-strong focus:ring-hairline-strong/30'
+                }`}
+              >
+                <option value="">Select folder</option>
+                {collections.map((col) => (
+                  <option key={col.id} value={col.id}>{col.name}</option>
+                ))}
+              </select>
+              <svg className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-mute pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z" />
+              </svg>
+            </div>
+            {folderError && (
+              <p className="flex items-center gap-1.5 mt-1.5 text-xs text-error">
+                <svg className="size-3.5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+                {folderError}
+              </p>
+            )}
           </div>
         </div>
       </AppLayout>
