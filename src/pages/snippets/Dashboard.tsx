@@ -83,8 +83,8 @@ export function Dashboard() {
 
   return (
     <AppLayout>
-      <div className="flex flex-col md:flex-row gap-4 md:gap-6 h-full">
-        <div className="w-full md:w-[360px] lg:w-[400px] shrink-0 space-y-2 overflow-y-auto pr-0 md:pr-2">
+      <div className="flex flex-col md:flex-row gap-4 md:gap-6 h-full overflow-hidden">
+        <div className="w-full md:w-[360px] lg:w-[400px] shrink-0 space-y-2 overflow-y-auto max-h-full pr-0 md:pr-2">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold tracking-tight text-ink">All Snippets</h2>
             <button
@@ -130,7 +130,7 @@ export function Dashboard() {
           ))}
         </div>
 
-        <div className="flex-1 flex flex-col min-w-0 md:h-full relative">
+        <div className="flex-1 flex flex-col min-w-0 md:h-full overflow-y-auto relative">
           {selectedSnippet ? (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
