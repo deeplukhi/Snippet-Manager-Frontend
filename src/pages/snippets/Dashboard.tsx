@@ -261,6 +261,7 @@ export function Dashboard() {
               </div>
               <h3 className="text-base font-semibold text-ink tracking-tight">No snippet selected</h3>
               <p className="text-sm text-body mt-1.5 max-w-xs">Pick a snippet from the list or create a new one to get started</p>
+              <div className="mt-6">
               <button
                 type="button"
                 onClick={() => navigate('/snippets/new')}
@@ -271,6 +272,7 @@ export function Dashboard() {
                 </svg>
                 <span>New Snippet</span>
               </button>
+              </div>
             </div>
           )}
         </div>
