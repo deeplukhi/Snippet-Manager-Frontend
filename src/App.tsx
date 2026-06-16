@@ -30,9 +30,7 @@ import { Community } from '@/pages/info/Community';
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    if (pathname === '/dashboard') return;
-    const main = document.querySelector('main');
-    if (main) main.scrollTo({ top: 0, behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   }, [pathname]);
   return null;
 }
