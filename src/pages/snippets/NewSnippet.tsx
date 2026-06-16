@@ -77,8 +77,8 @@ export function NewSnippet() {
       <form onSubmit={handleSubmit} className="max-w-3xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold font-heading text-[#ededf2]">New Snippet</h1>
-            <p className="text-sm text-[#666673] mt-1">Store a new piece of logic or configuration.</p>
+            <h1 className="text-2xl font-semibold tracking-tight text-ink">New Snippet</h1>
+            <p className="text-sm text-body mt-1">Store a new piece of logic or configuration.</p>
           </div>
           <div className="flex items-center gap-3">
             <Button type="button" variant="secondary" onClick={() => navigate('/dashboard')}>
@@ -95,7 +95,7 @@ export function NewSnippet() {
         </div>
 
         {error && (
-          <div className="flex items-center gap-2 text-xs text-[#f87171] bg-[#f87171]/10 border border-[#f87171]/20 rounded-xl px-4 py-3">
+          <div className="flex items-center gap-2 text-[12px] font-mono text-error bg-error-soft/10 border border-error/20 rounded-lg px-4 py-3">
             <svg className="size-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
             </svg>
@@ -108,24 +108,24 @@ export function NewSnippet() {
             <button
               type="button"
               onClick={() => setShowLangPicker(!showLangPicker)}
-              className="flex items-center gap-2 px-3 py-2 bg-[#15151e] border border-[#2a2a3a] rounded-xl text-sm text-[#ededf2] hover:bg-[#1c1c28] transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-3 py-2 bg-canvas border border-hairline rounded-sm text-sm text-ink hover:bg-canvas-soft-2 transition-colors cursor-pointer h-[40px]"
             >
               {language}
-              <svg className="size-4 text-[#666673]" viewBox="0 0 24 24" fill="currentColor">
+              <svg className="size-4 text-mute" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z" />
               </svg>
             </button>
             {showLangPicker && (
               <>
                 <div className="fixed inset-0 z-10" onClick={() => setShowLangPicker(false)} />
-                <div className="absolute top-full mt-1 left-0 z-20 bg-[#15151e] border border-[#2a2a3a] rounded-xl shadow-xl py-1 min-w-[160px]">
+                <div className="absolute top-full mt-1 left-0 z-20 bg-canvas border border-hairline rounded-lg shadow-level-5 py-1 min-w-[160px]">
                   {languages.map((lang) => (
                     <button
                       key={lang}
                       type="button"
                       onClick={() => { setLanguage(lang); setShowLangPicker(false); }}
                       className={`w-full text-left px-3 py-2 text-sm transition-colors cursor-pointer ${
-                        lang === language ? 'bg-[#818cf8]/10 text-[#818cf8]' : 'text-[#94949e] hover:bg-[#1c1c28]'
+                        lang === language ? 'bg-primary/5 text-primary' : 'text-body hover:bg-canvas-soft-2 hover:text-ink'
                       }`}
                     >
                       {lang}
@@ -163,7 +163,7 @@ export function NewSnippet() {
         />
 
         <div>
-          <span className="text-xs font-semibold text-[#94949e] uppercase tracking-wider">Tags</span>
+          <span className="text-[12px] font-mono text-body uppercase tracking-wider">Tags</span>
           <div className="flex flex-wrap gap-2 mt-2">
             {tags.map((tag) => (
               <button
@@ -171,7 +171,7 @@ export function NewSnippet() {
                 type="button"
                 onClick={() => toggleTag(tag.id)}
                 className={`cursor-pointer ${
-                  selectedTagIds.includes(tag.id) ? 'ring-2 ring-[#818cf8] rounded-full' : ''
+                  selectedTagIds.includes(tag.id) ? 'ring-2 ring-primary rounded-full' : ''
                 }`}
               >
                 <Badge variant="tag">{tag.name}</Badge>
@@ -181,25 +181,25 @@ export function NewSnippet() {
         </div>
 
         <div>
-          <span className="text-xs font-semibold text-[#94949e] uppercase tracking-wider">Folder</span>
+          <span className="text-[12px] font-mono text-body uppercase tracking-wider">Folder</span>
           <div className="relative mt-2">
             <select
               value={selectedCollectionId}
               onChange={(e) => setSelectedCollectionId(e.target.value)}
-              className="w-full bg-[#15151e] border border-[#2a2a3a] rounded-xl px-3 py-2 text-sm text-[#ededf2] focus:outline-none focus:border-[#818cf8] focus:ring-1 focus:ring-[#818cf8]/30 appearance-none cursor-pointer transition-all duration-200"
+              className="w-full bg-canvas border border-hairline rounded-sm h-[40px] px-3 text-sm text-ink focus:outline-none focus:border-hairline-strong focus:ring-1 focus:ring-hairline-strong/30 appearance-none cursor-pointer transition-all duration-200"
             >
               <option value="">My Snippets</option>
               {collections.map((col) => (
                 <option key={col.id} value={col.id}>{col.name}</option>
               ))}
             </select>
-            <svg className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-[#666673] pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+            <svg className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-mute pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
               <path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z" />
             </svg>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-[#34d399] bg-[#34d399]/10 border border-[#34d399]/20 rounded-xl px-4 py-3">
+        <div className="flex items-center gap-2 text-[12px] font-mono text-success bg-success/10 border border-success/20 rounded-lg px-4 py-3">
           <svg className="size-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
             <path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM10 17l-3.5-3.5 1.41-1.41L10 14.17 15.18 9l1.41 1.41L10 17z" />
           </svg>

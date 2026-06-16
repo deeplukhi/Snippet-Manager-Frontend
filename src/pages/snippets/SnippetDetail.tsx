@@ -98,7 +98,7 @@ export function SnippetDetail() {
     return (
       <AppLayout>
         <div className="flex justify-center py-20">
-          <svg className="animate-spin size-8 text-[#818cf8]" viewBox="0 0 24 24" fill="none">
+          <svg className="animate-spin size-8 text-primary" viewBox="0 0 24 24" fill="none">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
           </svg>
@@ -111,7 +111,7 @@ export function SnippetDetail() {
     return (
       <AppLayout>
         <div className="text-center py-20">
-          <h2 className="text-lg font-semibold text-[#94949e]">Snippet not found</h2>
+          <h2 className="text-lg font-semibold text-ink">Snippet not found</h2>
           <Button variant="secondary" className="mt-4" onClick={() => navigate('/dashboard')}>
             Back to Dashboard
           </Button>
@@ -125,7 +125,7 @@ export function SnippetDetail() {
       <AppLayout>
         <div className="max-w-3xl mx-auto space-y-6">
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-bold font-heading text-[#ededf2]">Edit Snippet</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-ink">Edit Snippet</h1>
             <div className="flex items-center gap-3">
               <Button variant="secondary" onClick={() => setEditing(false)}>Cancel</Button>
               <Button onClick={() => updateMutation.mutate()} loading={updateMutation.isPending}>
@@ -135,7 +135,7 @@ export function SnippetDetail() {
           </div>
 
           {error && (
-            <div className="flex items-center gap-2 text-xs text-[#f87171] bg-[#f87171]/10 border border-[#f87171]/20 rounded-xl px-4 py-3">
+            <div className="flex items-center gap-2 text-[12px] font-mono text-error bg-error-soft/10 border border-error/20 rounded-lg px-4 py-3">
               <svg className="size-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
               </svg>
@@ -161,11 +161,11 @@ export function SnippetDetail() {
           />
 
           <div>
-            <span className="text-xs font-semibold text-[#94949e] uppercase tracking-wider">Language</span>
+            <span className="text-[12px] font-mono text-body uppercase tracking-wider">Language</span>
             <select
               value={editLanguage}
               onChange={(e) => setEditLanguage(e.target.value)}
-              className="mt-2 w-full bg-[#15151e] border border-[#2a2a3a] rounded-xl px-3 py-2 text-sm text-[#ededf2] focus:outline-none focus:border-[#818cf8] appearance-none cursor-pointer transition-all duration-200"
+              className="mt-2 w-full bg-canvas border border-hairline rounded-sm h-[40px] px-3 text-sm text-ink focus:outline-none focus:border-hairline-strong appearance-none cursor-pointer transition-all duration-200"
             >
               {['TypeScript', 'Python', 'Go', 'Rust', 'JavaScript', 'HTML/CSS', 'SQL'].map((lang) => (
                 <option key={lang} value={lang}>{lang}</option>
@@ -182,7 +182,7 @@ export function SnippetDetail() {
           />
 
           <div>
-            <span className="text-xs font-semibold text-[#94949e] uppercase tracking-wider">Tags</span>
+            <span className="text-[12px] font-mono text-body uppercase tracking-wider">Tags</span>
             <div className="flex flex-wrap gap-2 mt-2">
               {tags.map((tag) => (
                 <button
@@ -193,7 +193,7 @@ export function SnippetDetail() {
                       prev.includes(tag.id) ? prev.filter((t) => t !== tag.id) : [...prev, tag.id],
                     )
                   }
-                  className={`cursor-pointer ${editTagIds.includes(tag.id) ? 'ring-2 ring-[#818cf8] rounded-full' : ''}`}
+                  className={`cursor-pointer ${editTagIds.includes(tag.id) ? 'ring-2 ring-primary rounded-full' : ''}`}
                 >
                   <Badge variant="tag">{tag.name}</Badge>
                 </button>
@@ -202,11 +202,11 @@ export function SnippetDetail() {
           </div>
 
           <div>
-            <span className="text-xs font-semibold text-[#94949e] uppercase tracking-wider">Folder</span>
+            <span className="text-[12px] font-mono text-body uppercase tracking-wider">Folder</span>
             <select
               value={editCollectionId}
               onChange={(e) => setEditCollectionId(e.target.value)}
-              className="mt-2 w-full bg-[#15151e] border border-[#2a2a3a] rounded-xl px-3 py-2 text-sm text-[#ededf2] focus:outline-none focus:border-[#818cf8] appearance-none cursor-pointer transition-all duration-200"
+              className="mt-2 w-full bg-canvas border border-hairline rounded-sm h-[40px] px-3 text-sm text-ink focus:outline-none focus:border-hairline-strong appearance-none cursor-pointer transition-all duration-200"
             >
               <option value="">My Snippets</option>
               {collections.map((col) => (
@@ -225,7 +225,7 @@ export function SnippetDetail() {
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="flex items-center gap-1.5 text-sm text-[#666673] hover:text-[#ededf2] transition-colors mb-4 cursor-pointer"
+          className="flex items-center gap-1.5 text-sm text-body hover:text-ink transition-colors mb-4 cursor-pointer"
         >
           <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
             <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
@@ -235,10 +235,10 @@ export function SnippetDetail() {
 
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="text-2xl font-bold font-heading text-[#ededf2]">{snippet.title}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-ink">{snippet.title}</h1>
             <div className="flex items-center gap-2 mt-1">
               <Badge variant="language">{snippet.language}</Badge>
-              <span className="text-xs text-[#666673]">
+              <span className="text-xs text-mute">
                 Updated {timeAgo(snippet.updatedAt)}
               </span>
             </div>
@@ -247,7 +247,7 @@ export function SnippetDetail() {
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[#94949e] bg-transparent border border-[#2a2a3a] hover:bg-[#1c1c28] hover:text-[#ededf2] transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-medium text-body bg-transparent border border-hairline hover:bg-canvas-soft-2 hover:text-ink transition-all duration-200 cursor-pointer"
             >
               <svg className="size-3.5" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
@@ -257,7 +257,7 @@ export function SnippetDetail() {
             <button
               type="button"
               onClick={startEditing}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[#94949e] bg-transparent border border-[#2a2a3a] hover:bg-[#1c1c28] hover:text-[#ededf2] transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-medium text-body bg-transparent border border-hairline hover:bg-canvas-soft-2 hover:text-ink transition-all duration-200 cursor-pointer"
             >
               <svg className="size-3.5" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
@@ -267,7 +267,7 @@ export function SnippetDetail() {
             <button
               type="button"
               onClick={() => setShowShareModal(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[#94949e] bg-transparent border border-[#2a2a3a] hover:bg-[#1c1c28] hover:text-[#ededf2] transition-all duration-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-medium text-body bg-transparent border border-hairline hover:bg-canvas-soft-2 hover:text-ink transition-all duration-200 cursor-pointer"
             >
               <svg className="size-3.5" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z" />
@@ -285,7 +285,7 @@ export function SnippetDetail() {
               <button
                 type="button"
                 onClick={() => setConfirmDelete(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[#f87171] bg-transparent border border-[#f87171]/20 hover:bg-[#f87171]/10 transition-all duration-200 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-medium text-error bg-transparent border border-error/20 hover:bg-error-soft/10 transition-all duration-200 cursor-pointer"
               >
                 <svg className="size-3.5" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
@@ -300,8 +300,8 @@ export function SnippetDetail() {
 
         {snippet.description && (
           <div className="mt-6">
-            <h4 className="text-xs font-semibold text-[#94949e] uppercase tracking-wider mb-2">Description</h4>
-            <p className="text-sm text-[#94949e]">{snippet.description}</p>
+            <h4 className="text-[12px] font-mono text-body uppercase tracking-wider mb-2">Description</h4>
+            <p className="text-sm text-body">{snippet.description}</p>
           </div>
         )}
 
@@ -311,7 +311,7 @@ export function SnippetDetail() {
           ))}
         </div>
 
-        <div className="flex items-center gap-6 text-xs text-[#666673] border-t border-[#2a2a3a]/30 pt-4 mt-6">
+        <div className="flex items-center gap-6 text-xs text-mute border-t border-hairline pt-4 mt-6">
           <span>Created {formatDate(snippet.createdAt)}</span>
           <span>Last Modified {timeAgo(snippet.updatedAt)}</span>
           <span>Size {formatSize(snippet.code.length)}</span>

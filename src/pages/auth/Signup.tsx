@@ -53,10 +53,10 @@ export function Signup() {
   };
 
   return (
-    <div className="min-h-screen bg-[#171717] text-[#ededf2] flex flex-col justify-center items-center relative overflow-hidden py-12 px-4 sm:px-6 lg:px-8">
-      <div className="pointer-events-none fixed inset-0 z-0 opacity-[0.03]"
+    <div className="min-h-[100dvh] bg-canvas-soft text-ink font-sans flex flex-col justify-center items-center relative overflow-hidden py-12 px-4 sm:px-6 lg:px-8">
+      <div className="pointer-events-none fixed inset-0 z-0 opacity-40"
         style={{
-          backgroundImage: `linear-gradient(#ededf2 1px, transparent 1px), linear-gradient(90deg, #ededf2 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(var(--color-hairline) 1px, transparent 1px), linear-gradient(90deg, var(--color-hairline) 1px, transparent 1px)`,
           backgroundSize: '60px 60px',
         }}
       />
@@ -72,22 +72,22 @@ export function Signup() {
       <div className="max-w-md w-full space-y-8 relative z-10">
         <div className="text-center">
           <div className="flex justify-center items-center gap-3 mb-6">
-            <div className="size-8 rounded-[8px] bg-white flex items-center justify-center">
-              <svg className="size-4 text-[#171717]" viewBox="0 0 24 24" fill="currentColor">
+            <div className="size-8 rounded-md bg-primary flex items-center justify-center">
+              <svg className="size-4 text-on-primary" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
               </svg>
             </div>
-            <span className="text-lg font-semibold tracking-tight">SnippetVault</span>
+            <span className="text-sm font-semibold tracking-tight text-ink">SnippetVault</span>
           </div>
-          <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-1.28px] text-[#ededf2]">
+          <h2 className="text-3xl font-semibold leading-none tracking-[-1.28px] text-ink">
             Create your account.
           </h2>
-          <p className="mt-2 text-sm text-[#a1a1a1]">
+          <p className="mt-2 text-sm text-body">
             Start collecting and sharing your code.
           </p>
         </div>
 
-        <div className="bg-[#1f1f26] rounded-xl p-8 border border-white/[0.06] shadow-2xl relative">
+        <div className="bg-canvas rounded-lg p-8 border border-hairline shadow-level-4 relative">
           {error && (
             <div className="mb-6 bg-red-500/10 border border-red-500/20 rounded-[8px] p-3 text-xs text-red-400 flex items-start gap-2">
               <svg className="size-4 shrink-0 mt-0.5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -99,7 +99,7 @@ export function Signup() {
 
           <form className="space-y-5" onSubmit={handleSubmit}>
             <div>
-              <label htmlFor="signup-name" className="block text-xs font-mono text-[#a1a1a1] uppercase tracking-wider mb-2">
+              <label htmlFor="signup-name" className="block text-[12px] font-mono text-body uppercase tracking-wider mb-2">
                 Username
               </label>
               <input
@@ -109,13 +109,13 @@ export function Signup() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full h-11 bg-[#17171d] text-[#ededf2] border border-white/[0.08] rounded-[6px] px-4 text-sm focus:outline-none focus:border-[#818cf8]/50 focus:ring-1 focus:ring-[#818cf8]/50 transition-all font-sans"
+                className="w-full h-[40px] bg-canvas text-ink border border-hairline rounded-sm px-3 text-sm placeholder-mute focus:outline-none focus:border-hairline-strong focus:ring-1 focus:ring-hairline-strong/30 transition-all font-sans"
                 placeholder="your_username"
               />
             </div>
 
             <div>
-              <label htmlFor="signup-email" className="block text-xs font-mono text-[#a1a1a1] uppercase tracking-wider mb-2">
+              <label htmlFor="signup-email" className="block text-[12px] font-mono text-body uppercase tracking-wider mb-2">
                 Email Address
               </label>
               <input
@@ -125,13 +125,13 @@ export function Signup() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full h-11 bg-[#17171d] text-[#ededf2] border border-white/[0.08] rounded-[6px] px-4 text-sm focus:outline-none focus:border-[#818cf8]/50 focus:ring-1 focus:ring-[#818cf8]/50 transition-all font-sans"
+                className="w-full h-[40px] bg-canvas text-ink border border-hairline rounded-sm px-3 text-sm placeholder-mute focus:outline-none focus:border-hairline-strong focus:ring-1 focus:ring-hairline-strong/30 transition-all font-sans"
                 placeholder="you@example.com"
               />
             </div>
 
             <div>
-              <label htmlFor="signup-password" className="block text-xs font-mono text-[#a1a1a1] uppercase tracking-wider mb-2">
+              <label htmlFor="signup-password" className="block text-[12px] font-mono text-body uppercase tracking-wider mb-2">
                 Password
               </label>
               <input
@@ -141,13 +141,13 @@ export function Signup() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full h-11 bg-[#17171d] text-[#ededf2] border border-white/[0.08] rounded-[6px] px-4 text-sm focus:outline-none focus:border-[#818cf8]/50 focus:ring-1 focus:ring-[#818cf8]/50 transition-all font-sans"
+                className="w-full h-[40px] bg-canvas text-ink border border-hairline rounded-sm px-3 text-sm placeholder-mute focus:outline-none focus:border-hairline-strong focus:ring-1 focus:ring-hairline-strong/30 transition-all font-sans"
                 placeholder="••••••••"
               />
             </div>
 
             <div>
-              <label htmlFor="signup-confirm-password" className="block text-xs font-mono text-[#a1a1a1] uppercase tracking-wider mb-2">
+              <label htmlFor="signup-confirm-password" className="block text-[12px] font-mono text-body uppercase tracking-wider mb-2">
                 Confirm Password
               </label>
               <input
@@ -157,7 +157,7 @@ export function Signup() {
                 required
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full h-11 bg-[#17171d] text-[#ededf2] border border-white/[0.08] rounded-[6px] px-4 text-sm focus:outline-none focus:border-[#818cf8]/50 focus:ring-1 focus:ring-[#818cf8]/50 transition-all font-sans"
+                className="w-full h-[40px] bg-canvas text-ink border border-hairline rounded-sm px-3 text-sm placeholder-mute focus:outline-none focus:border-hairline-strong focus:ring-1 focus:ring-hairline-strong/30 transition-all font-sans"
                 placeholder="••••••••"
               />
             </div>
@@ -165,10 +165,10 @@ export function Signup() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-11 bg-white text-[#171717] hover:bg-[#e8e8e8] transition-all rounded-[6px] text-sm font-medium flex items-center justify-center gap-2 active:scale-[0.99] cursor-pointer shadow-md disabled:opacity-50"
+              className="w-full h-[40px] bg-primary text-on-primary hover:opacity-90 transition-all rounded-full text-sm font-medium flex items-center justify-center gap-2 active:scale-[0.98] cursor-pointer disabled:opacity-50"
             >
               {loading ? (
-                <svg className="animate-spin size-4 text-[#171717]" viewBox="0 0 24 24" fill="none">
+                <svg className="animate-spin size-4 text-on-primary" viewBox="0 0 24 24" fill="none">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                 </svg>
@@ -180,10 +180,10 @@ export function Signup() {
 
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center" aria-hidden="true">
-              <div className="w-full border-t border-white/[0.08]" />
+              <div className="w-full border-t border-hairline" />
             </div>
-            <div className="relative flex justify-center text-xs">
-              <span className="px-3 bg-[#1f1f26] text-[#666673] uppercase tracking-wider font-mono">Or continue with</span>
+            <div className="relative flex justify-center text-[12px]">
+              <span className="px-3 bg-canvas text-body uppercase tracking-wider font-mono">Or continue with</span>
             </div>
           </div>
 
@@ -191,7 +191,7 @@ export function Signup() {
             type="button"
             onClick={handleGoogleSignIn}
             disabled={loading}
-            className="w-full h-11 bg-transparent hover:bg-white/5 border border-white/[0.08] text-[#ededf2] transition-all rounded-[6px] text-sm font-medium flex items-center justify-center gap-3 active:scale-[0.99] cursor-pointer"
+            className="w-full h-[40px] bg-canvas hover:bg-canvas-soft-2 border border-hairline text-ink transition-all rounded-full text-sm font-medium flex items-center justify-center gap-3 active:scale-[0.98] cursor-pointer"
           >
             <svg className="size-4 shrink-0" viewBox="0 0 24 24">
               <path fill="#EA4335" d="M5.266 9.765A7.077 7.077 0 0 1 12 4.909c1.69 0 3.218.6 4.418 1.582l3.51-3.51C17.642 1.09 14.99 0 12 0 7.354 0 3.307 2.67 1.296 6.547l3.97 3.218z" />
@@ -203,9 +203,9 @@ export function Signup() {
           </button>
         </div>
 
-        <div className="text-center text-xs text-[#a1a1a1]">
+        <div className="text-center text-sm text-body">
           Already have an account?{' '}
-          <Link to="/login" className="text-white hover:underline font-medium">
+          <Link to="/login" className="text-ink hover:underline font-medium">
             Sign In
           </Link>
         </div>
