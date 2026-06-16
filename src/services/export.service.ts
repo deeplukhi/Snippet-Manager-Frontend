@@ -3,7 +3,7 @@ import type { ApiResponse, SnippetShare } from '@/types';
 
 export const exportService = {
   getExportUrl(id: string, format: 'markdown' | 'raw' = 'markdown'): string {
-    return `/api/v1/snippets/${id}/export?format=${format}`;
+    return `/snippets/${id}/export?format=${format}`;
   },
 
   async downloadSnippet(id: string, format: 'markdown' | 'raw' = 'markdown'): Promise<void> {
@@ -29,7 +29,7 @@ export const exportService = {
 
   async copyShareLink(id: string): Promise<string> {
     const res = await this.shareSnippet(id);
-    const shareUrl = res.data.url;
+    const shareUrl = `${window.location.origin}/share/${res.data.token}`;
     await navigator.clipboard.writeText(shareUrl);
     return shareUrl;
   },

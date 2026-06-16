@@ -26,6 +26,7 @@ import { SnippetDetail } from '@/pages/snippets/SnippetDetail';
 import { TagsPage } from '@/pages/tags/TagsPage';
 import { CollectionList } from '@/pages/collections/CollectionList';
 import { CollectionDetail } from '@/pages/collections/CollectionDetail';
+import { SharedSnippet } from '@/pages/share/SharedSnippet';
 import { About } from '@/pages/info/About';
 import { Legal } from '@/pages/info/Legal';
 import { Privacy } from '@/pages/info/Privacy';
@@ -149,7 +150,7 @@ function App() {
                 </ProtectedRoute>
               }
             />
-            
+            <Route path="/share/:token" element={<SharedSnippet />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>
         </BrowserRouter>

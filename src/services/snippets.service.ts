@@ -47,6 +47,6 @@ export const snippetsService = {
   },
 
   getExportUrl(id: string, format: 'markdown' | 'raw' = 'markdown'): string {
-    return `/api/v1/snippets/${id}/export?format=${format}`;
+    return `/snippets/${id}/export?format=${format}`;
   },
 };
