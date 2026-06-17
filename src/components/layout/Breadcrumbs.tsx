@@ -39,7 +39,7 @@ export function Breadcrumbs() {
   });
 
   return (
-    <nav className="flex items-center gap-1.5 text-sm min-w-0" aria-label="Breadcrumb">
+    <nav className="flex items-center gap-1.5 text-sm min-w-0 overflow-hidden" aria-label="Breadcrumb">
       <Link to="/dashboard" className="text-body hover:text-ink transition-colors shrink-0">
         <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
           <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
