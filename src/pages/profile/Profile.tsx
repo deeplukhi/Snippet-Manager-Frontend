@@ -118,7 +118,7 @@ export function Profile() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto md:ml-6 lg:mx-auto space-y-8 pt-14 pb-18 ml-3 mr-3">
+    <div className="max-w-3xl mx-auto md:ml-6 lg:mx-auto space-y-8 pt-14 pb-18 ml-1 mr-1">
       <div className="space-y-2">
         <button
           type="button"
