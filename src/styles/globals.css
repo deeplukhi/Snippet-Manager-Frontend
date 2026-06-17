@@ -89,3 +89,21 @@ body {
   background-color: #ededf2;
   color: #171717;
 }
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.editor-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+.editor-scrollbar::-webkit-scrollbar-thumb {
+  background: #2a2a35;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.editor-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}

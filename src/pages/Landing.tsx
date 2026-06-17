@@ -1,11 +1,11 @@
 import { useNavigate } from 'react-router-dom';
 import { CursorCodeReveal } from '@/components/ui/CursorCodeReveal';
+import { CodeTyper } from '@/components/ui/CodeTyper';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { motion, useReducedMotion } from 'motion/react';
 import { useHighlight } from '@/lib/useHighlight';
-import type { ThemedToken } from 'shiki';
 import { 
   MagnifyingGlass, 
   ShareNetwork, 
@@ -27,6 +27,159 @@ const result = fibonacci(10);
 console.log(result); // 55`;
 
 
+
+const typingSnippets = [
+  {
+    label: 'snippetvault.config.ts',
+    language: 'typescript',
+    code: `import { defineConfig } from 'snippetvault';
+
+export default defineConfig({
+  theme: 'dark',
+  snippets: {
+    sync: true,
+    autoIndex: true,
+    collections: ['react', 'node', 'python'],
+  },
+  editor: {
+    fontSize: 14,
+    tabSize: 2,
+    minimap: false,
+    wordWrap: 'on',
+  },
+  integrations: {
+    github: {
+      enabled: true,
+      repo: 'team/snippets',
+      autoSync: true,
+    },
+  },
+});`,
+  },
+  {
+    label: 'debounce.ts',
+    language: 'typescript',
+    code: `/**
+ * Creates a debounced function that delays invoking fn
+ * until after delay ms have passed since the last invocation.
+ */
+function debounce<T extends (...args: any[]) => any>(
+  fn: T,
+  delay: number
+): (...args: Parameters<T>) => void {
+  let timer: ReturnType<typeof setTimeout>;
+  let lastArgs: Parameters<T> | null = null;
+
+  return (...args) => {
+    lastArgs = args;
+    clearTimeout(timer);
+
+    timer = setTimeout(() => {
+      if (lastArgs) {
+        fn(...lastArgs);
+        lastArgs = null;
+      }
+    }, delay);
+  };
+}`,
+  },
+  {
+    label: 'snippets.handler.ts',
+    language: 'typescript',
+    code: `client.on('snippet.create', async (event) => {
+  const { id, code, language, userId } = event.data;
+
+  try {
+    const highlighted = await highlight(code, language);
+
+    const key = 'snippet:' + id;
+    await cache.set(key, highlighted);
+
+    await analytics.track('snippet.created', {
+      userId,
+      language,
+      length: code.length,
+    });
+
+    return { status: 'indexed', id };
+  } catch (error) {
+    console.error('Failed to index snippet:', error);
+    await queue.retry('snippet.index', { id });
+    return { status: 'queued', id };
+  }
+});`,
+  },
+  {
+    label: 'analytics.sql',
+    language: 'sql',
+    code: `WITH user_stats AS (
+  SELECT
+    u.id,
+    u.username,
+    COUNT(s.id) AS total_snippets,
+    COUNT(DISTINCT s.language) AS languages_used
+  FROM users u
+  LEFT JOIN snippets s ON s.user_id = u.id
+  GROUP BY u.id, u.username
+  HAVING COUNT(s.id) > 0
+)
+SELECT
+  username,
+  total_snippets,
+  languages_used,
+  RANK() OVER (ORDER BY total_snippets DESC) AS rank
+FROM user_stats
+ORDER BY total_snippets DESC
+LIMIT 20;`,
+  },
+  {
+    label: 'UserProfile.tsx',
+    language: 'typescript',
+    code: `import { useState, useEffect } from 'react';
+import type { User, Snippet } from '@/types';
+
+interface ProfileProps {
+  userId: string;
+}
+
+export function UserProfile({ userId }: ProfileProps) {
+  const [user, setUser] = useState<User | null>(null);
+  const [snippets, setSnippets] = useState<Snippet[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function load() {
+      try {
+        const [userData, snippetsData] = await Promise.all([
+          api.users.get(userId),
+          api.snippets.list({ userId }),
+        ]);
+        setUser(userData);
+        setSnippets(snippetsData);
+      } finally {
+        setLoading(false);
+      }
+    }
+    load();
+  }, [userId]);
+
+  if (loading) return <div>Loading...</div>;
+  if (!user) return <div>User not found</div>;
+
+  return (
+    <div className="space-y-4">
+      <h2 className="text-xl font-bold">{user.name}</h2>
+      <p className="text-sm text-gray-500">{user.email}</p>
+      <div className="grid gap-2">
+        {snippets.map((s) => (
+          <SnippetCard key={s.id} snippet={s} />
+        ))}
+      </div>
+    </div>
+  );
+}`,
+  },
+];
 
 const snippets = [
   {
@@ -249,36 +402,13 @@ className="flex flex-wrap items-center gap-3 md:gap-4"
                   transformStyle: "preserve-3d",
                 }}
               >
-                {/* Editor Header */}
-                <div className="flex items-center gap-2 px-3 md:px-4 py-2.5 md:py-3 border-b border-white/10 bg-white/5">
-                  <div className="flex gap-1.5">
-                    <div className="size-2 md:size-2.5 rounded-full bg-[#ff5f56]" />
-                    <div className="size-2 md:size-2.5 rounded-full bg-[#ffbd2e]" />
-                    <div className="size-2 md:size-2.5 rounded-full bg-[#27c93f]" />
-                  </div>
-                  <div className="mx-auto flex items-center gap-2 px-2 md:px-3 py-1 bg-black/40 rounded-md text-[10px] md:text-[11px] text-[#888] font-mono border border-white/5">
-                    <TerminalWindow className="size-2.5 md:size-3" /> fetch-snippets.ts
-                  </div>
-                </div>
                 {/* Editor Body */}
-                <div className="p-4 md:p-6 text-left overflow-hidden relative">
+                <div className="text-left relative min-h-[280px]">
                   <div className="absolute top-0 right-0 p-4 opacity-30 pointer-events-none">
                     <div className="w-[300px] h-[300px] bg-gradient-to-br from-[#00dfd8] to-[#7928ca] blur-[100px] rounded-full mix-blend-screen" />
                   </div>
-                  <div className="flex font-mono text-[11px] md:text-[13px] leading-[1.6] relative z-10 overflow-x-auto">
-                    <div className="text-[#444] select-none pr-3 md:pr-4 text-right flex flex-col">
-                      <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
-                    </div>
-                    <pre className="text-[#e2e8f0] whitespace-pre">
-<span className="text-[#ff7b72]">import</span> &#123; createClient &#125; <span className="text-[#ff7b72]">from</span> <span className="text-[#a5d6ff]">'@supabase/supabase-js'</span>;{'\n\n'}
-<span className="text-[#ff7b72]">export async function</span> <span className="text-[#d2a8ff]">getUserSnippets</span>(userId: <span className="text-[#79c0ff]">string</span>) &#123;{'\n'}
-{'  '}<span className="text-[#ff7b72]">const</span> &#123; data, error &#125; <span className="text-[#ff7b72]">= await</span> supabase{'\n'}
-{'    '}.<span className="text-[#d2a8ff]">from</span>(<span className="text-[#a5d6ff]">'snippets'</span>){'\n'}
-{'    '}.<span className="text-[#d2a8ff]">select</span>(<span className="text-[#a5d6ff]">'id, title, code, language'</span>){'\n'}
-{'    '}.<span className="text-[#d2a8ff]">eq</span>(<span className="text-[#a5d6ff]">'user_id'</span>, userId);{'\n'}
-{'  '}<span className="text-[#ff7b72]">return</span> data;{'\n'}
-&#125;
-                    </pre>
+                  <div className="relative z-10">
+                    <CodeTyper snippets={typingSnippets} />
                   </div>
                 </div>
               </motion.div>
