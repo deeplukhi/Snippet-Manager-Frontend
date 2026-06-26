@@ -1,11 +1,32 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/SnippetVault-0a0a0a?style=for-the-badge&logo=react&logoColor=white">
-  <img alt="SnippetVault" src="https://img.shields.io/badge/SnippetVault-0a0a0a?style=for-the-badge&logo=react&logoColor=white">
-</picture>
+<p align="center">
+  <img src="https://img.shields.io/badge/SnippetVault-0a0a0a?style=for-the-badge&logo=react&logoColor=white" alt="SnippetVault" />
+</p>
 
-# SnippetVault Frontend
+<p align="center">
+  <img src="https://img.shields.io/github/actions/workflow/status/deeplukhi/Snippet-Manager-Frontend/ci.yml?style=flat-square&logo=github&label=CI" alt="CI" />
+  <img src="https://img.shields.io/badge/coverage-88%25-brightgreen?style=flat-square" alt="Coverage" />
+  <img src="https://img.shields.io/github/v/release/deeplukhi/Snippet-Manager-Frontend?style=flat-square&include_prereleases" alt="Version" />
+  <img src="https://img.shields.io/github/license/deeplukhi/Snippet-Manager-Frontend?style=flat-square" alt="License" />
+  <img src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square" alt="PRs Welcome" />
+</p>
 
-> A modern code snippet manager SPA — create, organize, search, and share code snippets with syntax highlighting, tags, collections, and dark mode.
+<h1 align="center">SnippetVault Frontend</h1>
+<p align="center"><strong>Modern code snippet manager SPA</strong> — Create, organize, search, and share code snippets with syntax highlighting, tags, collections, and dark mode.</p>
+
+<p align="center">
+  <a href="https://snippetvault-v1.vercel.app"><strong>🌐 Live Demo</strong></a> ·
+  <a href="#-quick-start"><strong>Quick Start</strong></a> ·
+  <a href="#-architecture"><strong>Architecture</strong></a> ·
+  <a href="#-component-kit"><strong>Component Kit</strong></a> ·
+  <a href="#-deployment"><strong>Deployment</strong></a>
+</p>
+
+<br>
+
+| 🚀 **Live App** | [`snippetvault-v1.vercel.app`](https://snippetvault-v1.vercel.app) |
+|---|---|
+| 📦 **GitHub** | [`deeplukhi/Snippet-Manager-Frontend`](https://github.com/deeplukhi/Snippet-Manager-Frontend) |
+| 🖥️ **Backend API** | [`Snippet-Manager-Backend`](https://github.com/deeplukhi/Snippet-Manager-Backend) |
 
 ---
 
@@ -190,12 +211,39 @@ docker build -t snippetvault-frontend .
 docker run -p 3501:80 -e VITE_API_URL=http://localhost:3500/api/v1 snippetvault-frontend
 ```
 
-The bundled **Nginx** configuration (`nginx.conf`):
-- Serves built assets from `/usr/share/nginx/html`
-- Proxies `/api/` to `http://backend:3500/api/` (adjust the upstream in production)
-- Immutable cache for `/assets/` (1 year)
-- SPA fallback via `try_files $uri /index.html`
-- Gzip compression for text assets
+The bundled **Nginx** configuration is embedded in the repo at `nginx.conf`:
+
+```nginx
+server {
+    listen       80;
+    server_name  localhost;
+
+    root   /usr/share/nginx/html;
+    index  index.html;
+
+    gzip on;
+    gzip_types text/plain text/css application/json application/javascript
+               text/xml application/xml text/javascript image/svg+xml;
+
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    location /api/ {
+        proxy_pass http://backend:3500/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+
+    location / {
+        try_files $uri /index.html;
+    }
+}
+```
 
 ---
 
