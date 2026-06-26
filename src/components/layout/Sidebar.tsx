@@ -32,23 +32,23 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
   return (
     <>
       {open && (
-        <div className="fixed inset-0 z-40 bg-black/40 md:hidden" onClick={onClose} />
+        <div className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm md:hidden" onClick={onClose} />
       )}
       <aside
         className={
-          'fixed md:static inset-y-0 left-0 z-50 w-[240px] h-[100dvh] bg-canvas border-r border-hairline flex flex-col shrink-0 transition-transform duration-300 ' +
+          'fixed md:static inset-y-0 left-0 z-50 w-[240px] h-[100dvh] bg-[var(--color-canvas)] border-r border-[var(--color-hairline)] flex flex-col shrink-0 transition-transform duration-300 ease-out ' +
           (open ? 'translate-x-0' : '-translate-x-full md:translate-x-0')
         }
       >
-        <Link to="/" onClick={onClose} className="block px-5 py-5 border-b border-hairline">
+        <Link to="/" onClick={onClose} className="block px-5 py-5 border-b border-[var(--color-hairline)]">
           <div className="flex items-center gap-3">
-          <div className="size-8 rounded-md bg-primary flex items-center justify-center">
-            <svg className="size-[18px] text-on-primary" viewBox="0 0 24 24" fill="currentColor">
+          <div className="size-8 rounded-lg bg-[var(--color-primary)] flex items-center justify-center">
+            <svg className="size-[18px] text-[var(--color-on-primary)]" viewBox="0 0 24 24" fill="currentColor">
               <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
             </svg>
           </div>
           <div>
-            <h1 className="text-sm font-semibold text-ink leading-tight">SnippetVault</h1>
+            <h1 className="text-sm font-semibold text-[var(--color-ink)] leading-tight">SnippetVault</h1>
           </div>
         </div>
       </Link>
@@ -61,10 +61,10 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
             end={item.to === '/dashboard'}
             onClick={onClose}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-sm text-sm font-medium transition-all duration-200 relative ${
+              `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                 isActive
-                  ? 'bg-canvas-soft-2 text-ink before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:h-4 before:w-[2px] before:bg-primary before:rounded-r-full'
-                  : 'text-body hover:text-ink hover:bg-canvas-soft-2'
+                  ? 'bg-[var(--color-hairline)] text-[var(--color-ink)]'
+                  : 'text-[var(--color-body)] hover:text-[var(--color-ink)] hover:bg-[var(--color-canvas-soft-2)]'
               }`
             }
           >
@@ -74,17 +74,17 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
         ))}
       </nav>
 
-      <div className="px-3 py-3 border-t border-hairline space-y-0.5">
+      <div className="px-3 py-3 border-t border-[var(--color-hairline)] space-y-0.5">
         {bottomItems.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}
             onClick={onClose}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-sm text-sm font-medium transition-all duration-200 relative ${
+              `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                 isActive
-                  ? 'bg-canvas-soft-2 text-ink before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:h-4 before:w-[2px] before:bg-primary before:rounded-r-full'
-                  : 'text-body hover:text-ink hover:bg-canvas-soft-2'
+                  ? 'bg-[var(--color-hairline)] text-[var(--color-ink)]'
+                  : 'text-[var(--color-body)] hover:text-[var(--color-ink)] hover:bg-[var(--color-canvas-soft-2)]'
               }`
             }
           >

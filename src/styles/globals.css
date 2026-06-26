@@ -1,25 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  --font-sans: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
 
   --color-canvas: #ffffff;
   --color-canvas-soft: #fafafa;
   --color-canvas-soft-2: #f5f5f5;
-  --color-ink: #171717;
-  --color-body: #4d4d4d;
-  --color-mute: #888888;
-  --color-hairline: #ebebeb;
-  --color-hairline-strong: #a1a1a1;
-  --color-primary: #171717;
+  --color-canvas-elevated: #ffffff;
+  --color-ink: #0a0a0a;
+  --color-body: #525252;
+  --color-mute: #a3a3a3;
+  --color-hairline: #e5e5e5;
+  --color-hairline-strong: #a3a3a3;
+  --color-primary: #0a0a0a;
   --color-on-primary: #ffffff;
   --color-accent: #0070f3;
   --color-accent-deep: #0761d1;
   --color-accent-soft: #d3e5ff;
-  --color-error: #ee0000;
-  --color-success: #34d399;
-  --color-warning: #fbbf24;
+  --color-error: #dc2626;
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
 
   --color-gradient-develop-start: #007cf0;
   --color-gradient-develop-end: #00dfd8;
@@ -28,22 +29,24 @@
   --color-gradient-ship-start: #ff4d4d;
   --color-gradient-ship-end: #f9cb28;
 
-  --shadow-level-1: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-level-2: 0 1px 1px rgba(0, 0, 0, 0.05), 0 2px 2px rgba(0, 0, 0, 0.1);
-  --shadow-level-3: 0 2px 2px rgba(0, 0, 0, 0.1), 0 8px 8px -8px rgba(0, 0, 0, 0.1);
-  --shadow-level-4: 0 2px 2px rgba(0, 0, 0, 0.1), 0 8px 16px -4px rgba(0, 0, 0, 0.1);
-  --shadow-level-5: 0 1px 1px rgba(0, 0, 0, 0.05), 0 8px 16px -4px rgba(0, 0, 0, 0.1), 0 24px 32px -8px rgba(0, 0, 0, 0.15);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 10px 15px -4px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 8px 16px -6px rgba(0, 0, 0, 0.06), 0 20px 32px -8px rgba(0, 0, 0, 0.08);
+  --shadow-2xl: 0 24px 48px -12px rgba(0, 0, 0, 0.12);
 }
 
 .dark {
   --color-canvas: #0a0a0a;
   --color-canvas-soft: #000000;
   --color-canvas-soft-2: #111111;
+  --color-canvas-elevated: #141414;
   --color-ink: #ededf2;
   --color-body: #a1a1a1;
-  --color-mute: #888888;
-  --color-hairline: rgba(255, 255, 255, 0.1);
-  --color-hairline-strong: rgba(255, 255, 255, 0.2);
+  --color-mute: #737373;
+  --color-hairline: #1f1f1f;
+  --color-hairline-strong: #404040;
   --color-primary: #ededf2;
   --color-on-primary: #000000;
 }
@@ -71,6 +74,10 @@ body {
   height: 6px;
 }
 
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 ::-webkit-scrollbar-thumb {
   background: #333;
   border-radius: 999px;
@@ -95,6 +102,21 @@ body {
   51%, 100% { opacity: 0; }
 }
 
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  0% { mask-position: 200% 0; }
+  100% { mask-position: -200% 0; }
+}
+
+@keyframes scale-in {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
 .editor-scrollbar::-webkit-scrollbar {
   width: 8px;
 }
@@ -106,4 +128,13 @@ body {
 }
 .editor-scrollbar::-webkit-scrollbar-track {
   background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

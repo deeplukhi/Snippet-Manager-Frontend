@@ -10,8 +10,8 @@ interface CardProps {
 export function Card({ children, className = '', onClick, hover }: CardProps) {
   return (
     <div
-      className={`bg-canvas border border-hairline rounded-lg shadow-level-1 ${
-        hover ? 'hover:border-hairline-strong hover:bg-canvas-soft-2 hover:shadow-level-2 transition-all duration-200 cursor-pointer' : ''
+      className={`bg-[var(--color-canvas)] border border-[var(--color-hairline)] rounded-lg shadow-sm ${
+        hover ? 'hover:border-[var(--color-hairline-strong)] hover:bg-[var(--color-canvas-soft-2)] hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer' : ''
       } ${onClick ? 'cursor-pointer' : ''} ${className}`}
       onClick={onClick}
     >

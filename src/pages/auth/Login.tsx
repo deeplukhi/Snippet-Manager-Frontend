@@ -12,7 +12,7 @@ export function Login() {
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
 
-  const from = (location.state as any)?.from?.pathname || '/';
+  const from = (location.state as any)?.from?.pathname || '/dashboard';
 
   React.useEffect(() => {
     if (user) {
@@ -48,7 +48,7 @@ export function Login() {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-canvas-soft text-ink font-sans flex flex-col justify-center items-center relative overflow-hidden py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-[100dvh] bg-[var(--color-canvas-soft)] text-[var(--color-ink)] font-sans flex flex-col justify-center items-center relative overflow-hidden py-12 px-4 sm:px-6 lg:px-8">
       <div className="pointer-events-none fixed inset-0 z-0 opacity-40"
         style={{
           backgroundImage: `linear-gradient(var(--color-hairline) 1px, transparent 1px), linear-gradient(90deg, var(--color-hairline) 1px, transparent 1px)`,
@@ -57,7 +57,7 @@ export function Login() {
       />
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
         <div className="absolute w-[500px] h-[500px] rounded-full blur-[120px] opacity-10"
-          style={{ top: '20%', left: '30%', background: 'radial-gradient(circle, rgba(0,124,240,0.4) 0%, transparent 70%)' }}
+          style={{ top: '20%', left: '30%', background: 'radial-gradient(circle, rgba(0,112,243,0.4) 0%, transparent 70%)' }}
         />
         <div className="absolute w-[400px] h-[400px] rounded-full blur-[100px] opacity-10"
           style={{ bottom: '25%', right: '25%', background: 'radial-gradient(circle, rgba(121,40,202,0.4) 0%, transparent 70%)' }}
@@ -67,26 +67,26 @@ export function Login() {
       <div className="max-w-md w-full space-y-8 relative z-10">
         <div className="text-center">
           <div className="flex justify-center items-center gap-3 mb-6">
-            <div className="size-8 rounded-md bg-primary flex items-center justify-center">
-              <svg className="size-4 text-on-primary" viewBox="0 0 24 24" fill="currentColor">
+            <div className="size-8 rounded-lg bg-[var(--color-primary)] flex items-center justify-center">
+              <svg className="size-4 text-[var(--color-on-primary)]" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z" />
               </svg>
             </div>
-            <span className="text-sm font-semibold tracking-tight text-ink">SnippetVault</span>
+            <span className="text-sm font-semibold tracking-tight text-[var(--color-ink)]">SnippetVault</span>
           </div>
-          <h2 className="text-3xl font-semibold leading-none tracking-[-1.28px] text-ink">
+          <h2 className="text-3xl font-semibold leading-none tracking-[-1.28px] text-[var(--color-ink)]">
             Welcome back.
           </h2>
-          <p className="mt-2 text-sm text-body">
+          <p className="mt-2 text-sm text-[var(--color-body)]">
             Sign in to access your snippet vault.
           </p>
         </div>
 
-        <div className="bg-canvas rounded-lg p-8 border border-hairline shadow-level-4 relative">
+        <div className="bg-[var(--color-canvas)] rounded-xl p-8 border border-[var(--color-hairline)] shadow-lg relative">
           {error && (
-            <div className="mb-6 bg-red-500/10 border border-red-500/20 rounded-[8px] p-3 text-xs text-red-400 flex items-start gap-2">
-              <svg className="size-4 shrink-0 mt-0.5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            <div className="mb-6 bg-[var(--color-error)]/10 border border-[var(--color-error)]/20 rounded-lg p-3 text-xs text-[var(--color-error)] flex items-start gap-2">
+              <svg className="size-4 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
               </svg>
               <span>{error}</span>
             </div>
@@ -94,7 +94,7 @@ export function Login() {
 
           <form className="space-y-5" onSubmit={handleSubmit}>
             <div>
-              <label htmlFor="email-address" className="block text-[12px] font-mono text-body uppercase tracking-wider mb-2">
+              <label htmlFor="email-address" className="block text-[12px] font-mono text-[var(--color-body)] uppercase tracking-wider mb-2">
                 Email Address
               </label>
               <input
@@ -104,13 +104,13 @@ export function Login() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full h-[40px] bg-canvas text-ink border border-hairline rounded-sm px-3 text-sm placeholder-mute focus:outline-none focus:border-hairline-strong focus:ring-1 focus:ring-hairline-strong/30 transition-all font-sans"
+                className="w-full h-10 bg-[var(--color-canvas)] text-[var(--color-ink)] border border-[var(--color-hairline)] rounded-lg px-3 text-sm placeholder-[var(--color-mute)] focus:outline-none focus:border-[var(--color-hairline-strong)] focus:ring-1 focus:ring-[var(--color-hairline-strong)]/30 transition-all font-sans"
                 placeholder="you@example.com"
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-[12px] font-mono text-body uppercase tracking-wider mb-2">
+              <label htmlFor="password" className="block text-[12px] font-mono text-[var(--color-body)] uppercase tracking-wider mb-2">
                 Password
               </label>
               <input
@@ -120,13 +120,13 @@ export function Login() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full h-[40px] bg-canvas text-ink border border-hairline rounded-sm px-3 text-sm placeholder-mute focus:outline-none focus:border-hairline-strong focus:ring-1 focus:ring-hairline-strong/30 transition-all font-sans"
+                className="w-full h-10 bg-[var(--color-canvas)] text-[var(--color-ink)] border border-[var(--color-hairline)] rounded-lg px-3 text-sm placeholder-[var(--color-mute)] focus:outline-none focus:border-[var(--color-hairline-strong)] focus:ring-1 focus:ring-[var(--color-hairline-strong)]/30 transition-all font-sans"
                 placeholder="••••••••"
               />
             </div>
 
             <div className="flex justify-end -mt-3">
-              <Link to="/forgot-password" className="text-xs text-body hover:text-ink transition-colors">
+              <Link to="/forgot-password" className="text-xs text-[var(--color-body)] hover:text-[var(--color-ink)] transition-colors">
                 Forgot Password?
               </Link>
             </div>
@@ -134,10 +134,10 @@ export function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full h-[40px] bg-primary text-on-primary hover:opacity-90 transition-all rounded-full text-sm font-medium flex items-center justify-center gap-2 active:scale-[0.98] cursor-pointer disabled:opacity-50"
+              className="w-full h-10 bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:opacity-90 transition-all rounded-lg text-sm font-medium flex items-center justify-center gap-2 active:scale-[0.97] cursor-pointer disabled:opacity-50 shadow-sm"
             >
               {loading ? (
-                <svg className="animate-spin size-4 text-on-primary" viewBox="0 0 24 24" fill="none">
+                <svg className="animate-spin size-4" viewBox="0 0 24 24" fill="none">
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                 </svg>
@@ -149,10 +149,10 @@ export function Login() {
 
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center" aria-hidden="true">
-              <div className="w-full border-t border-hairline" />
+              <div className="w-full border-t border-[var(--color-hairline)]" />
             </div>
             <div className="relative flex justify-center text-[12px]">
-              <span className="px-3 bg-canvas text-body uppercase tracking-wider font-mono">Or continue with</span>
+              <span className="px-3 bg-[var(--color-canvas)] text-[var(--color-body)] uppercase tracking-wider font-mono">Or continue with</span>
             </div>
           </div>
 
@@ -160,10 +160,10 @@ export function Login() {
             type="button"
             onClick={handleGoogleSignIn}
             disabled={googleLoading}
-            className="w-full h-[40px] bg-canvas hover:bg-canvas-soft-2 border border-hairline text-ink transition-all rounded-full text-sm font-medium flex items-center justify-center gap-3 active:scale-[0.98] cursor-pointer disabled:opacity-50"
+            className="w-full h-10 bg-[var(--color-canvas)] hover:bg-[var(--color-canvas-soft-2)] border border-[var(--color-hairline)] text-[var(--color-ink)] transition-all rounded-lg text-sm font-medium flex items-center justify-center gap-3 active:scale-[0.97] cursor-pointer disabled:opacity-50"
           >
             {googleLoading ? (
-              <svg className="animate-spin size-4 text-ink" viewBox="0 0 24 24" fill="none">
+              <svg className="animate-spin size-4" viewBox="0 0 24 24" fill="none">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
               </svg>
@@ -181,9 +181,9 @@ export function Login() {
           </button>
         </div>
 
-        <div className="text-center text-sm text-body">
+        <div className="text-center text-sm text-[var(--color-body)]">
           Don't have an account?{' '}
-          <Link to="/signup" className="text-ink hover:underline font-medium">
+          <Link to="/signup" className="text-[var(--color-ink)] hover:underline font-medium">
             Sign Up
           </Link>
         </div>

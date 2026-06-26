@@ -78,11 +78,22 @@ export function Dashboard() {
   if (isLoading) {
     return (
       <AppLayout>
-        <div className="flex items-center justify-center h-full">
-          <svg className="animate-spin size-8 text-primary" viewBox="0 0 24 24" fill="none">
-            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-          </svg>
+        <div className="flex flex-col items-center justify-center h-full gap-4">
+          <div className="flex items-center justify-center">
+            <svg className="animate-spin size-6 text-mute" viewBox="0 0 24 24" fill="none">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+            </svg>
+          </div>
+          <div className="space-y-3 w-full max-w-md">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="bg-canvas border border-hairline rounded-lg p-4 animate-pulse">
+                <div className="h-4 bg-hairline rounded w-3/4 mb-3" />
+                <div className="h-3 bg-hairline rounded w-1/2 mb-2" />
+                <div className="h-3 bg-hairline rounded w-1/4" />
+              </div>
+            ))}
+          </div>
         </div>
       </AppLayout>
     );
@@ -110,15 +121,15 @@ export function Dashboard() {
               key={snippet.id}
               hover
               onClick={() => handleSnippetClick(snippet)}
-              className={selectedSnippet?.id === snippet.id ? 'border-hairline-strong ring-1 ring-hairline-strong shadow-level-2' : ''}
+              className={selectedSnippet?.id === snippet.id ? 'border-hairline-strong ring-1 ring-hairline-strong shadow-md' : ''}
             >
               <div className="p-4">
                 <div className="flex items-start justify-between mb-2">
-                  <div>
-                    <h3 className="text-sm font-semibold text-ink">{snippet.title}</h3>
-                    <p className="text-[12px] text-body mt-0.5">{snippet.language}</p>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-semibold text-ink truncate">{snippet.title}</h3>
+                    <p className="text-[12px] text-body mt-0.5 font-mono">{snippet.language}</p>
                   </div>
-                  <span className="text-[10px] text-mute whitespace-nowrap">
+                  <span className="text-[10px] text-mute whitespace-nowrap shrink-0 ml-2">
                     {timeAgo(snippet.updatedAt)}
                   </span>
                 </div>
@@ -254,20 +265,20 @@ export function Dashboard() {
             </div>
           ) : (
             <div className="md:sticky md:top-1/2 md:-translate-y-1/2 flex flex-col items-center text-center py-16 md:py-0">
-              <div className="size-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-5 ring-1 ring-primary/20">
-                <svg className="size-8 text-primary" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+              <div className="size-16 rounded-2xl bg-canvas border border-hairline flex items-center justify-center mb-5 shadow-sm">
+                <svg className="size-8 text-mute" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM6 20V4h7v5h5v11H6z" />
                 </svg>
               </div>
               <h3 className="text-base font-semibold text-ink tracking-tight">No snippet selected</h3>
               <p className="text-sm text-body mt-1.5 max-w-xs">Pick a snippet from the list or create a new one to get started</p>
-              <div className="mt-4">
+              <div className="mt-5">
               <button
                 type="button"
                 onClick={() => navigate('/snippets/new')}
-                className="inline-flex items-center gap-1.5 px-3 md:px-5 h-8 md:h-9 bg-primary text-on-primary rounded-full text-xs md:text-sm font-medium hover:opacity-90 active:scale-[0.98] transition-all duration-200 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 h-9 bg-primary text-on-primary rounded-lg text-sm font-medium hover:opacity-90 active:scale-[0.97] transition-all duration-200 cursor-pointer shadow-sm"
               >
-                <svg className="size-3.5 md:size-4" viewBox="0 0 24 24" fill="currentColor">
+                <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
                 </svg>
                 <span>New Snippet</span>
