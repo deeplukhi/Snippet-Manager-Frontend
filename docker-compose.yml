@@ -1,0 +1,11 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: snippetvault-frontend
+    restart: unless-stopped
+    ports:
+      - "3501:80"
+    environment:
+      VITE_API_URL: "http://localhost:3500/api/v1"

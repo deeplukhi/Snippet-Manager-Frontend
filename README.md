@@ -141,25 +141,61 @@ The Vite dev server proxies `/api/` requests to `http://127.0.0.1:3500` (configu
 
 ### Docker
 
+```bash
+# Build and start
+docker compose up --build
+
+# Stop
+docker compose down
+```
+
+| Service | Container | Port |
+|---------|-----------|------|
+| `app` | `snippetvault-frontend` | `3501` |
+
+```yaml
+# docker-compose.yml
+services:
+  app:
+    build: .
+    container_name: snippetvault-frontend
+    restart: unless-stopped
+    ports:
+      - "3501:80"
+    environment:
+      VITE_API_URL: "http://localhost:3500/api/v1"
+```
+
 ```dockerfile
 # Dockerfile
-FROM node:22-alpine AS build
+FROM node:22-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM nginx:alpine
+FROM nginx:alpine AS runner
+LABEL org.opencontainers.image.source=https://github.com/vailora-technolab/snippetvault-frontend
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/dist /usr/share/nginx/html
+COPY --from=builder /app/dist /usr/share/nginx/html
 EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
 ```
+
+**Without compose:**
 
 ```bash
 docker build -t snippetvault-frontend .
-docker run -p 3501:80 snippetvault-frontend
+docker run -p 3501:80 -e VITE_API_URL=http://localhost:3500/api/v1 snippetvault-frontend
 ```
+
+The bundled **Nginx** configuration (`nginx.conf`):
+- Serves built assets from `/usr/share/nginx/html`
+- Proxies `/api/` to `http://backend:3500/api/` (adjust the upstream in production)
+- Immutable cache for `/assets/` (1 year)
+- SPA fallback via `try_files $uri /index.html`
+- Gzip compression for text assets
 
 ---
 
@@ -616,20 +652,6 @@ Set environment variables in the Vercel dashboard:
 | `VITE_API_URL` | `https://your-backend.vercel.app/api/v1` |
 
 The `vercel.json` configuration handles SPA rewrites and build settings.
-
-### Docker (self-hosted)
-
-```bash
-docker build -t snippetvault-frontend .
-docker run -p 3501:80 snippetvault-frontend
-```
-
-The Nginx configuration:
-- Serves built assets from `/usr/share/nginx/html`
-- Proxies `/api/` to backend
-- Immutable cache for `/assets/` (1 year)
-- SPA fallback (`try_files $uri /index.html`)
-- Gzip compression for text assets
 
 ---
 
